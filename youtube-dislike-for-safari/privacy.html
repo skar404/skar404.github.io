@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="apple-itunes-app" content="app-id=6829810650">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Zorro — Privacy</title>
@@ -8,23 +9,31 @@
   <link rel="canonical" href="https://malina.page/youtube-dislike-for-safari/privacy.html" />
   <link rel="icon" type="image/png" href="img/icon.png" />
   <link rel="apple-touch-icon" href="img/icon.png" />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#f8f7f2" />
+  <link rel="stylesheet" href="../studio.css?v=508b96f437" />
+  <link rel="stylesheet" href="style.css?v=5fe2a11f21" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="shell">
-  <a class="back-link" href="../">← All projects</a>
-  <header class="hero">
-    <img class="hero-icon" src="img/icon.png" alt="Zorro fox app icon" width="84" height="84" />
-    <div><h1>Zorro</h1><div class="tag">Privacy</div></div>
+  <header class="masthead">
+    <div class="studio-identity">
+      <a class="studio-author" href="../" rel="author"><img class="studio-mark" src="../img/gecko.png" width="32" height="32" alt="">malina.page</a>
+      <span class="studio-divider" aria-hidden="true">/</span>
+      <a class="studio-project" href="./">Zorro</a>
+    </div>
+    <nav class="nav" aria-label="Zorro">
+      <a href="./">Overview</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="https://github.com/skar404/youtube-dislike-for-safari">GitHub</a>
+    </nav>
   </header>
-  <nav class="nav" aria-label="Zorro">
-    <a href="./">Home</a>
-    <a href="support.html">Support</a>
-    <a href="privacy.html" aria-current="page">Privacy</a>
-    <a href="https://github.com/skar404/youtube-dislike-for-safari">GitHub</a>
-  </nav>
-  <main id="main" class="prose">
+  <main id="main" class="document">
+    <header class="document-heading">
+      <p class="kicker">Zorro for Safari</p>
+      <h1>Privacy</h1>
+    </header>
     <p>Zorro uses Return YouTube Dislike (RYD), an independent third-party service, to retrieve estimated dislike counts and optionally submit votes.</p>
     <h2>Data sent</h2>
     <p>For statistics, the extension sends the ID of the YouTube video you open to <code>https://returnyoutubedislikeapi.com/votes</code>.</p>
@@ -43,8 +52,17 @@
     <p>Privacy questions: <a href="mailto:denis@malina.page">denis@malina.page</a>.</p>
   </main>
   <footer>
-    <div>© 2026 Denis Malin · Zorro</div>
-    <div><a href="./">Home</a> · <a href="support.html">Support</a> · <a href="mailto:denis@malina.page">Contact</a></div>
+    <div class="footer-row">
+      <span>© 2026 Denis Malin · Zorro</span>
+      <nav aria-label="Footer">
+        <a href="../">All projects</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/skar404/youtube-dislike-for-safari">GitHub</a>
+        <a href="mailto:denis@malina.page">Contact</a>
+      </nav>
+    </div>
+    <p>Independent of YouTube, Google, and Return YouTube Dislike.</p>
   </footer>
 </div>
 </body>

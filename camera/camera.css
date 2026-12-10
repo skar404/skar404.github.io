@@ -1,0 +1,148 @@
+* { box-sizing: border-box; }
+html { scroll-padding-block: 1rem; }
+body {
+  margin: 0;
+  background: var(--studio-paper);
+  color: var(--studio-ink);
+  font: 16px/1.55 var(--studio-sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:hover { color: var(--studio-accent); }
+p, h1 { margin: 0; }
+.shell {
+  width: min(var(--studio-width), calc(100% - var(--studio-gutter) * 2));
+  margin-inline: auto;
+}
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus {
+  position: absolute;
+  z-index: 2;
+  inset: 6px auto auto 6px;
+  padding: 10px 16px;
+  background: var(--studio-paper);
+}
+.site-header {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--studio-rule);
+}
+.site-header nav {
+  display: flex;
+  gap: clamp(18px, 3vw, 36px);
+}
+.site-header nav a {
+  padding-block: 10px;
+  font-size: 14px;
+  font-weight: 550;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+}
+.site-header nav a:hover { text-decoration-color: currentColor; }
+.camera-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: clamp(32px, 6vw, 88px);
+  padding-block: clamp(28px, 4vw, 54px);
+}
+.camera-copy { grid-area: 2 / 1; container-type: inline-size; }
+.camera-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--studio-muted);
+  font-size: 15px;
+  font-weight: 550;
+}
+.camera-copy h1 {
+  margin: 19px 0 16px;
+  font: 400 clamp(44px, 15cqi, 94px)/.99 var(--studio-display);
+  letter-spacing: -.06em;
+}
+.camera-lede {
+  max-width: 38ch;
+  color: var(--studio-muted);
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.camera-actions { grid-area: 3 / 1; margin-top: 28px; }
+.updates {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 18px;
+  border-radius: 6px;
+  background: var(--studio-ink);
+  color: var(--studio-paper);
+  font-weight: 550;
+  text-decoration: none;
+}
+.updates:hover { background: #374335; color: white; }
+.camera-platform { margin-top: 12px; color: var(--studio-muted); font-size: 13px; }
+.camera-demo {
+  grid-area: 1 / 2 / -1;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: clamp(20px, 2.2vw, 32px) 15px 16px;
+  margin: 0;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #f1eee6 2%, #e6decc 58%, #d6c9b2);
+  color: #3d3a32;
+}
+.iphone {
+  position: relative;
+  display: block;
+  width: min(100%, clamp(210px, 19vw, 268px));
+  aspect-ratio: 1470 / 3000;
+  filter: drop-shadow(4px 10px 9px rgb(39 32 24 / 22%));
+}
+/* Native 1320 × 2868 screen inside the Apple 1470 × 3000 device frame. */
+.iphone img {
+  position: absolute;
+  top: 2.2%;
+  left: 5.10204%;
+  width: 89.79592%;
+  height: 95.6%;
+  -webkit-mask: url("img/iphone-screen-mask.png") center / 100% 100% no-repeat;
+  mask: url("img/iphone-screen-mask.png") center / 100% 100% no-repeat;
+}
+.iphone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("img/iphone-17-pro-max-frame.webp") center / 100% 100% no-repeat;
+}
+.camera-demo figcaption { font-size: 13px; line-height: 1.5; }
+footer {
+  padding-block: 19px 32px;
+  border-top: 1px solid var(--studio-rule);
+  color: var(--studio-muted);
+  font: 12px/1.55 var(--studio-mono);
+}
+@media (max-width: 680px) {
+  .site-header { min-height: 62px; }
+}
+@media (max-width: 720px) {
+  .camera-hero { display: flex; flex-direction: column; gap: 22px; }
+  .camera-copy h1 { font-size: clamp(46px, 11vw, 78px); margin-block: 12px; }
+  .iphone { width: min(100%, 214px); }
+  .camera-actions { margin-top: 0; }
+  .camera-demo { width: min(100%, 520px); }
+}

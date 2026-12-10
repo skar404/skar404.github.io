@@ -23,3 +23,11 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+
+### Glitchy Camera website
+
+Edit the site in `camera/`. After publishing the portfolio from `main`, publish the same directory to the GitHub Pages site for `glitchy.camera`:
+
+```sh
+git subtree push --prefix=camera https://github.com/skar404/glitchy-camera-site.git main
+```

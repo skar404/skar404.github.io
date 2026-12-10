@@ -1,79 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Denis Malin — skar404</title>
-<meta name="description" content="Denis Malin — software engineer building small, opinionated tools. Explore Slowth, Zorro for Safari, and Raylio." />
-<meta property="og:title" content="Denis Malin — skar404" />
-<meta property="og:description" content="Software engineer building small, opinionated tools." />
-<meta property="og:type" content="website" />
-<link rel="icon" type="image/png" href="slowth/img/logo/logo.png" />
-<link rel="stylesheet" href="style.css?v=raylio-released" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denis Malin — skar404</title>
+  <meta name="description" content="Denis Malin, software engineer, rock climber and photographer. Explore Slowth, Raylio, Zorro and Glitchy Camera.">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta property="og:title" content="Denis Malin — skar404">
+  <meta property="og:description" content="Software engineer. I build small, opinionated tools, climb rocks, and take photos.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="img/gecko.png">
+  <link rel="stylesheet" href="studio.css?v=508b96f437">
+  <link rel="stylesheet" href="style.css?v=04f6f49a8e">
 </head>
-<body>
-<div class="shell">
-  <header class="hero">
-    <h1>Denis Malin</h1>
-    <div class="tag">Software engineer. I build small, opinionated tools.</div>
-  </header>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <a class="studio-author" href="#top" aria-label="malina.page home"><img class="studio-mark" src="img/gecko.png" width="32" height="32" alt="">malina.page</a>
+      <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#connect">Connect</a></nav>
+    </header>
 
-  <h2>Projects</h2>
-  <div class="card">
-    <img class="card-icon" src="slowth/img/logo/logo.png" alt="Slowth logo" />
-    <div class="card-body">
-      <div class="card-title"><a href="https://slowth.app/">Slowth: Short Video Blocker</a></div>
-      <p class="card-blurb">
-        A Safari Web Extension that hides Shorts and Reels on YouTube, Instagram,
-        Facebook, and X — and blocks TikTok entirely. iOS, macOS.
-      </p>
-      <div class="card-links">
-        <a href="https://slowth.app/">Open site →</a>
-        <a href="https://apps.apple.com/us/app/slowth-block-reels/id6764140763">App Store</a>
-      </div>
-    </div>
+    <main id="main">
+      <header class="intro">
+        <div>
+          <h1>Denis Malin</h1>
+          <p class="intro-copy">Software engineer. I build small, opinionated tools, climb rocks, and take photos.</p>
+        </div>
+        <img class="intro-photo" src="img/denis-climbing.jpg" width="886" height="886" alt="Denis Malin hanging upside down from a climbing rope between rock walls.">
+      </header>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title" class="section-title">Projects</h2>
+        <div class="projects">
+          <article class="project slowth">
+            <a class="project-link" href="https://slowth.app/">
+              <div class="art" aria-hidden="true"><img src="img/slowth-icon.png" alt="" width="256" height="256"></div>
+              <h3>Slowth<span class="subtitle"><span class="sr-only">: </span>Short Video Blocker</span><span class="visit-arrow" aria-hidden="true">↗</span></h3>
+            </a>
+            <p>Block apps when Reels or Shorts appear on iPhone and iPad. On Mac, hide short videos while browsing in Safari.</p>
+            <div class="project-footer"><span>iPhone, iPad, Mac</span><a href="https://apps.apple.com/us/app/slowth-block-reels/id6764140763">App Store</a></div>
+          </article>
+          <article class="project raylio">
+            <a class="project-link" href="https://raylio.app/">
+              <div class="art" aria-hidden="true"><img src="img/raylio-icon.png" alt="" width="180" height="180"></div>
+              <h3>Raylio<span class="subtitle"><span class="sr-only">: </span>UV Index</span><span class="visit-arrow" aria-hidden="true">↗</span></h3>
+            </a>
+            <p>Check the clear-sky UV Index, even with no signal. See the sun’s path on a 3D map, save places for a trip, and add widgets.</p>
+            <div class="project-footer"><span>iPhone, iPad, Apple Watch</span><a href="https://apps.apple.com/app/id6840939084">App Store</a></div>
+          </article>
+          <article class="project zorro">
+            <a class="project-link" href="youtube-dislike-for-safari/">
+              <div class="art" aria-hidden="true"><img src="youtube-dislike-for-safari/img/icon.png" alt="" width="512" height="512"></div>
+              <h3>Zorro<span class="subtitle"><span class="sr-only">: </span>Dislikes for YouTube</span><span class="visit-arrow" aria-hidden="true">↗</span></h3>
+            </a>
+            <p>See estimated YouTube dislikes in Safari, or check a video from the iPhone and iPad share sheet. Powered by Return YouTube Dislike.</p>
+            <div class="project-footer"><span>iPhone, iPad, Mac</span><div><a href="https://apps.apple.com/us/app/zorro-dislikes-for-youtube/id6829810650">App Store</a><a href="https://github.com/skar404/youtube-dislike-for-safari">GitHub</a></div></div>
+          </article>
+          <article class="project camera" id="glitchy-camera">
+            <a class="project-link" id="glitch-camera" href="https://glitchy.camera/">
+              <div class="art" aria-hidden="true"><img src="camera/img/icon.png" alt="" width="256" height="256"></div>
+              <h3>Glitchy Camera<span class="subtitle"><span class="sr-only">: </span>Film &amp; Digicam</span><span class="visit-arrow" aria-hidden="true">↗</span></h3>
+            </a>
+            <p>Shoot on iPhone with film stocks, digicam looks and live glitch effects.</p>
+            <div class="project-footer"><span>iPhone · In development</span><a href="https://mastodon.social/@den_malin">Project updates</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="connect" class="contact" aria-labelledby="connect-title">
+        <h2 id="connect-title" class="section-title">Connect</h2>
+        <ul class="contact-list">
+          <li><a href="https://mastodon.social/@den_malin" rel="me"><span>Mastodon · Project updates</span><strong>@den_malin</strong></a></li>
+          <li><a href="mailto:denis@malina.page"><span>Email</span><strong>denis@malina.page</strong></a></li>
+          <li><a href="https://t.me/denis_malin"><span>Telegram</span><strong>@denis_malin</strong></a></li>
+          <li><a href="https://t.me/cod_percolator"><span>Channel</span><strong>A cod in the percolator</strong></a></li>
+          <li><a href="https://github.com/skar404"><span>GitHub</span><strong>@skar404</strong></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer>© 2026 Denis Malin</footer>
   </div>
-
-  <div class="card">
-    <img class="card-icon" src="img/raylio-icon.png?v=1" alt="Raylio owl app icon" width="56" height="56" />
-    <div class="card-body">
-      <div class="card-title"><a href="https://raylio.app/">Raylio: UV Index</a></div>
-      <p class="card-blurb">
-        The clear-sky UV Index for your place, even with no signal. See the sun's
-        path on a 3D map, save places for your trip, add widgets. iPhone, iPad, Apple Watch.
-      </p>
-      <div class="card-links">
-        <a href="https://raylio.app/">Open site →</a>
-        <a href="https://apps.apple.com/app/id6840939084">App Store</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <img class="card-icon" src="youtube-dislike-for-safari/img/icon.png" alt="Zorro fox app icon" width="56" height="56" />
-    <div class="card-body">
-      <div class="card-title"><a href="youtube-dislike-for-safari/">Zorro: Dislikes for YouTube</a></div>
-      <p class="card-blurb">
-        See estimated YouTube dislikes in Safari, or check a video from the share
-        sheet on iPhone and iPad. Powered by Return YouTube Dislike. Also on Mac.
-      </p>
-      <div class="card-links">
-        <a href="youtube-dislike-for-safari/">Open site →</a>
-        <a href="https://apps.apple.com/us/app/zorro-dislikes-for-youtube/id6829810650">App Store</a>
-        <a href="https://github.com/skar404/youtube-dislike-for-safari">GitHub</a>
-      </div>
-    </div>
-  </div>
-
-  <h2>Connect</h2>
-  <ul class="connect">
-    <li><span class="label">Telegram</span><a href="https://t.me/denis_malin">@denis_malin</a></li>
-    <li><span class="label">Channel</span><a href="https://t.me/cod_percolator">A cod in the percolator</a></li>
-    <li><span class="label">GitHub</span><a href="https://github.com/skar404">@skar404</a></li>
-    <li><span class="label">Email</span><a href="mailto:denis@malina.page">denis@malina.page</a></li>
-  </ul>
-
-  <footer>© 2026 Denis Malin</footer>
-</div>
+  <script type="module">
+    if (new URLSearchParams(location.search).has("logos")) {
+      import("./experiments/logos/picker.js");
+    }
+  </script>
 </body>
 </html>
