@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="img/gecko.png">
   <link rel="stylesheet" href="studio.css?v=508b96f437">
-  <link rel="stylesheet" href="style.css?v=04f6f49a8e">
+  <link rel="stylesheet" href="style.css?v=97b542d92f">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -82,8 +82,12 @@
     <footer>© 2026 Denis Malin</footer>
   </div>
   <script type="module">
-    if (new URLSearchParams(location.search).has("logos")) {
+    const preview = new URLSearchParams(location.search);
+    if (preview.has("logos")) {
       import("./experiments/logos/picker.js");
+    }
+    if (preview.has("fonts")) {
+      import("./experiments/fonts/picker.js");
     }
   </script>
 </body>

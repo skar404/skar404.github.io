@@ -154,14 +154,7 @@ h2, h3 {
 }
 .zorro .art {
   --tilt: -5deg;
-  background: var(--studio-zorro);
-}
-.zorro .art::before {
-  width: 160%;
-  height: 225%;
-  transform: skewY(-17deg) rotate(-5deg);
-  background-image: linear-gradient(#45617420 1px, transparent 1px), linear-gradient(90deg, #45617420 1px, transparent 1px);
-  background-size: 29px 29px;
+  background: var(--studio-zorro) url("youtube-dislike-for-safari/img/grid.png") center / 224px 336px repeat;
 }
 .camera .art {
   --tilt: 5deg;
