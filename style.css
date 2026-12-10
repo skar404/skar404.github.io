@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("experiments/fonts/barlow-condensed.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
 * { box-sizing: border-box; }
 html { scroll-padding-block: 1rem; }
 body {
@@ -74,6 +80,24 @@ h2, h3 {
   font-weight: 550;
   line-height: 1.08;
   letter-spacing: -.045em;
+}
+.intro:is([data-font="barlow"], [data-font="barlow-mark"]) h1 {
+  font-family: "Barlow Condensed", var(--studio-sans);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 6.6vw, 5.7rem);
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+}
+.intro[data-font="barlow-mark"] .surname {
+  display: inline-block;
+  padding-inline: .1em;
+  line-height: .88;
+  color: var(--studio-paper);
+  background: var(--studio-ink);
+}
+.intro[data-font="barlow-mark"] .surname::selection {
+  color: var(--studio-paper);
+  background: var(--studio-accent);
 }
 .intro-copy {
   margin-top: 12px;

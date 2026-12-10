@@ -1,16 +1,17 @@
 const options = [
-  ["current", "Текущий"],
+  ["current", "Системный"],
   ["bricolage", "Bricolage Grotesque"],
   ["instrument", "Instrument Serif"],
   ["barlow", "Barlow Condensed"],
+  ["barlow-mark", "Barlow · акцент на фамилии"],
 ];
 const url = new URL(location.href);
 const requested = url.searchParams.get("fonts");
-const selected = options.some(([key]) => key === requested) ? requested : "bricolage";
 const intro = document.querySelector(".intro");
+const selected = options.some(([key]) => key === requested) ? requested : intro.dataset.font;
 const styles = document.createElement("link");
 styles.rel = "stylesheet";
-styles.href = new URL("./picker.css", import.meta.url).href;
+styles.href = new URL("./picker.css?v=c716c19760", import.meta.url).href;
 document.head.append(styles);
 
 const picker = document.createElement("fieldset");

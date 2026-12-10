@@ -10,12 +10,6 @@
   font-weight: 400;
   font-display: swap;
 }
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("barlow-condensed.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
 .intro[data-font="bricolage"] h1 {
   font-family: "Bricolage Grotesque", var(--studio-sans);
   font-weight: 650;
@@ -26,13 +20,6 @@
   font-weight: 400;
   font-size: clamp(2.6rem, 7.4vw, 6.4rem);
   letter-spacing: -.035em;
-}
-.intro[data-font="barlow"] h1 {
-  font-family: "Barlow Condensed", var(--studio-sans);
-  font-weight: 600;
-  font-size: clamp(2.25rem, 6.6vw, 5.7rem);
-  letter-spacing: -.015em;
-  text-transform: uppercase;
 }
 .font-picker {
   min-inline-size: 0;
