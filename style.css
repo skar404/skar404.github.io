@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Barlow Condensed";
-  src: url("experiments/fonts/barlow-condensed.woff2") format("woff2");
+  src: url("fonts/barlow-condensed.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
@@ -76,26 +76,21 @@ h2, h3 {
   font-weight: 400;
 }
 .intro h1 {
-  font-size: clamp(2.75rem, 6vw, 5rem);
-  font-weight: 550;
-  line-height: 1.08;
-  letter-spacing: -.045em;
-}
-.intro:is([data-font="barlow"], [data-font="barlow-mark"]) h1 {
   font-family: "Barlow Condensed", var(--studio-sans);
   font-weight: 600;
   font-size: clamp(2.25rem, 6.6vw, 5.7rem);
+  line-height: 1.08;
   letter-spacing: -.015em;
   text-transform: uppercase;
 }
-.intro[data-font="barlow-mark"] .surname {
+.intro .surname {
   display: inline-block;
   padding-inline: .1em;
   line-height: .88;
   color: var(--studio-paper);
   background: var(--studio-ink);
 }
-.intro[data-font="barlow-mark"] .surname::selection {
+.intro .surname::selection {
   color: var(--studio-paper);
   background: var(--studio-accent);
 }
@@ -281,7 +276,6 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
   .contact { margin-top: 52px; }
 }
 @media (max-width: 600px) {
-  .intro h1 { font-size: clamp(2.1rem, 8.5vw, 2.75rem); }
   .intro-copy { margin-top: 6px; }
 }
 @media (max-width: 380px) {

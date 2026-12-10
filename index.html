@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="img/gecko.png">
   <link rel="stylesheet" href="studio.css?v=508b96f437">
-  <link rel="stylesheet" href="style.css?v=ec1c6f8c17">
+  <link rel="stylesheet" href="style.css?v=16480c3c12">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,7 +22,7 @@
     </header>
 
     <main id="main">
-      <header class="intro" data-font="barlow-mark">
+      <header class="intro">
         <div>
           <h1>Denis <span class="surname">Malin</span></h1>
           <p class="intro-copy">Software engineer. I build small, opinionated tools, climb rocks, and take photos.</p>
@@ -81,14 +81,5 @@
     </main>
     <footer>© 2026 Denis Malin</footer>
   </div>
-  <script type="module">
-    const preview = new URLSearchParams(location.search);
-    if (preview.has("logos")) {
-      import("./experiments/logos/picker.js");
-    }
-    if (preview.has("fonts")) {
-      import("./experiments/fonts/picker.js?v=9cc1d22c52");
-    }
-  </script>
 </body>
 </html>
