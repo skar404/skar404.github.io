@@ -1,0 +1,166 @@
+/* Photo Lab pages: the Zorro page layout with a warm tint taken from the app icon. */
+:root { --photolab-tint: #f1dcc4; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--studio-paper);
+  color: var(--studio-ink);
+  font: 1rem/1.6 var(--studio-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.shell {
+  width: min(var(--studio-width), calc(100% - 2 * var(--studio-gutter)));
+  margin-inline: auto;
+}
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { color: var(--studio-accent); }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2 { font-family: var(--studio-display); font-weight: 400; }
+h1 { font-size: clamp(3.6rem, 6.6vw, 6.5rem); line-height: .96; letter-spacing: -.055em; }
+h1 em { color: var(--studio-accent); }
+h2 { font-size: clamp(2.15rem, 3.3vw, 3.4rem); line-height: 1.1; letter-spacing: -.042em; }
+h3 { font-size: 1.12rem; }
+p, dd, li { color: var(--studio-muted); }
+b, strong, dt { color: var(--studio-ink); }
+.skip-link {
+  position: absolute;
+  inset: 0 auto auto 12px;
+  z-index: 5;
+  transform: translateY(-150%);
+  background: var(--studio-paper);
+  padding: .6rem 1rem;
+}
+.skip-link:focus { transform: translateY(12px); }
+.masthead, .nav, .actions, .footer-row, footer nav {
+  display: flex;
+  align-items: center;
+}
+.masthead, .footer-row { justify-content: space-between; }
+.masthead {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--studio-rule);
+  gap: 16px;
+}
+.nav a, footer a { text-decoration: none; }
+.nav, footer nav { flex-wrap: wrap; gap: 4px clamp(14px, 2.1vw, 30px); }
+.nav a, footer a { display: inline-block; padding-block: 6px; font-size: .875rem; }
+.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: center;
+  padding-block: clamp(32px, 4.7vw, 70px);
+}
+.kicker, .platforms, figcaption, .meta {
+  font-family: var(--studio-mono);
+  font-size: .78rem;
+  color: var(--studio-muted);
+}
+.kicker { margin-block-end: 1.4rem; letter-spacing: .075em; text-transform: uppercase; }
+.lede { max-width: 43ch; margin-top: 1.3rem; font-size: clamp(1.05rem, 1.3vw, 1.24rem); line-height: 1.55; }
+.actions { flex-wrap: wrap; gap: 12px 20px; margin-block: 24px 14px; }
+.text-action { padding-block: 8px; font-size: .92rem; font-weight: 600; }
+.text-action span { display: inline-block; margin-inline-start: .25em; }
+.platforms { font-size: .73rem; line-height: 1.6; }
+.product-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.04;
+  border-radius: 18px;
+  background: var(--photolab-tint);
+}
+/* Until there are screenshots, the icon carries the art panel. */
+.app-tile {
+  width: 46%;
+  height: auto;
+  border-radius: 23%;
+  transform: rotate(-5deg);
+  box-shadow: 0 16px 26px -10px #4a2a1466;
+}
+.gallery, .features, .explanation {
+  border-top: 1px solid var(--studio-rule);
+  padding-block: clamp(34px, 5vw, 70px);
+}
+.gallery > p { margin-block: 10px 24px; font-size: .95rem; }
+.screenshots-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.48fr;
+  align-items: stretch;
+  gap: clamp(12px, 2vw, 28px);
+}
+.screenshots-row figure a {
+  display: grid;
+  place-items: center;
+  background: #edefe9;
+  height: clamp(190px, 27vw, 320px);
+  padding: clamp(10px, 2vw, 28px);
+  border-radius: 14px;
+}
+.screenshots-row figure a:hover { background: var(--photolab-tint); }
+.screenshots-row img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+figcaption { padding-block-start: 10px; }
+.features, .explanation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  column-gap: clamp(26px, 6vw, 86px);
+  row-gap: 14px;
+}
+.explanation > p { grid-column: 2; max-width: 65ch; }
+.features ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+  list-style: none;
+  padding: 0;
+}
+.features b { display: block; margin-bottom: .25em; }
+.document { max-width: 70ch; margin-inline: auto; padding-block: clamp(44px, 6vw, 86px); overflow-wrap: anywhere; }
+.document-heading { margin-block-end: 28px; }
+.document h1 { font-size: clamp(3.6rem, 6vw, 5.7rem); }
+.document h2 {
+  margin-block: 2.7rem 1rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--studio-rule);
+  font-size: clamp(1.9rem, 3.3vw, 2.7rem);
+  scroll-margin-top: 18px;
+}
+.document h3, .faq dt { margin: 1.5rem 0 .45rem; }
+.document p + p { margin-top: .9em; }
+.document ol { padding-inline-start: 1.45em; }
+.document li + li { margin-top: .45em; }
+.document code { font: .89em var(--studio-mono); }
+.document a, .explanation a { color: var(--studio-accent); }
+.faq dt { font-weight: 650; }
+.faq dd { margin: 0; }
+footer { border-top: 1px solid var(--studio-rule); padding-block: 22px 36px; }
+.footer-row { flex-wrap: wrap; gap: 12px 22px; font-size: .875rem; }
+footer p { margin: 8px 0 0; font-size: .8rem; }
+
+@media (max-width: 760px) {
+  .intro { grid-template-columns: 1fr; gap: 24px; }
+  .product-art { aspect-ratio: 1.1; }
+  .phone { width: 37%; }
+  .features, .explanation { grid-template-columns: 1fr; gap: 20px; }
+  .explanation > p { grid-column: auto; }
+}
+
+@media (max-width: 560px) {
+  .masthead { flex-wrap: wrap; gap: 8px 20px; padding-block: 14px 10px; }
+  .nav { gap: 2px 18px; }
+  .features ul { grid-template-columns: 1fr; gap: 18px; }
+  .screenshots-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .screenshots-row .mac { grid-column: 1 / -1; }
+  .screenshots-row .mac a { height: auto; }
+  .screenshots-row .mac img { width: 100%; height: auto; }
+}
