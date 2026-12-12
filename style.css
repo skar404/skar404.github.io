@@ -183,6 +183,18 @@ h2, h3 {
   inset: 0;
   background: repeating-radial-gradient(circle at 79% 105%, transparent 0 13px, #725f7d24 14px 15px, transparent 16px 23px);
 }
+.photolab .art {
+  --tilt: -6deg;
+  background: #f1dcc4;
+}
+/* A contact sheet: rows of frames behind the icon. */
+.photolab .art::before {
+  inset: -20% -10%;
+  transform: rotate(-9deg);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, #8a4b2224 14px 15px, transparent 15px 78px, #8a4b2224 78px 79px, transparent 79px 92px),
+    repeating-linear-gradient(0deg, transparent 0 12px, #8a4b2224 12px 13px, transparent 13px 60px, #8a4b2224 60px 61px, transparent 61px 72px);
+}
 .project h3 {
   position: relative;
   margin-top: 15px;
