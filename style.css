@@ -195,6 +195,15 @@ h2, h3 {
     repeating-linear-gradient(90deg, transparent 0 14px, #8a4b2224 14px 15px, transparent 15px 78px, #8a4b2224 78px 79px, transparent 79px 92px),
     repeating-linear-gradient(0deg, transparent 0 12px, #8a4b2224 12px 13px, transparent 13px 60px, #8a4b2224 60px 61px, transparent 61px 72px);
 }
+.arrivals .art {
+  --tilt: 5deg;
+  background: #d6dcef;
+}
+/* Flight paths: dotted arcs behind the globe icon. */
+.arrivals .art::before {
+  inset: 0;
+  background: repeating-radial-gradient(circle at 18% 110%, transparent 0 22px, #2c3a6b2e 23px 24px, transparent 25px 38px);
+}
 .project h3 {
   position: relative;
   margin-top: 15px;
