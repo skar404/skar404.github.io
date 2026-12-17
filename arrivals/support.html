@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Arrivals — Support</title>
-  <meta name="description" content="How Arrivals counts country days, Schengen 90/180, flight import, sharing and your data." />
+  <meta name="description" content="Help and frequently asked questions for Arrivals: Travel Tracker for iPhone." />
   <link rel="canonical" href="https://malina.page/arrivals/support.html" />
-  <link rel="icon" type="image/png" href="img/icon.png" />
-  <link rel="apple-touch-icon" href="img/icon.png" />
+  <link rel="icon" type="image/png" href="img/icon.png?v=50bebc2100" />
+  <link rel="apple-touch-icon" href="img/icon.png?v=50bebc2100" />
   <meta name="theme-color" content="#f8f7f2" />
   <link rel="stylesheet" href="../studio.css?v=508b96f437" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=4c902bfec7" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -29,56 +29,182 @@
   </header>
   <main id="main" class="document">
     <header class="document-heading">
-      <p class="kicker">Arrivals for iPhone</p>
+      <p class="kicker">Arrivals: Travel Tracker for iPhone</p>
       <h1>Support</h1>
     </header>
-    <p class="lede">Arrivals counts the days you have spent in every country from your photos, your location and your flights, all on your iPhone.</p>
+    <p class="lede">Choose your passport, and Arrivals estimates how many days you can still stay in the country you are in.
+  It fills in your days from your photos, location and flights, all on your iPhone.</p>
 
-    <h2>Getting started</h2>
+    <h2>Get in touch</h2>
+    <p>Need help or found a bug? Write to <a href="mailto:denis@malina.page">denis@malina.page</a>.
+    Please include your iPhone model, iOS version and the app version. To find it, tap the gear on the Passport tab and
+    scroll to the bottom of Settings. Do not send exports or screenshots with personal data unless you are happy to
+    share them.</p>
+
+    <h2>Days left</h2>
+    <dl class="faq">
+      <dt>How does Arrivals work out how long I can stay?</dt>
+      <dd>
+        <p>It looks up the rule for your passport and the country you are in, then counts the days of your visit. The rules are
+        built into the app and are for an ordinary passport and a short tourist visit. Tap the number of days to see the
+        rule, the date it was checked and the official page.</p>
+        <p>In countries that limit each visit, the app counts this visit only. Your earlier visits may also count there, so
+        check the official rule.</p>
+      </dd>
+      <dt>Can I rely on the number?</dt>
+      <dd>
+        <p>Treat it as an estimate, not legal, immigration or tax advice. Missing photos or location can hide a day. Rules can
+        change without notice, and the app learns about changes only when you update it. Border authorities decide. Check
+        the official source before you travel or change your plans.</p>
+      </dd>
+      <dt>I have a visa or a residence permit. What do I do?</dt>
+      <dd>
+        <p>On the Passport tab tap the number of days. Choose <b>My visa or permit</b> and enter the last day you are allowed
+        to stay, or choose <b>No limit</b> if you are a resident or citizen. Then tap <b>Save</b>.</p>
+      </dd>
+      <dt>The app shows no number for my country. Why?</dt>
+      <dd>
+        <p>Either you have no limit there, the rule lists a visa, or the app has no clear rule for your passport. If you know
+        your last allowed day, you can enter it yourself.</p>
+      </dd>
+      <dt>Why does the app ask if I am still in a country, or if I was there all the time?</dt>
+      <dd>
+        <p>It has had no record of you for a while, so it cannot be sure.</p>
+        <ul>
+          <li>After a few days it asks if you are still in the country, and later where you are now.</li>
+          <li>If there are more than 14 days without a record between two days in the same country, it asks if you were there
+            on all those days. Choose <b>Yes, all days</b>, or say that you left and enter the day you came back.</li>
+        </ul>
+        <p>Until you answer, those days are not counted, so you may have fewer days left than the app can tell. To change an
+        answer about a long gap, tap one of its days in the calendar.</p>
+      </dd>
+      <dt>How is the Schengen 90/180 number worked out?</dt>
+      <dd>
+        <p>Where the 90/180 rule applies to your passport, Arrivals counts your days in all Schengen countries together, within
+        the last 180 days. Entry and exit days count as full days. Gaps of up to 14 days between two records in the same
+        country are filled in and marked as estimated. For longer gaps the app asks you; until you answer, it says “at least”
+        so many days are used. Days in a country where you entered
+        your own visa or permit are left out. Open a Schengen country to see the days used.</p>
+      </dd>
+      <dt>How do reminders work?</dt>
+      <dd>
+        <p>Turn them on with <b>Remind me before the last day</b> on the Passport tab, or in Settings. Arrivals can remind you
+        2 weeks, 1 week and 1 day before your estimated last day, and again when it is reached. It may also remind you to answer
+        a question that your limit depends on. If the app has not seen you in the
+        country for a few days, it sends fewer reminders. Notifications must be allowed in iOS Settings › Arrivals.</p>
+      </dd>
+    </dl>
+
+    <h2>Your days</h2>
     <dl class="faq">
       <dt>How does Arrivals know where I have been?</dt>
-      <dd>From the date and location of your photos, the low-power location changes iOS reports (optional), and flights you import from a Flighty CSV export (optional). Countries are found with borders built into the app, without the internet.</dd>
-      <dt>It found no countries, or too few</dt>
-      <dd>Only photos with a location count; screenshots and many messenger images have none. If you allowed access to selected photos only, Arrivals sees only those: allow all photos in <b>iOS Settings → Arrivals → Photos</b>, then tap <b>Re-scan whole library</b> in the app’s Settings tab. Importing your flights fills the days between photos.</dd>
-      <dt>Why “Always” location access?</dt>
-      <dd>With Always, Arrivals notices when you arrive in another country even when the app is closed, using the low-power location changes of iOS, not continuous GPS. It is optional; the app works with photos and flights alone.</dd>
+      <dd>
+        <p>From four sources, all on your iPhone:</p>
+        <ul>
+          <li>the date and location of your photos;</li>
+          <li>low-power location changes reported by iOS (optional);</li>
+          <li>flights you import from a Flighty CSV export (optional);</li>
+          <li>your own answers.</li>
+        </ul>
+        <p>The country for each place is found with borders built into the app, without the internet.</p>
+      </dd>
+      <dt>A day is wrong or missing. What can I do?</dt>
+      <dd>
+        <p>On the Passport tab tap the day in the calendar. You see the country and where the record came from. If
+        your photos and flights disagree about that day, you can answer there or change your answer; you can also answer
+        about a long gap, or remove an answer about where you were. Other days cannot be edited by hand. For missing days, import your flights or let the
+        app check all photos again. Tap <b>All months</b> for earlier days.</p>
+      </dd>
+      <dt>The app found no days, or too few. Why?</dt>
+      <dd>
+        <ul>
+          <li>Only photos with a location count. Screenshots, many images from messengers, and photos taken with camera
+            location turned off are skipped.</li>
+          <li>If you allowed access to selected photos only, Arrivals sees only those. Allow all photos in
+            iOS Settings › Arrivals › Photos.</li>
+          <li>New photos are checked each time you open the app. To find older photos you added later, open
+            Settings › Photos › <b>Check all photos again</b>.</li>
+          <li>Import your flights to fill in the days between them.</li>
+        </ul>
+      </dd>
+      <dt>Why does Arrivals ask where I was on some days?</dt>
+      <dd>
+        <p>Your flights say one country and your photos or location say another, for example after a side trip by train. Choose
+        the country you were in, or say you were in both. If it helps, you can look at up to three small previews of your
+        photos from those days. You can change the answer later from the calendar.</p>
+      </dd>
       <dt>How do I import my flights?</dt>
-      <dd>In Flighty, export your flights as a CSV file. In Arrivals open <b>Settings → Flights → Import flights from Flighty</b> and choose the file, or share the file to Arrivals. Importing the same file again does not create duplicates.</dd>
+      <dd>
+        <p>In Flighty, export your flights as a CSV file. In Arrivals tap the gear on the Passport tab, then Flights ›
+        <b>Choose a flights file</b>. You can also share the file to Arrivals with “Open in Arrivals”. Only airports, times,
+        airline and flight number are kept. Importing the same file again does not create duplicates. Flights that have not
+        happened yet are skipped, so import again after your trip.</p>
+      </dd>
+      <dt>Why does Arrivals ask for “Always” location access?</dt>
+      <dd>
+        <p>With “Always”, Arrivals notices when you arrive in another country even when the app is closed. It uses the low-power
+        location changes and visits of iOS, not continuous GPS. It is optional, and you can change it any time in
+        iOS Settings › Arrivals › Location.</p>
+      </dd>
+      <dt>Is the 183-day number my tax residency?</dt>
+      <dd>
+        <p>No. 183 days is a common threshold, but rules differ by country and often use other tests too. For each country
+        Arrivals shows your days this year and in the last 365 days, as an estimate.</p>
+      </dd>
     </dl>
 
-    <h2>Counting</h2>
-    <dl class="faq">
-      <dt>What is a conflict?</dt>
-      <dd>A day where your flights say one country and your photos or location say another. Choose Flights, Photos or Both. <b>Show photos</b> shows up to three small previews from those days to help you remember. You can change your choice later.</dd>
-      <dt>How is the Schengen 90/180 number worked out?</dt>
-      <dd>Arrivals counts the days in Schengen countries in the 180 days up to today. Entry and exit days count as full days; days without any record count as outside Schengen. The Stay tab also shows how long you may stay if you enter today.</dd>
-      <dt>Can I rely on the numbers for a visa or tax decision?</dt>
-      <dd>Treat them as an estimate, not legal or tax advice. Missing photos or location can make a day disappear. Check official sources or an advisor before you decide.</dd>
-      <dt>A border looks wrong to me</dt>
-      <dd>Borders come from the public-domain Natural Earth dataset and follow its default view. They are no statement on disputed territories.</dd>
-    </dl>
-
-    <h2>Sharing</h2>
+    <h2>Map and sharing</h2>
     <dl class="faq">
       <dt>How do I make a travel passport or a Journey video?</dt>
-      <dd>On the Map tab tap the share button. Under <b>Passport</b> pick a style and a size and share an image or a video. Under <b>Journey</b> pick a year and make a video of your trips over the globe.</dd>
-      <dt>Some favourite photos are missing from my Journey</dt>
-      <dd>Arrivals uses only favourite photos that have a location and are stored on your iPhone. It never downloads photos from iCloud, so photos kept only in iCloud are skipped.</dd>
+      <dd>
+        <p>On the Map tab tap the share button at the top right. <b>Passport</b> makes a picture with stamps of countries you visited.
+        <b>Journey</b> makes a video of one year, in which a plane and a car travel between your countries over the globe. It
+        needs at least two countries in that year. To change the year, choose it on the map first.</p>
+      </dd>
+      <dt>Some favorite photos are missing from my Journey video.</dt>
+      <dd>
+        <p>Arrivals uses up to 12 favorite photos of that year that have a location and are stored on your iPhone. Photos kept
+        only in iCloud are skipped. You can also turn <b>Use favorite photos</b> off.</p>
+      </dd>
+      <dt>The passport cover does not look exactly like mine.</dt>
+      <dd>
+        <p>The covers are drawn for the app and their colors are approximate. They are not copies of real documents.</p>
+      </dd>
+      <dt>A border or territory looks wrong to me.</dt>
+      <dd>
+        <p>Borders come from the public-domain Natural Earth dataset and follow its default view. They are no statement
+        on disputed territories.</p>
+      </dd>
     </dl>
 
     <h2>Your data</h2>
     <dl class="faq">
-      <dt>Is there an account or sync?</dt>
-      <dd>No. Everything is stored on your iPhone and nothing is sent anywhere unless you share it. See the <a href="privacy.html">privacy policy</a>.</dd>
-      <dt>I got a new iPhone</dt>
-      <dd>Restore it from a backup of the old one, or just install Arrivals again: your photos rebuild the days, and you can import your flights again.</dd>
+      <dt>Where is my data? Is there an account or sync?</dt>
+      <dd>
+        <p>Everything is stored on your iPhone. There is no account, no server and no sync. Your data leaves the phone only when
+        you share a picture or a video, or export your days yourself. See the <a href="privacy.html">privacy policy</a>.</p>
+      </dd>
+      <dt>I got a new iPhone. How do I keep my days?</dt>
+      <dd>
+        <p>Restore the new iPhone from an iCloud or computer backup of the old one; app data is normally part of the backup.
+        Otherwise install Arrivals again: it reads the days from your photos, and you can import your flights again. Your
+        passport, visa dates and answers then have to be entered again.</p>
+      </dd>
       <dt>How do I export or delete my data?</dt>
-      <dd><b>Settings → Your data</b>: Export data saves everything as a JSON file; Delete all data removes every counted day and imported flight. Your photos are never changed.</dd>
+      <dd>
+        <p>Tap the gear on the Passport tab. <b>Export</b> saves your days, flights and answers about days as a JSON file; your
+        passport and visa dates are not included. The app cannot read this file back in. <b>Delete…</b> removes every day,
+        flight, answer and passport setting. Your photos are never changed.</p>
+      </dd>
+      <dt>Where do the visa rules come from?</dt>
+      <dd>
+        <p>They are based on the Entry Requirements Dataset v1.3.0 by TravelRequirements.info (AXG Sp. z o.o.,
+        <a href="https://travelrequirements.info/data">travelrequirements.info/data</a>), licensed under
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We changed it: converted it to a compact form,
+        left out uncertain day limits, and added newer rules from official pages. All sources are listed in the app under
+        Settings › Privacy and sources.</p>
+      </dd>
     </dl>
-
-    <h2>Get in touch</h2>
-    <p><a href="mailto:denis@malina.page?subject=Arrivals%20support">denis@malina.page</a></p>
-    <p>Include your iPhone model, iOS version, app version, and what you expected to happen. Please don’t attach exports or screenshots with personal data unless you are happy to share them.</p>
   </main>
   <footer>
     <div class="footer-row">
