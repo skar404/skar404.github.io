@@ -87,7 +87,7 @@ html { overflow-x: clip; }
   height: calc(100% + 96px);
   filter: blur(26px) saturate(1.1);
 }
-.hero-backdrop::before { content: ""; background: url("video/map-tour-poster.webp?v=438ad087") center / cover; }
+.hero-backdrop::before { content: ""; background: url("video/map-tour-poster.webp?v=8ca43552") center / cover; }
 .hero-blur { display: block; opacity: 0; transition: opacity .8s; }
 .hero-blur.is-live { opacity: 1; }
 .hero-backdrop::after {
@@ -99,7 +99,7 @@ html { overflow-x: clip; }
 .hero-band .masthead { border-bottom-color: color-mix(in srgb, var(--studio-ink) 18%, transparent); }
 .hero-band .lede, .hero-band .platforms, .hero-band .kicker { color: var(--studio-ink); }
 
-/* A crisp pixel window into the same tour, leaning in 3D. */
+/* A window into the same tour, leaning in 3D. */
 .map-card { perspective: 1400px; }
 .map-card-body {
   --tilt-x: 4deg;
@@ -118,15 +118,12 @@ html { overflow-x: clip; }
   background: var(--arrivals-tint);
   box-shadow: 0 34px 50px -28px #123636aa, 0 10px 18px -12px #12363666;
 }
-/* One art pixel of the video is a whole number of device pixels (sized by the script). */
 .map-video {
   position: absolute;
   inset: 0;
-  width: var(--art-size, 100%);
-  height: var(--art-size, 100%);
-  max-width: none;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  image-rendering: pixelated;
 }
 
 /* The arrivals board: dark, monospaced, one tile per letter. */
@@ -199,6 +196,7 @@ html { overflow-x: clip; }
   transition: opacity .35s, transform .5s cubic-bezier(.2, .7, .2, 1);
 }
 .motion .stay-note:not(.is-on) { opacity: 0; transform: translateZ(90px) translateY(-14px) scale(.96); }
+.motion .stay-note.is-past { filter: grayscale(1); opacity: 0; transition: filter .5s, opacity 3.5s ease-in .5s; }
 .stay-note img { flex: none; border-radius: 8px; }
 .stay-note p { display: grid; gap: 1px; margin: 0; line-height: 1.25; }
 .note-app { font-family: var(--studio-mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--studio-muted); }
@@ -330,27 +328,11 @@ footer p { margin: 8px 0 0; font-size: .8rem; }
   .intro { grid-template-columns: 1fr; gap: 24px; }
   .map-card { max-width: 520px; width: 100%; justify-self: center; }
   .arrival { inset: auto auto 14px 10px; }
-  /* On a phone the map comes first, edge to edge, from the very top: the header lies over it. */
-  .hero-band { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .hero-band > .masthead { grid-area: 1 / 1; align-self: start; position: relative; z-index: 2; border-bottom: 0; }
-  .hero-band > .masthead::before {
-    content: "";
-    position: absolute;
-    inset: 0 calc(50% - 50vw);
-    z-index: -1;
-    background: color-mix(in srgb, var(--studio-paper) 74%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid color-mix(in srgb, var(--studio-ink) 12%, transparent);
-  }
-  .hero-band > .intro { grid-area: 1 / 1; padding-top: 0; }
-  .map-card { order: -1; justify-self: stretch; max-width: none; width: auto; margin-inline: calc(50% - 50vw); }
-  .map-card-body { transform: none; }
-  .map-window { aspect-ratio: .86; border-radius: 0 0 22px 22px; }
-  .stay-note { inset: calc(var(--head, 92px) + 10px) 10px auto auto; }
-  .stay-note, .arrival { transform: none; }
-  .motion .stay-note:not(.is-on) { transform: translateY(-14px) scale(.96); }
-  .motion .arrival:not(.is-here) { transform: translateY(16px); }
+  /* On a phone the map card comes first, right under the header; the kicker line goes. */
+  .map-card { order: -1; }
+  .intro { padding-top: 20px; }
+  .intro .kicker { display: none; }
+  .stay-note { inset: 10px 10px auto auto; }
   .hero-backdrop::after { background: color-mix(in srgb, var(--studio-paper) 78%, transparent); }
   .features, .explanation { grid-template-columns: 1fr; gap: 20px; }
   /* On a phone: short switches in a row, the phone under them, the chosen point's text under it. */
