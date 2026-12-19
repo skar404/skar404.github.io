@@ -1,45 +1,45 @@
 {
- "duration": 55.63,
+ "duration": 53.73,
  "fps": 30,
- "frames": 1669,
+ "frames": 1612,
  "stops": [
   {
-   "arrive": 4.97,
-   "country": "Switzerland",
-   "id": "alps",
-   "leave": 9.97,
-   "place": "Zermatt",
-   "days": 9
-  },
-  {
-   "arrive": 14.33,
-   "country": "Norway",
-   "id": "fjords",
-   "leave": 19.33,
-   "place": "Geiranger",
-   "days": 6
-  },
-  {
-   "arrive": 24.93,
+   "arrive": 0,
    "country": "Nepal",
    "id": "everest",
-   "leave": 29.93,
+   "leave": 5,
    "place": "Namche Bazaar",
    "days": 14
   },
   {
-   "arrive": 35.53,
+   "arrive": 10.6,
+   "country": "Switzerland",
+   "id": "alps",
+   "leave": 15.6,
+   "place": "Zermatt",
+   "days": 9
+  },
+  {
+   "arrive": 19.97,
+   "country": "Norway",
+   "id": "fjords",
+   "leave": 24.97,
+   "place": "Geiranger",
+   "days": 6
+  },
+  {
+   "arrive": 30.57,
    "country": "Japan",
    "id": "fuji",
-   "leave": 40.53,
+   "leave": 35.57,
    "place": "Fujiyoshida",
    "days": 5
   },
   {
-   "arrive": 46.13,
+   "arrive": 41.17,
    "country": "United States",
    "id": "hawaii",
-   "leave": 51.13,
+   "leave": 46.17,
    "place": "Hilo",
    "days": 21
   }

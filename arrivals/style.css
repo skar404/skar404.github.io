@@ -99,7 +99,7 @@ html { overflow-x: clip; }
 .hero-band .masthead { border-bottom-color: color-mix(in srgb, var(--studio-ink) 18%, transparent); }
 .hero-band .lede, .hero-band .platforms, .hero-band .kicker { color: var(--studio-ink); }
 
-/* Variant A: a crisp pixel window into the same tour, leaning in 3D. */
+/* A crisp pixel window into the same tour, leaning in 3D. */
 .map-card { perspective: 1400px; }
 .map-card-body {
   --tilt-x: 4deg;
@@ -219,17 +219,6 @@ html { overflow-x: clip; }
 }
 .map-toggle:hover { color: var(--studio-paper); border-color: var(--studio-paper); }
 .map-toggle:focus-visible { outline: 2px solid var(--studio-paper); outline-offset: 2px; }
-
-/* Variant B: no window; the tour behind the hero is the picture, less blurred. */
-.hero-band.is-open .map-window { visibility: hidden; }
-.hero-band.is-open .map-card-body { transform: none; }
-.hero-band.is-open .arrival, .hero-band.is-open .arrival:not(.is-here) { inset: auto 0 28px auto; transform: none; }
-.hero-band.is-open .hero-blur, .hero-band.is-open .hero-backdrop::before { filter: blur(6px) saturate(1.1); }
-.hero-band.is-open .hero-backdrop::after {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--studio-paper) 82%, transparent) 0 64px, transparent 120px),
-    linear-gradient(90deg, color-mix(in srgb, var(--studio-paper) 86%, transparent) 0 38%, transparent 70%);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .map-card-body, .arrival { transform: none; transition: none; }
