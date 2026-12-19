@@ -1,4 +1,4 @@
-// Arrivals page: the screen switcher (the map is in map.js). No libraries and no network calls
+// Arrivals page: the screen switcher and the map video. No libraries and no network calls
 // besides the page's own images. Without scripts the page shows the first screen.
 (() => {
   'use strict';
@@ -37,4 +37,32 @@
       stage.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     }
   }));
+
+  // ---- Map video -------------------------------------------------------------
+  // Plays, muted, only while on screen; never by itself when the reader asked for less motion.
+  const video = document.querySelector('.map-video');
+  const toggle = document.querySelector('.map-toggle');
+  if (video && toggle && !reduceMotion && 'IntersectionObserver' in window) {
+    video.controls = false;
+    toggle.hidden = false;
+    let stopped = false;
+    const show = (playing) => {
+      toggle.textContent = playing ? 'Pause' : 'Play';
+      toggle.setAttribute('aria-pressed', String(!playing));
+    };
+    toggle.addEventListener('click', () => {
+      stopped = !video.paused;
+      if (stopped) video.pause(); else video.play().catch(() => {});
+    });
+    video.addEventListener('play', () => show(true));
+    video.addEventListener('pause', () => show(false));
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !stopped) {
+        video.preload = 'auto';
+        video.play().catch(() => { video.controls = true; toggle.hidden = true; });
+      } else if (!e.isIntersecting) {
+        video.pause();
+      }
+    }, { threshold: 0.35 }).observe(video);
+  }
 })();

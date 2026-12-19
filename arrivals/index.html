@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="img/icon.png?v=50bebc2100" />
   <meta name="theme-color" content="#f8f7f2" />
   <link rel="stylesheet" href="../studio.css?v=508b96f437" />
-  <link rel="stylesheet" href="style.css?v=d4e192c089" />
+  <link rel="stylesheet" href="style.css?v=98f723aa97" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -72,22 +72,16 @@
     <section class="map-section" aria-labelledby="map-title">
       <div class="map-copy">
         <h2 id="map-title">Fly over the map</h2>
-        <p>The map in Arrivals is the whole Earth in 3D, from the globe down to mountains and coastlines. Here it flies over a few places we like.</p>
-        <ol class="place-list">
-          <li><button type="button" data-place="alps" aria-pressed="false">The Alps</button></li>
-          <li><button type="button" data-place="everest" aria-pressed="false">Mount Everest</button></li>
-          <li><button type="button" data-place="fuji" aria-pressed="false">Mount Fuji</button></li>
-          <li><button type="button" data-place="hawaii" aria-pressed="false">Big Island, Hawaii</button></li>
-          <li><button type="button" data-place="patagonia" aria-pressed="false">Patagonia</button></li>
-          <li><button type="button" data-place="fjords" aria-pressed="false">The fjords of Norway</button></li>
-          <li><button type="button" data-place="kilimanjaro" aria-pressed="false">Kilimanjaro</button></li>
-          <li><button type="button" data-place="bali" aria-pressed="false">Bali and Lombok</button></li>
-        </ol>
+        <p>The map in Arrivals is the whole Earth in 3D. Zoom from the globe down to mountains, towns, forests and coastlines.</p>
+        <p>Here it flies over the Alps, the fjords of Norway, Mount Everest, Mount Fuji and the Big Island of Hawaii.</p>
+        <p class="meta">Rendered by the app. No sound.</p>
       </div>
       <div class="map-stage">
-        <img class="map-poster" src="map/poster.webp" width="900" height="900" loading="lazy" alt="The Arrivals map close up: low-poly mountains, valleys and a lake under a blue sky.">
-        <canvas class="map" width="900" height="900" hidden aria-label="The Arrivals map flying from place to place, from the globe down to the relief." role="img"></canvas>
-        <p class="map-label" aria-live="polite"><b></b><span></span></p>
+        <video class="map-video" width="720" height="720" muted loop playsinline controls preload="none"
+          poster="video/map-tour-poster.webp" aria-label="The Arrivals map flying from the globe down to the Alps, the fjords of Norway, Mount Everest, Mount Fuji and Hawaii.">
+          <source src="video/map-tour.webm" type="video/webm">
+          <source src="video/map-tour.mp4" type="video/mp4">
+        </video>
         <button class="map-toggle" type="button" aria-pressed="false" hidden>Pause</button>
       </div>
     </section>
@@ -118,10 +112,9 @@
         <a href="mailto:denis@malina.page">Contact</a>
       </nav>
     </div>
-    <p>Map data: NOAA ETOPO 2022, NASA Blue Marble and SRTM, Natural Earth. All public domain.</p>
+    <p>Map data in the app: NOAA ETOPO 2022, NASA Blue Marble, Natural Earth. All public domain.</p>
   </footer>
 </div>
-<script src="arrivals.js?v=1" defer></script>
-<script src="map.js?v=1" defer></script>
+<script src="arrivals.js?v=75db44672f" defer></script>
 </body>
 </html>
