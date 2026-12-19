@@ -16,6 +16,7 @@ body {
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { color: var(--studio-accent); }
 img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 h1, h2 { font-family: var(--studio-display); font-weight: 400; }
 h1 { font-size: clamp(3.6rem, 6.6vw, 6.5rem); line-height: .96; letter-spacing: -.055em; }
@@ -94,14 +95,73 @@ b, strong, dt { color: var(--studio-ink); }
   row-gap: 14px;
 }
 .explanation > p { grid-column: 2; max-width: 65ch; }
-.features ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 28px;
-  list-style: none;
-  padding: 0;
+/* What it does: each point is a button that shows its screen in the phone. */
+.features { align-items: center; }
+.features-copy { display: grid; gap: 22px; align-content: start; }
+.screen-tabs, .country-list { list-style: none; padding: 0; display: grid; }
+.screen-tabs { gap: 4px; }
+.screen-tabs button, .country-list button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--studio-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.features b { display: block; margin-bottom: .25em; }
+.screen-tabs button { padding: 12px 16px; border-left: 3px solid transparent; border-radius: 0 9px 9px 0; }
+.screen-tabs b { display: block; margin-bottom: .2em; }
+.screen-tabs button:hover { background: color-mix(in srgb, var(--arrivals-tint) 45%, transparent); }
+.screen-tabs button[aria-pressed="true"] { background: var(--arrivals-tint); border-left-color: var(--studio-ink); color: var(--studio-ink); }
+button:focus-visible { outline: 2px solid var(--studio-ink); outline-offset: 2px; }
+.screen-stage, .globe-stage {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+  padding: clamp(22px, 4vw, 48px) 16px 18px;
+  border-radius: 18px;
+  background: var(--arrivals-tint);
+}
+.phone {
+  width: min(300px, 70%);
+  aspect-ratio: 660 / 1434;
+  overflow: hidden;
+  border: 7px solid var(--studio-ink);
+  border-radius: 13% / 6%;
+  background: var(--studio-ink);
+  box-shadow: 0 18px 30px -14px #12363699;
+}
+.phone img { width: 100%; height: 100%; object-fit: cover; transition: opacity .18s; }
+.phone img.is-loading { opacity: .35; }
+.screen-stage .meta, .globe-copy .meta { font-size: .72rem; }
+
+/* The globe: a canvas when scripts run, a still picture when they do not. */
+.globe-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(26px, 6vw, 86px);
+  align-items: center;
+  border-top: 1px solid var(--studio-rule);
+  padding-block: clamp(34px, 5vw, 70px);
+}
+.globe-copy { display: grid; gap: 16px; align-content: start; }
+.country-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; margin-top: 6px; }
+.country-list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  color: var(--studio-ink);
+  font-size: .92rem;
+}
+.country-list span { font-family: var(--studio-mono); font-size: .78rem; color: var(--studio-muted); white-space: nowrap; }
+.country-list button:hover, .country-list button[aria-pressed="true"] { background: var(--arrivals-tint); }
+.globe-stage { padding: clamp(12px, 3vw, 32px); }
+.globe-poster, .globe { width: 100%; max-width: 520px; height: auto; aspect-ratio: 1; }
+.globe { cursor: grab; touch-action: pan-y; }
+.globe.is-dragging { cursor: grabbing; }
 .document { max-width: 70ch; margin-inline: auto; padding-block: clamp(44px, 6vw, 86px); overflow-wrap: anywhere; }
 .document-heading { margin-block-end: 28px; }
 .document h1 { font-size: clamp(3.6rem, 6vw, 5.7rem); }
@@ -129,12 +189,15 @@ footer p { margin: 8px 0 0; font-size: .8rem; }
 @media (max-width: 760px) {
   .intro { grid-template-columns: 1fr; gap: 24px; }
   .product-art { aspect-ratio: 1.1; }
-  .features, .explanation { grid-template-columns: 1fr; gap: 20px; }
+  .features, .explanation, .globe-section { grid-template-columns: 1fr; gap: 20px; }
+  .screen-stage { order: -1; }
+  .phone { width: min(240px, 62%); }
   .explanation > p { grid-column: auto; }
 }
 
 @media (max-width: 560px) {
   .masthead { flex-wrap: wrap; gap: 8px 20px; padding-block: 14px 10px; }
   .nav { gap: 2px 18px; }
-  .features ul { grid-template-columns: 1fr; gap: 18px; }
+  .screen-tabs button { padding: 10px 12px; }
+  .country-list { grid-template-columns: 1fr; }
 }

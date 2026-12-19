@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="img/icon.png?v=50bebc2100" />
   <meta name="theme-color" content="#f8f7f2" />
   <link rel="stylesheet" href="../studio.css?v=508b96f437" />
-  <link rel="stylesheet" href="style.css?v=4c902bfec7" />
+  <link rel="stylesheet" href="style.css?v=d4e192c089" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -51,14 +51,44 @@
         <img class="app-tile" src="img/icon.png?v=50bebc2100" width="512" height="512" alt="The Arrivals icon: a goose holding a passport.">
       </div>
     </section>
-    <section class="features">
-      <h2>What it does</h2>
-      <ul>
-        <li><b>Days left.</b> Choose one of 199 passports and see your estimated last day, including the 90/180 days shared by the Schengen countries. Have a visa or a residence permit? Enter its last day instead.</li>
-        <li><b>Calendar.</b> Arrivals reads the date and place of your photos and fills in your visits. You can also import flights from a Flighty CSV export.</li>
-        <li><b>Reminders.</b> Turn them on to hear from the app 2 weeks, 1 week and 1 day before your estimated last day.</li>
-        <li><b>Map and sharing.</b> See your countries on a 3D globe. Share a travel passport picture or a journey video of your year.</li>
-      </ul>
+    <section class="features" aria-labelledby="features-title">
+      <div class="features-copy">
+        <h2 id="features-title">What it does</h2>
+        <ul class="screen-tabs">
+          <li><button type="button" data-screen="days" aria-pressed="true"><b>Days left.</b> Choose one of 199 passports and see your estimated last day, including the 90/180 days shared by the Schengen countries. Have a visa or a residence permit? Enter its last day instead.</button></li>
+          <li><button type="button" data-screen="calendar" aria-pressed="false"><b>Calendar.</b> Arrivals reads the date and place of your photos and fills in your visits. You can also import flights from a Flighty CSV export.</button></li>
+          <li><button type="button" data-screen="reminders" aria-pressed="false"><b>Reminders.</b> Turn them on to hear from the app 2 weeks, 1 week and 1 day before your estimated last day.</button></li>
+          <li><button type="button" data-screen="map" aria-pressed="false"><b>Map.</b> See your countries on a 3D globe, with the days you spent in each one.</button></li>
+          <li><button type="button" data-screen="share" aria-pressed="false"><b>Sharing.</b> Share a travel passport picture or a journey video of your year.</button></li>
+        </ul>
+      </div>
+      <div class="screen-stage">
+        <div class="phone">
+          <img src="img/screens/days.webp" width="660" height="1434" loading="lazy" alt="The Passport tab: 13 days left in Thailand, estimated last day Wednesday, December 30." data-screen-image>
+        </div>
+        <p class="meta">Screens from the app, with a made-up year of travel.</p>
+      </div>
+    </section>
+    <section class="globe-section" aria-labelledby="globe-title">
+      <div class="globe-copy">
+        <h2 id="globe-title">Your year on a globe</h2>
+        <p>Every country you visited, with the days you spent there. Drag the globe, or pick a country.</p>
+        <ol class="country-list">
+          <li><button type="button" data-lat="40.75" data-lon="-73.98">United States<span>308 days</span></button></li>
+          <li><button type="button" data-lat="-8.65" data-lon="115.22">Indonesia<span>30 days</span></button></li>
+          <li><button type="button" data-lat="38.72" data-lon="-9.14">Portugal<span>29 days</span></button></li>
+          <li><button type="button" data-lat="41.9" data-lon="12.5">Italy<span>22 days</span></button></li>
+          <li><button type="button" data-lat="19.43" data-lon="-99.13">Mexico<span>22 days</span></button></li>
+          <li><button type="button" data-lat="-33.92" data-lon="18.42">South Africa<span>22 days</span></button></li>
+          <li><button type="button" data-lat="13.75" data-lon="100.5">Thailand<span>17 days</span></button></li>
+          <li><button type="button" data-lat="51.51" data-lon="-0.13">United Kingdom<span>16 days</span></button></li>
+        </ol>
+        <p class="meta">A made-up year. Globe relief: NASA SRTM, public domain.</p>
+      </div>
+      <div class="globe-stage">
+        <img class="globe-poster" src="img/globe.webp" width="900" height="900" loading="lazy" alt="A globe with travel routes between New York, Lisbon, London, Rome, Cape Town, Bangkok, Bali and Mexico City.">
+        <canvas class="globe" width="900" height="900" hidden aria-label="A globe you can turn, with routes between the countries of a made-up year of travel." role="img"></canvas>
+      </div>
     </section>
     <section class="explanation">
       <h2>Private by design</h2>
@@ -89,5 +119,6 @@
     </div>
   </footer>
 </div>
+<script src="arrivals.js?v=c890c7af70" defer></script>
 </body>
 </html>
