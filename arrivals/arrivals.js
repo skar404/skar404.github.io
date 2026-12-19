@@ -95,18 +95,66 @@
       setTimeout(spin, 50);
     });
   }
-  let stops = [], shown;
-  fetch('video/tour.json').then((r) => r.json()).then((plan) => { stops = plan.stops || []; }).catch(() => {});
+  // Board states from the render's timings: at a place (name, country, days stayed counting up
+  // while the camera circles) or in flight (from, the plane moving along a dashed line, to).
+  const kicker = label.querySelector('.arrival-kicker');
+  const route = label.querySelector('.arrival-route');
+  const stay = label.querySelector('.arrival-stay');
+  const stayDays = stay && stay.querySelector('b');
+  const plane = label.querySelector('.route-plane');
+  let stops = [], duration = 0, shown = '';
+  fetch('video/tour.json').then((r) => r.json()).then((plan) => {
+    stops = plan.stops || [];
+    duration = plan.duration || video.duration || 0;
+  }).catch(() => {});
+  const plural = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
   function showStop() {
+    if (!stops.length) return;
     const t = video.currentTime;
-    const stop = stops.find((x) => t >= x.arrive && t < x.leave + 0.4) || null;
-    if (stop === shown) return;
-    shown = stop;
-    label.classList.toggle('is-here', !!stop);
-    if (!stop) return;
-    flap(stop.place);
-    country.textContent = stop.country;
-    if (spoken) spoken.textContent = `Arrival: ${stop.place}, ${stop.country}`;
+    const total = duration || video.duration || 1;
+    const at = stops.find((x) => t >= x.arrive && t < x.leave);
+    if (at) {
+      const p = Math.min(1, (t - at.arrive) / Math.max(0.1, at.leave - at.arrive - 0.6));
+      const days = Math.max(1, Math.ceil(p * at.days));
+      if (shown !== at.id) {
+        shown = at.id;
+        label.classList.add('is-here');
+        kicker.textContent = 'Arrival';
+        route.hidden = true;
+        place.hidden = false;
+        country.hidden = false;
+        stay.hidden = false;
+        flap(at.place);
+        country.textContent = at.country;
+        if (spoken) spoken.textContent = `Arrival: ${at.place}, ${at.country}. Stayed ${plural(at.days)}.`;
+      }
+      if (stayDays && stayDays.textContent !== String(days)) {
+        stayDays.textContent = String(days);
+        stay.lastChild.textContent = days === 1 ? ' day' : ' days';
+      }
+      return;
+    }
+    // In flight: from the last place left to the next one, across the loop at the end.
+    let from = null, to = null;
+    for (const x of stops) { if (x.leave <= t) from = x; if (!to && x.arrive > t) to = x; }
+    from = from || stops[stops.length - 1];
+    to = to || stops[0];
+    const gone = (t - from.leave + total) % total, span = (to.arrive - from.leave + total) % total || 1;
+    const p = Math.min(1, Math.max(0, gone / span));
+    plane.parentElement.style.setProperty('--p', `${(p * 100).toFixed(1)}%`);
+    const key = `${from.id}>${to.id}`;
+    if (shown !== key) {
+      shown = key;
+      label.classList.add('is-here');
+      kicker.textContent = 'In flight';
+      place.hidden = true;
+      country.hidden = true;
+      stay.hidden = true;
+      route.hidden = false;
+      route.querySelector('.route-from').textContent = from.place;
+      route.querySelector('.route-to').textContent = to.place;
+      if (spoken) spoken.textContent = `In flight from ${from.place} to ${to.place}.`;
+    }
   }
 
   // The blurred backdrop: the video drawn small (it is blurred anyway), a dozen times a second.

@@ -17,7 +17,7 @@
   <meta name="theme-color" content="#f8f7f2" />
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
   <link rel="stylesheet" href="../studio.css?v=508b96f437" />
-  <link rel="stylesheet" href="style.css?v=9b756c28a4" />
+  <link rel="stylesheet" href="style.css?v=80d60b72c7" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -63,12 +63,14 @@
             <p class="arrival-board" aria-hidden="true">
               <span class="arrival-kicker">Arrival</span>
               <span class="arrival-place">Zermatt</span>
+              <span class="arrival-route" hidden><span class="route-from"></span><span class="route-line"><span class="route-plane">&#x2708;&#xFE0E;</span></span><span class="route-to"></span></span>
               <span class="arrival-country">Switzerland</span>
+              <span class="arrival-stay">Stayed <b>9</b> days</span>
             </p>
             <button class="map-toggle" type="button" aria-pressed="false" hidden>Pause</button>
           </div>
         </div>
-        <p class="sr-only arrival-spoken" aria-live="polite">Arrival: Zermatt, Switzerland</p>
+        <p class="sr-only arrival-spoken" aria-live="polite">Arrival: Zermatt, Switzerland. Stayed 9 days.</p>
       </div>
     </section>
   </div>
@@ -120,6 +122,6 @@
     <p>Map data in the app: NOAA ETOPO 2022, NASA Blue Marble, Natural Earth. All public domain.</p>
   </footer>
 </div>
-<script src="arrivals.js?v=eb420a8c20" defer></script>
+<script src="arrivals.js?v=9f54a6eb48" defer></script>
 </body>
 </html>

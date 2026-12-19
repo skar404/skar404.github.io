@@ -8,35 +8,41 @@
    "country": "Switzerland",
    "id": "alps",
    "leave": 9.97,
-   "place": "Zermatt"
+   "place": "Zermatt",
+   "days": 9
   },
   {
    "arrive": 14.33,
    "country": "Norway",
    "id": "fjords",
    "leave": 19.33,
-   "place": "Geiranger"
+   "place": "Geiranger",
+   "days": 6
   },
   {
    "arrive": 24.93,
    "country": "Nepal",
    "id": "everest",
    "leave": 29.93,
-   "place": "Namche Bazaar"
+   "place": "Namche Bazaar",
+   "days": 14
   },
   {
    "arrive": 35.53,
    "country": "Japan",
    "id": "fuji",
    "leave": 40.53,
-   "place": "Fujiyoshida"
+   "place": "Fujiyoshida",
+   "days": 5
   },
   {
    "arrive": 46.13,
    "country": "United States",
    "id": "hawaii",
    "leave": 51.13,
-   "place": "Hilo"
+   "place": "Hilo",
+   "days": 21
   }
- ]
+ ],
+ "note": "Days are a made-up trip for the page."
 }

@@ -177,6 +177,38 @@ html { overflow-x: clip; }
 .flap.is-space { background: none; }
 .flap.is-set { animation: flap-set .18s ease-out; }
 @keyframes flap-set { from { transform: translateY(-3px); opacity: .6; } }
+.arrival-board { min-width: 15.5em; }
+.arrival-stay { font-family: var(--studio-mono); font-size: .74rem; letter-spacing: .06em; color: color-mix(in srgb, var(--studio-paper) 72%, var(--studio-ink)); }
+.arrival-stay b { color: var(--studio-paper); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* In flight: from, a dashed line with the plane moving along it, to. */
+.arrival-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: calc(clamp(1.05rem, 1.7vw, 1.4rem) + 9px);
+  font-family: var(--studio-mono);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--studio-paper);
+}
+.arrival-route[hidden] { display: none; }
+.route-line {
+  position: relative;
+  flex: 1;
+  min-width: 4em;
+  border-top: 1px dashed color-mix(in srgb, var(--studio-paper) 45%, transparent);
+}
+.route-plane {
+  position: absolute;
+  left: var(--p, 0%);
+  transition: left .1s linear;
+  top: 0;
+  font-size: 1rem;
+  line-height: 1;
+  transform: translate(-50%, -55%);
+}
 .map-toggle {
   flex: none;
   padding: 3px 8px;
