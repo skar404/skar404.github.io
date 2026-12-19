@@ -54,8 +54,8 @@
   const blur = document.querySelector('.hero-blur');
   if (!video || !win || !card || !band) return;
 
-  // Each of the video's 360 art pixels covers a whole number of device pixels, centered.
-  const ART = 360;
+  // Each of the video's 432 art pixels covers a whole number of device pixels, centered.
+  const ART = 432;
   const fit = () => {
     const box = win.getBoundingClientRect(), dpr = devicePixelRatio || 1;
     const size = Math.ceil(Math.max(box.width, box.height) * dpr / ART) * ART;
