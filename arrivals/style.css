@@ -17,6 +17,7 @@ a { color: inherit; text-underline-offset: .22em; }
 a:hover { color: var(--studio-accent); }
 img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 h1, h2 { font-family: var(--studio-display); font-weight: 400; }
 h1 { font-size: clamp(3.6rem, 6.6vw, 6.5rem); line-height: .96; letter-spacing: -.055em; }
@@ -66,23 +67,141 @@ b, strong, dt { color: var(--studio-ink); }
 .text-action { padding-block: 8px; font-size: .92rem; font-weight: 600; }
 .text-action span { display: inline-block; margin-inline-start: .25em; }
 .platforms { font-size: .73rem; line-height: 1.6; }
-.product-art {
+/* Hero band: the app's map tour behind the header and the hero, blurred under a paper veil.
+   Text on it is ink, not muted, so a paragraph keeps AA contrast over any frame (black space included). */
+html { overflow-x: clip; }
+.hero-band { position: relative; isolation: isolate; }
+.hero-backdrop {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  z-index: -1;
+  width: 100vw;
+  overflow: hidden;
+  transform: translateX(-50%);
+  background: var(--arrivals-tint);
+}
+.hero-backdrop::before, .hero-blur {
+  position: absolute;
+  inset: -48px;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  filter: blur(26px) saturate(1.1);
+}
+.hero-backdrop::before { content: ""; background: url("video/map-tour-poster.webp") center / cover; }
+.hero-blur { display: block; opacity: 0; transition: opacity .8s; }
+.hero-blur.is-live { opacity: 1; }
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--studio-paper) 80%, transparent) 0 45%, color-mix(in srgb, var(--studio-paper) 55%, transparent));
+}
+.hero-band .masthead { border-bottom-color: color-mix(in srgb, var(--studio-ink) 18%, transparent); }
+.hero-band .lede, .hero-band .platforms, .hero-band .kicker { color: var(--studio-ink); }
+
+/* Variant A: a crisp pixel window into the same tour, leaning in 3D. */
+.map-card { perspective: 1400px; }
+.map-card-body {
+  --tilt-x: 4deg;
+  --tilt-y: -7deg;
   position: relative;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+.map-card-body.is-following { transition: transform .12s linear; }
+.map-window {
+  position: relative;
   overflow: hidden;
   aspect-ratio: 1.04;
   border-radius: 18px;
   background: var(--arrivals-tint);
+  box-shadow: 0 34px 50px -28px #123636aa, 0 10px 18px -12px #12363666;
 }
-/* Until there are screenshots, the icon carries the art panel. */
-.app-tile {
-  width: 46%;
-  height: auto;
-  border-radius: 23%;
-  transform: rotate(-5deg);
-  box-shadow: 0 16px 26px -10px #12363666;
+/* One art pixel of the video is a whole number of device pixels (sized by the script). */
+.map-video {
+  position: absolute;
+  inset: 0;
+  width: var(--art-size, 100%);
+  height: var(--art-size, 100%);
+  max-width: none;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* The arrivals board: dark, monospaced, one tile per letter. */
+.arrival {
+  position: absolute;
+  inset: auto auto 24px -22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 14px 13px 16px;
+  border-radius: 10px;
+  background: var(--studio-ink);
+  color: var(--studio-paper);
+  box-shadow: 0 18px 30px -16px #000a;
+  transform: translateZ(70px);
+  transition: opacity .35s, transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+/* With motion on, the board shows only while the camera is at a place (the script marks it). */
+.motion .arrival:not(.is-here) { opacity: 0; transform: translateZ(70px) translateY(16px); }
+.arrival-board { display: grid; gap: 5px; margin: 0; }
+.arrival-kicker, .arrival-country, .map-toggle {
+  font-family: var(--studio-mono);
+  font-size: .66rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--studio-paper) 72%, var(--studio-ink));
+}
+.arrival-country { font-size: .74rem; letter-spacing: .1em; }
+.arrival-place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-family: var(--studio-mono);
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--studio-paper);
+}
+.flap {
+  display: inline-block;
+  min-width: 1.05ch;
+  padding: 4px 2px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--studio-paper) 11%, var(--studio-ink));
+  text-align: center;
+}
+.flap.is-space { background: none; }
+.flap.is-set { animation: flap-set .18s ease-out; }
+@keyframes flap-set { from { transform: translateY(-3px); opacity: .6; } }
+.map-toggle {
+  flex: none;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--studio-paper) 30%, transparent);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+.map-toggle:hover { color: var(--studio-paper); border-color: var(--studio-paper); }
+.map-toggle:focus-visible { outline: 2px solid var(--studio-paper); outline-offset: 2px; }
+
+/* Variant B: no window; the tour behind the hero is the picture, less blurred. */
+.hero-band.is-open .map-window { visibility: hidden; }
+.hero-band.is-open .map-card-body { transform: none; }
+.hero-band.is-open .arrival, .hero-band.is-open .arrival:not(.is-here) { inset: auto 0 28px auto; transform: none; }
+.hero-band.is-open .hero-blur, .hero-band.is-open .hero-backdrop::before { filter: blur(6px) saturate(1.1); }
+.hero-band.is-open .hero-backdrop::after {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--studio-paper) 82%, transparent) 0 64px, transparent 120px),
+    linear-gradient(90deg, color-mix(in srgb, var(--studio-paper) 86%, transparent) 0 38%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-card-body, .arrival { transform: none; transition: none; }
+  .flap.is-set { animation: none; }
 }
 .features, .explanation {
   border-top: 1px solid var(--studio-rule);
@@ -137,37 +256,6 @@ button:focus-visible { outline: 2px solid var(--studio-ink); outline-offset: 2px
 .phone img.is-loading { opacity: .35; }
 .screen-stage .meta { font-size: .72rem; }
 
-/* The map: a video rendered by the app, played only while it is on screen. */
-.map-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-  gap: clamp(26px, 6vw, 86px);
-  align-items: center;
-  border-top: 1px solid var(--studio-rule);
-  padding-block: clamp(34px, 5vw, 70px);
-}
-.map-copy { display: grid; gap: 14px; align-content: start; }
-.map-copy .meta { font-size: .72rem; }
-.map-stage {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1;
-  border-radius: 18px;
-  background: var(--arrivals-tint);
-}
-.map-video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.map-toggle {
-  position: absolute;
-  inset: 14px 14px auto auto;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--studio-paper) 92%, transparent);
-  color: var(--studio-ink);
-  font: inherit;
-  font-size: .8rem;
-  cursor: pointer;
-}
 .document { max-width: 70ch; margin-inline: auto; padding-block: clamp(44px, 6vw, 86px); overflow-wrap: anywhere; }
 .document-heading { margin-block-end: 28px; }
 .document h1 { font-size: clamp(3.6rem, 6vw, 5.7rem); }
@@ -194,8 +282,10 @@ footer p { margin: 8px 0 0; font-size: .8rem; }
 
 @media (max-width: 760px) {
   .intro { grid-template-columns: 1fr; gap: 24px; }
-  .product-art { aspect-ratio: 1.1; }
-  .features, .explanation, .map-section { grid-template-columns: 1fr; gap: 20px; }
+  .map-card { max-width: 520px; width: 100%; justify-self: center; }
+  .arrival { inset: auto auto 14px 10px; }
+  .hero-backdrop::after { background: color-mix(in srgb, var(--studio-paper) 78%, transparent); }
+  .features, .explanation { grid-template-columns: 1fr; gap: 20px; }
   .screen-stage { order: -1; }
   .phone { width: min(240px, 62%); }
   .explanation > p { grid-column: auto; }

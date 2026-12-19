@@ -15,13 +15,17 @@
   <link rel="icon" type="image/png" href="img/icon.png?v=50bebc2100" />
   <link rel="apple-touch-icon" href="img/icon.png?v=50bebc2100" />
   <meta name="theme-color" content="#f8f7f2" />
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
   <link rel="stylesheet" href="../studio.css?v=508b96f437" />
-  <link rel="stylesheet" href="style.css?v=98f723aa97" />
+  <link rel="stylesheet" href="style.css?v=9b756c28a4" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="shell">
-  <header class="masthead">
+  <main id="main">
+  <div class="hero-band">
+    <div class="hero-backdrop" aria-hidden="true"><canvas class="hero-blur" width="48" height="48"></canvas></div>
+    <header class="masthead">
     <div class="studio-identity">
       <a class="studio-author" href="../" rel="author"><img class="studio-mark" src="../img/gecko.png" width="32" height="32" alt="">malina.page</a>
       <span class="studio-divider" aria-hidden="true">/</span>
@@ -33,7 +37,6 @@
       <a href="privacy.html">Privacy</a>
     </nav>
   </header>
-  <main id="main">
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro-copy">
         <p class="kicker studio-product-intro"><img src="img/icon.png?v=50bebc2100" width="38" height="38" alt="">Arrivals · Travel Tracker</p>
@@ -47,10 +50,28 @@
         </div>
         <p class="platforms">iPhone · iOS 17+ · Free</p>
       </div>
-      <div class="product-art">
-        <img class="app-tile" src="img/icon.png?v=50bebc2100" width="512" height="512" alt="The Arrivals icon: a goose holding a passport.">
+      <div class="map-card">
+        <div class="map-card-body">
+          <div class="map-window">
+            <video class="map-video" width="288" height="288" muted loop playsinline preload="none"
+              poster="video/map-tour-poster.webp" aria-label="The Arrivals map flying from the globe down to Zermatt, Geiranger, Namche Bazaar, Fujiyoshida and Hilo.">
+              <source src="video/map-tour.webm" type="video/webm">
+              <source src="video/map-tour.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="arrival">
+            <p class="arrival-board" aria-hidden="true">
+              <span class="arrival-kicker">Arrival</span>
+              <span class="arrival-place">Zermatt</span>
+              <span class="arrival-country">Switzerland</span>
+            </p>
+            <button class="map-toggle" type="button" aria-pressed="false" hidden>Pause</button>
+          </div>
+        </div>
+        <p class="sr-only arrival-spoken" aria-live="polite">Arrival: Zermatt, Switzerland</p>
       </div>
     </section>
+  </div>
     <section class="features" aria-labelledby="features-title">
       <div class="features-copy">
         <h2 id="features-title">What it does</h2>
@@ -67,22 +88,6 @@
           <img src="img/screens/days.webp" width="660" height="1434" loading="lazy" alt="The Passport tab: 13 days left in Thailand, estimated last day Wednesday, December 30." data-screen-image>
         </div>
         <p class="meta">Screens from the app, with a made-up year of travel.</p>
-      </div>
-    </section>
-    <section class="map-section" aria-labelledby="map-title">
-      <div class="map-copy">
-        <h2 id="map-title">Fly over the map</h2>
-        <p>The map in Arrivals is the whole Earth in 3D. Zoom from the globe down to mountains, towns, forests and coastlines.</p>
-        <p>Here it flies over the Alps, the fjords of Norway, Mount Everest, Mount Fuji and the Big Island of Hawaii.</p>
-        <p class="meta">Rendered by the app. No sound.</p>
-      </div>
-      <div class="map-stage">
-        <video class="map-video" width="720" height="720" muted loop playsinline controls preload="none"
-          poster="video/map-tour-poster.webp" aria-label="The Arrivals map flying from the globe down to the Alps, the fjords of Norway, Mount Everest, Mount Fuji and Hawaii.">
-          <source src="video/map-tour.webm" type="video/webm">
-          <source src="video/map-tour.mp4" type="video/mp4">
-        </video>
-        <button class="map-toggle" type="button" aria-pressed="false" hidden>Pause</button>
       </div>
     </section>
     <section class="explanation">
@@ -115,6 +120,6 @@
     <p>Map data in the app: NOAA ETOPO 2022, NASA Blue Marble, Natural Earth. All public domain.</p>
   </footer>
 </div>
-<script src="arrivals.js?v=75db44672f" defer></script>
+<script src="arrivals.js?v=eb420a8c20" defer></script>
 </body>
 </html>
