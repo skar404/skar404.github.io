@@ -5,44 +5,49 @@
  "stops": [
   {
    "arrive": 0,
-   "country": "Nepal",
-   "id": "everest",
+   "country": "Japan",
+   "id": "fuji",
    "leave": 5,
-   "place": "Namche Bazaar",
-   "days": 14
+   "place": "Fujiyoshida",
+   "days": 87,
+   "limit": 90
   },
   {
    "arrive": 10.6,
+   "country": "United States",
+   "id": "hawaii",
+   "leave": 15.6,
+   "place": "Hilo",
+   "days": 88,
+   "limit": 90
+  },
+  {
+   "arrive": 21.2,
+   "country": "Nepal",
+   "id": "everest",
+   "leave": 26.2,
+   "place": "Namche Bazaar",
+   "days": 86,
+   "limit": 90
+  },
+  {
+   "arrive": 31.8,
    "country": "Switzerland",
    "id": "alps",
-   "leave": 15.6,
+   "leave": 36.8,
    "place": "Zermatt",
-   "days": 9
-  },
-  {
-   "arrive": 19.97,
-   "country": "Norway",
-   "id": "fjords",
-   "leave": 24.97,
-   "place": "Geiranger",
-   "days": 6
-  },
-  {
-   "arrive": 30.57,
-   "country": "Japan",
-   "id": "fuji",
-   "leave": 35.57,
-   "place": "Fujiyoshida",
-   "days": 5
+   "days": 87,
+   "limit": 90
   },
   {
    "arrive": 41.17,
-   "country": "United States",
-   "id": "hawaii",
+   "country": "Norway",
+   "id": "fjords",
    "leave": 46.17,
-   "place": "Hilo",
-   "days": 21
+   "place": "Geiranger",
+   "days": 88,
+   "limit": 90
   }
  ],
- "note": "Days are a made-up trip for the page."
+ "note": "Days and limits are a made-up trip for the page."
 }

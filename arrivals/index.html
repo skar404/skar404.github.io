@@ -17,7 +17,7 @@
   <meta name="theme-color" content="#f8f7f2" />
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
   <link rel="stylesheet" href="../studio.css?v=508b96f437" />
-  <link rel="stylesheet" href="style.css?v=87c6bcfea8" />
+  <link rel="stylesheet" href="style.css?v=9bd4b015f3" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -54,23 +54,27 @@
         <div class="map-card-body">
           <div class="map-window">
             <video class="map-video" width="432" height="432" muted loop playsinline preload="none"
-              poster="video/map-tour-poster.webp" aria-label="The Arrivals map flying over Namche Bazaar, Zermatt, Geiranger, Fujiyoshida and Hilo, and out to the whole globe.">
-              <source src="video/map-tour.mp4" type="video/mp4">
-              <source src="video/map-tour.webm" type="video/webm">
+              poster="video/map-tour-poster.webp?v=438ad087" aria-label="The Arrivals map flying over Fujiyoshida, Hilo, Namche Bazaar, Zermatt and Geiranger, and out to the whole globe.">
+              <source src="video/map-tour.mp4?v=438ad087" type="video/mp4">
+              <source src="video/map-tour.webm?v=438ad087" type="video/webm">
             </video>
           </div>
           <div class="arrival">
             <p class="arrival-board" aria-hidden="true">
               <span class="arrival-kicker">Arrival</span>
-              <span class="arrival-place">Namche Bazaar</span>
+              <span class="arrival-place">Fujiyoshida</span>
               <span class="arrival-route" hidden><span class="route-from"></span><span class="route-line"><span class="route-plane">&#x2708;&#xFE0E;</span></span><span class="route-to"></span></span>
-              <span class="arrival-country">Nepal</span>
-              <span class="arrival-stay">Stayed <b>14</b> days</span>
+              <span class="arrival-country">Japan</span>
+              <span class="arrival-stay">Stayed <b>87</b> <span class="stay-rest">of 90 days</span></span>
             </p>
             <button class="map-toggle" type="button" aria-pressed="false" hidden>Pause</button>
           </div>
+          <div class="stay-note" aria-hidden="true">
+            <img src="img/icon.png?v=50bebc2100" width="34" height="34" alt="">
+            <p><span class="note-app">Arrivals · now</span><b class="note-title">3 days left in Japan</b><span class="note-body">Extend your visa or fly on.</span></p>
+          </div>
         </div>
-        <p class="sr-only arrival-spoken" aria-live="polite">Arrival: Namche Bazaar, Nepal. Stayed 14 days.</p>
+        <p class="sr-only arrival-spoken" aria-live="polite">Arrival: Fujiyoshida, Japan. Stayed 87 of 90 days. 3 days left: extend your visa or fly on.</p>
       </div>
     </section>
   </div>
@@ -123,6 +127,6 @@
     <p>Map data in the app: NOAA ETOPO 2022, NASA Blue Marble, Natural Earth. All public domain.</p>
   </footer>
 </div>
-<script src="arrivals.js?v=1f6881c2cd" defer></script>
+<script src="arrivals.js?v=31d0aa092e" defer></script>
 </body>
 </html>

@@ -87,7 +87,7 @@ html { overflow-x: clip; }
   height: calc(100% + 96px);
   filter: blur(26px) saturate(1.1);
 }
-.hero-backdrop::before { content: ""; background: url("video/map-tour-poster.webp") center / cover; }
+.hero-backdrop::before { content: ""; background: url("video/map-tour-poster.webp?v=438ad087") center / cover; }
 .hero-blur { display: block; opacity: 0; transition: opacity .8s; }
 .hero-blur.is-live { opacity: 1; }
 .hero-backdrop::after {
@@ -180,6 +180,30 @@ html { overflow-x: clip; }
 .arrival-board { min-width: 15.5em; }
 .arrival-stay { font-family: var(--studio-mono); font-size: .74rem; letter-spacing: .06em; color: color-mix(in srgb, var(--studio-paper) 72%, var(--studio-ink)); }
 .arrival-stay b { color: var(--studio-paper); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The app's notification when a stay nears its limit: drops in once the days have run up. */
+.stay-note {
+  position: absolute;
+  inset: 16px -18px auto auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(17.5rem, 78%);
+  padding: 10px 14px 10px 10px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--studio-paper) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--studio-ink);
+  box-shadow: 0 18px 30px -18px #000a;
+  transform: translateZ(90px);
+  transition: opacity .35s, transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+.motion .stay-note:not(.is-on) { opacity: 0; transform: translateZ(90px) translateY(-14px) scale(.96); }
+.stay-note img { flex: none; border-radius: 8px; }
+.stay-note p { display: grid; gap: 1px; margin: 0; line-height: 1.25; }
+.note-app { font-family: var(--studio-mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--studio-muted); }
+.note-title { font-size: .9rem; font-weight: 650; }
+.note-body { font-size: .82rem; color: var(--studio-muted); }
 /* In flight: from, a dashed line with the plane moving along it, to. */
 .arrival-route {
   display: flex;
@@ -221,7 +245,7 @@ html { overflow-x: clip; }
 .map-toggle:focus-visible { outline: 2px solid var(--studio-paper); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .map-card-body, .arrival { transform: none; transition: none; }
+  .map-card-body, .arrival, .stay-note { transform: none; transition: none; }
   .flap.is-set { animation: none; }
 }
 .features, .explanation {
@@ -306,6 +330,27 @@ footer p { margin: 8px 0 0; font-size: .8rem; }
   .intro { grid-template-columns: 1fr; gap: 24px; }
   .map-card { max-width: 520px; width: 100%; justify-self: center; }
   .arrival { inset: auto auto 14px 10px; }
+  /* On a phone the map comes first, edge to edge, from the very top: the header lies over it. */
+  .hero-band { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero-band > .masthead { grid-area: 1 / 1; align-self: start; position: relative; z-index: 2; border-bottom: 0; }
+  .hero-band > .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background: color-mix(in srgb, var(--studio-paper) 74%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid color-mix(in srgb, var(--studio-ink) 12%, transparent);
+  }
+  .hero-band > .intro { grid-area: 1 / 1; padding-top: 0; }
+  .map-card { order: -1; justify-self: stretch; max-width: none; width: auto; margin-inline: calc(50% - 50vw); }
+  .map-card-body { transform: none; }
+  .map-window { aspect-ratio: .86; border-radius: 0 0 22px 22px; }
+  .stay-note { inset: calc(var(--head, 92px) + 10px) 10px auto auto; }
+  .stay-note, .arrival { transform: none; }
+  .motion .stay-note:not(.is-on) { transform: translateY(-14px) scale(.96); }
+  .motion .arrival:not(.is-here) { transform: translateY(16px); }
   .hero-backdrop::after { background: color-mix(in srgb, var(--studio-paper) 78%, transparent); }
   .features, .explanation { grid-template-columns: 1fr; gap: 20px; }
   /* On a phone: short switches in a row, the phone under them, the chosen point's text under it. */

@@ -65,6 +65,11 @@
   };
   fit();
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(win);
+  // On a phone the header lies over the top of the map; the notification drops in just under it.
+  const head = document.querySelector('.hero-band > .masthead');
+  const sizeHead = () => { if (head) card.style.setProperty('--head', `${Math.round(head.getBoundingClientRect().height)}px`); };
+  sizeHead();
+  addEventListener('resize', sizeHead);
 
   // Board tiles: one per letter, upper case.
   const place = label && label.querySelector('.arrival-place');
@@ -106,19 +111,25 @@
   const stayDays = stay && stay.querySelector('b');
   const plane = label.querySelector('.route-plane');
   let stops = [], duration = 0, shown = '';
-  fetch('video/tour.json').then((r) => r.json()).then((plan) => {
+  fetch('video/tour.json?v=438ad087').then((r) => r.json()).then((plan) => {
     stops = plan.stops || [];
     duration = plan.duration || video.duration || 0;
   }).catch(() => {});
   const plural = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+  const note = document.querySelector('.stay-note');
+  const noteTitle = note && note.querySelector('.note-title');
+  const stayRest = stay && stay.querySelector('.stay-rest');
+  // Days run up fast, one by one, easing out near the stay; then a notification, as the app sends
+  // one, says the limit is close: extend the visa or fly on.
+  const where = (x) => `of ${x.limit} days`;
   function showStop() {
     if (!stops.length) return;
     const t = video.currentTime;
     const total = duration || video.duration || 1;
     const at = stops.find((x) => t >= x.arrive && t < x.leave);
     if (at) {
-      const p = Math.min(1, (t - at.arrive) / Math.max(0.1, at.leave - at.arrive - 0.6));
-      const days = Math.max(1, Math.ceil(p * at.days));
+      const p = Math.min(1, (t - at.arrive) / Math.max(0.1, (at.leave - at.arrive) * 0.6));
+      const days = Math.max(1, Math.round((1 - (1 - p) * (1 - p)) * at.days));
       if (shown !== at.id) {
         shown = at.id;
         label.classList.add('is-here');
@@ -129,11 +140,15 @@
         stay.hidden = false;
         flap(at.place);
         country.textContent = at.country;
-        if (spoken) spoken.textContent = `Arrival: ${at.place}, ${at.country}. Stayed ${plural(at.days)}.`;
+        if (stayRest) stayRest.textContent = where(at);
+        const left = at.limit - at.days;
+        if (noteTitle) noteTitle.textContent = `${plural(left)} left in ${at.country}`;
+        if (note) note.classList.remove('is-on');
+        if (spoken) spoken.textContent = `Arrival: ${at.place}, ${at.country}. Stayed ${at.days} ${where(at)}. ${plural(left)} left: extend your visa or fly on.`;
       }
       if (stayDays && stayDays.textContent !== String(days)) {
         stayDays.textContent = String(days);
-        stay.lastChild.textContent = days === 1 ? ' day' : ' days';
+        if (note) note.classList.toggle('is-on', days === at.days);
       }
       return;
     }
@@ -153,6 +168,7 @@
       place.hidden = true;
       country.hidden = true;
       stay.hidden = true;
+      if (note) note.classList.remove('is-on');
       route.hidden = false;
       route.querySelector('.route-from').textContent = from.place;
       route.querySelector('.route-to').textContent = to.place;
