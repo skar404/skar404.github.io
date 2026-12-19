@@ -69,25 +69,26 @@
         <p class="meta">Screens from the app, with a made-up year of travel.</p>
       </div>
     </section>
-    <section class="globe-section" aria-labelledby="globe-title">
-      <div class="globe-copy">
-        <h2 id="globe-title">Your year on a globe</h2>
-        <p>Every country you visited, with the days you spent there. Drag the globe, or pick a country.</p>
-        <ol class="country-list">
-          <li><button type="button" data-lat="40.75" data-lon="-73.98">United States<span>308 days</span></button></li>
-          <li><button type="button" data-lat="-8.65" data-lon="115.22">Indonesia<span>30 days</span></button></li>
-          <li><button type="button" data-lat="38.72" data-lon="-9.14">Portugal<span>29 days</span></button></li>
-          <li><button type="button" data-lat="41.9" data-lon="12.5">Italy<span>22 days</span></button></li>
-          <li><button type="button" data-lat="19.43" data-lon="-99.13">Mexico<span>22 days</span></button></li>
-          <li><button type="button" data-lat="-33.92" data-lon="18.42">South Africa<span>22 days</span></button></li>
-          <li><button type="button" data-lat="13.75" data-lon="100.5">Thailand<span>17 days</span></button></li>
-          <li><button type="button" data-lat="51.51" data-lon="-0.13">United Kingdom<span>16 days</span></button></li>
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="map-copy">
+        <h2 id="map-title">Fly over the map</h2>
+        <p>The map in Arrivals is the whole Earth in 3D, from the globe down to mountains and coastlines. Here it flies over a few places we like.</p>
+        <ol class="place-list">
+          <li><button type="button" data-place="alps" aria-pressed="false">The Alps</button></li>
+          <li><button type="button" data-place="everest" aria-pressed="false">Mount Everest</button></li>
+          <li><button type="button" data-place="fuji" aria-pressed="false">Mount Fuji</button></li>
+          <li><button type="button" data-place="hawaii" aria-pressed="false">Big Island, Hawaii</button></li>
+          <li><button type="button" data-place="patagonia" aria-pressed="false">Patagonia</button></li>
+          <li><button type="button" data-place="fjords" aria-pressed="false">The fjords of Norway</button></li>
+          <li><button type="button" data-place="kilimanjaro" aria-pressed="false">Kilimanjaro</button></li>
+          <li><button type="button" data-place="bali" aria-pressed="false">Bali and Lombok</button></li>
         </ol>
-        <p class="meta">A made-up year. Globe relief: NASA SRTM, public domain.</p>
       </div>
-      <div class="globe-stage">
-        <img class="globe-poster" src="img/globe.webp" width="900" height="900" loading="lazy" alt="A globe with travel routes between New York, Lisbon, London, Rome, Cape Town, Bangkok, Bali and Mexico City.">
-        <canvas class="globe" width="900" height="900" hidden aria-label="A globe you can turn, with routes between the countries of a made-up year of travel." role="img"></canvas>
+      <div class="map-stage">
+        <img class="map-poster" src="map/poster.webp" width="900" height="900" loading="lazy" alt="The Arrivals map close up: low-poly mountains, valleys and a lake under a blue sky.">
+        <canvas class="map" width="900" height="900" hidden aria-label="The Arrivals map flying from place to place, from the globe down to the relief." role="img"></canvas>
+        <p class="map-label" aria-live="polite"><b></b><span></span></p>
+        <button class="map-toggle" type="button" aria-pressed="false" hidden>Pause</button>
       </div>
     </section>
     <section class="explanation">
@@ -117,8 +118,10 @@
         <a href="mailto:denis@malina.page">Contact</a>
       </nav>
     </div>
+    <p>Map data: NOAA ETOPO 2022, NASA Blue Marble and SRTM, Natural Earth. All public domain.</p>
   </footer>
 </div>
-<script src="arrivals.js?v=c890c7af70" defer></script>
+<script src="arrivals.js?v=1" defer></script>
+<script src="map.js?v=1" defer></script>
 </body>
 </html>
