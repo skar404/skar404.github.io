@@ -17,7 +17,7 @@
   <meta name="theme-color" content="#f8f7f2" />
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
   <link rel="stylesheet" href="../studio.css?v=508b96f437" />
-  <link rel="stylesheet" href="style.css?v=80d60b72c7" />
+  <link rel="stylesheet" href="style.css?v=a8094637a0" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -78,17 +78,18 @@
       <div class="features-copy">
         <h2 id="features-title">What it does</h2>
         <ul class="screen-tabs">
-          <li><button type="button" data-screen="days" aria-pressed="true"><b>Days left.</b> Choose one of 199 passports and see your estimated last day, including the 90/180 days shared by the Schengen countries. Have a visa or a residence permit? Enter its last day instead.</button></li>
-          <li><button type="button" data-screen="calendar" aria-pressed="false"><b>Calendar.</b> Arrivals reads the date and place of your photos and fills in your visits. You can also import flights from a Flighty CSV export.</button></li>
-          <li><button type="button" data-screen="reminders" aria-pressed="false"><b>Reminders.</b> Turn them on to hear from the app 2 weeks, 1 week and 1 day before your estimated last day.</button></li>
-          <li><button type="button" data-screen="map" aria-pressed="false"><b>Map.</b> See your countries on a 3D globe, with the days you spent in each one.</button></li>
-          <li><button type="button" data-screen="share" aria-pressed="false"><b>Sharing.</b> Share a travel passport picture or a journey video of your year.</button></li>
+          <li><button type="button" data-screen="days" aria-pressed="true"><b>Days left<span class="tab-dot">.</span></b> <span class="tab-text">Choose one of 199 passports and see your estimated last day, including the 90/180 days shared by the Schengen countries. Have a visa or a residence permit? Enter its last day instead.</span></button></li>
+          <li><button type="button" data-screen="calendar" aria-pressed="false"><b>Calendar<span class="tab-dot">.</span></b> <span class="tab-text">Arrivals reads the date and place of your photos and fills in your visits. You can also import flights from a Flighty CSV export.</span></button></li>
+          <li><button type="button" data-screen="reminders" aria-pressed="false"><b>Reminders<span class="tab-dot">.</span></b> <span class="tab-text">Turn them on to hear from the app 2 weeks, 1 week and 1 day before your estimated last day.</span></button></li>
+          <li><button type="button" data-screen="map" aria-pressed="false"><b>Map<span class="tab-dot">.</span></b> <span class="tab-text">See your countries on a 3D globe, with the days you spent in each one.</span></button></li>
+          <li><button type="button" data-screen="share" aria-pressed="false"><b>Sharing<span class="tab-dot">.</span></b> <span class="tab-text">Share a travel passport picture or a journey video of your year.</span></button></li>
         </ul>
       </div>
       <div class="screen-stage">
         <div class="phone">
           <img src="img/screens/days.webp" width="660" height="1434" loading="lazy" alt="The Passport tab: 13 days left in Thailand, estimated last day Wednesday, December 30." data-screen-image>
         </div>
+        <p class="screen-caption" aria-hidden="true">Choose one of 199 passports and see your estimated last day, including the 90/180 days shared by the Schengen countries. Have a visa or a residence permit? Enter its last day instead.</p>
         <p class="meta">Screens from the app, with a made-up year of travel.</p>
       </div>
     </section>
@@ -122,6 +123,6 @@
     <p>Map data in the app: NOAA ETOPO 2022, NASA Blue Marble, Natural Earth. All public domain.</p>
   </footer>
 </div>
-<script src="arrivals.js?v=9f54a6eb48" defer></script>
+<script src="arrivals.js?v=6dc1d34b55" defer></script>
 </body>
 </html>

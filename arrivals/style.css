@@ -287,6 +287,7 @@ button:focus-visible { outline: 2px solid var(--studio-ink); outline-offset: 2px
 .phone img { width: 100%; height: 100%; object-fit: cover; transition: opacity .18s; }
 .phone img.is-loading { opacity: .35; }
 .screen-stage .meta { font-size: .72rem; }
+.screen-caption { display: none; margin: 0; }
 
 .document { max-width: 70ch; margin-inline: auto; padding-block: clamp(44px, 6vw, 86px); overflow-wrap: anywhere; }
 .document-heading { margin-block-end: 28px; }
@@ -318,7 +319,15 @@ footer p { margin: 8px 0 0; font-size: .8rem; }
   .arrival { inset: auto auto 14px 10px; }
   .hero-backdrop::after { background: color-mix(in srgb, var(--studio-paper) 78%, transparent); }
   .features, .explanation { grid-template-columns: 1fr; gap: 20px; }
-  .screen-stage { order: -1; }
+  /* On a phone: short switches in a row, the phone under them, the chosen point's text under it. */
+  .screen-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--studio-gutter)); padding: 2px var(--studio-gutter); }
+  .screen-tabs::-webkit-scrollbar { display: none; }
+  .screen-tabs li { flex: none; }
+  .screen-tabs button, .screen-tabs button[aria-pressed="true"] { padding: 7px 14px; border: 1px solid var(--studio-rule); border-radius: 999px; white-space: nowrap; }
+  .screen-tabs button[aria-pressed="true"] { border-color: var(--studio-ink); }
+  .screen-tabs b { margin: 0; font-weight: 600; }
+  .screen-tabs .tab-text, .screen-tabs .tab-dot { display: none; }
+  .screen-caption { display: block; max-width: 36ch; text-align: center; font-size: .95rem; }
   .phone { width: min(240px, 62%); }
   .explanation > p { grid-column: auto; }
 }

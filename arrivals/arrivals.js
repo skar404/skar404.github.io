@@ -31,7 +31,10 @@
     phoneImage.onload = () => phoneImage.classList.remove('is-loading');
     phoneImage.src = `img/screens/${name}.webp`;
     phoneImage.alt = screens[name];
-    // On a phone the picture sits above the list: bring it back into view.
+    const caption = document.querySelector('.screen-caption');
+    const text = tab.querySelector('.tab-text');
+    if (caption && text) caption.textContent = text.textContent;
+    // If the phone has scrolled away, bring it back into view.
     const box = stage.getBoundingClientRect();
     if (box.bottom < 60 || box.top > innerHeight - 60) {
       stage.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
