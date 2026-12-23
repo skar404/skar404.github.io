@@ -173,7 +173,7 @@ h2, h3 {
 }
 .zorro .art {
   --tilt: -5deg;
-  background: var(--studio-zorro) url("youtube-dislike-for-safari/img/grid.png") center / 224px 336px repeat;
+  background: var(--studio-zorro) url("zorro/img/grid.png") center / 224px 336px repeat;
 }
 .camera .art {
   --tilt: 5deg;
