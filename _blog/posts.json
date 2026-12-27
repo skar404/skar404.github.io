@@ -1,0 +1,572 @@
+[
+ {
+  "id": 1346,
+  "date": "2026-12-27",
+  "text": {
+   "ru": "В современном мире точно нужны два поля для имени и фамилии?\n\nНе проще спрашивать только имя? И пользователь сам решает, хочет он писать фамилию или нет.\n\nЕсть культуры без фамилий, например Индонезия, маленькая страна с населением в ~290.000.000 человек.\n\nИдем дальше: кажется, что большинству сервисов даже full_name не нужен. Недавно пробовал приложения для уменьшения экранного времени. Большая часть из них требует регистрацию и зачем-то просит ввести имя и дату рождения. Зачем? И этот список бесконечен: от приложения для физической камеры до трекера сна. Кажется, стоит делать мир проще: оставлять только почту для синхронизации данных.\n\nЛибо вообще не хранить даже почту, как это делал, например, Anna's Archive. К сожалению, кажется, этот сервис убили. Но все еще есть Mullvad VPN, и это идеальный пример регистрации, когда сервис старается минимизировать данные о пользователе: https://mullvad.net/en/account/create\n\nЯ знаю ответ, зачем у нас просят full_name, почту и кучу телеметрии, но в мире, где число уязвимостей растет с каждым днем по экспоненте, мы точно хотим делать сервисы и отвечать за данные пользователей ради метрик, рекламы и воронок конверсий?\n\np.s. этот пост очень похож на то, как пишет [@nikitonsky_pub](https://t.me/nikitonsky_pub), поэтому, если вдруг не знаете, вот вам похожий автор\n\n*замечания по Индонезии от ИИ: с апреля 2022 года в новых документах нужны минимум два слова в имени. Но второе слово не обязано быть фамилией.",
+   "en": "In today’s world, do we really need two fields for a first and a last name?\n\nWouldn’t it be simpler to ask just for a name, and let people decide whether to add a surname?\n\nThere are cultures without surnames. Indonesia, for example, a small country of about 290,000,000 people.\n\nGoing further: most services don’t seem to need a full_name at all. I recently tried a few apps for cutting down on screen time. Most of them make you sign up and, for some reason, ask for your name and date of birth. Why? And the list is endless: from an app for a physical camera to a sleep tracker. I think we should make the world simpler: keep only an email, for syncing data.\n\nOr don’t even store the email, the way Anna’s Archive did, for example. Sadly, it looks like that service has been killed off. But there is still Mullvad VPN, a perfect example of a sign-up where the service tries to keep as little user data as possible: https://mullvad.net/en/account/create\n\nI know why we get asked for a full_name, an email and a pile of telemetry. But in a world where the number of vulnerabilities grows exponentially every day, do we really want to build services and be responsible for people’s data for the sake of metrics, ads and conversion funnels?\n\np.s. this post reads a lot like [@nikitonsky_pub](https://t.me/nikitonsky_pub), so if you don’t know that channel yet, here is an author with a similar style\n\n*a note on Indonesia from an AI: since April 2022, new documents need at least two words in a name. But the second word doesn’t have to be a surname.",
+   "es": "En el mundo de hoy, ¿de verdad hacen falta dos campos para el nombre y el apellido?\n\n¿No sería más fácil pedir solo el nombre y que cada persona decida si quiere escribir su apellido?\n\nHay culturas sin apellidos. Por ejemplo, Indonesia, un pequeño país de unos 290.000.000 de habitantes.\n\nVamos más allá: parece que la mayoría de los servicios ni siquiera necesitan el full_name. Hace poco probé varias aplicaciones para reducir el tiempo de pantalla. La mayoría obliga a registrarse y, por alguna razón, pide el nombre y la fecha de nacimiento. ¿Para qué? Y la lista es infinita: desde la aplicación de una cámara física hasta un monitor de sueño. Creo que habría que hacer el mundo más sencillo: dejar solo el correo, para sincronizar los datos.\n\nO no guardar ni siquiera el correo, como hacía, por ejemplo, Anna’s Archive. Por desgracia, parece que han acabado con ese servicio. Pero todavía queda Mullvad VPN, un ejemplo perfecto de registro en el que el servicio intenta reducir al mínimo los datos del usuario: https://mullvad.net/en/account/create\n\nSé por qué nos piden el full_name, el correo y un montón de telemetría. Pero en un mundo donde el número de vulnerabilidades crece cada día de forma exponencial, ¿de verdad queremos crear servicios y responder por los datos de los usuarios a cambio de métricas, publicidad y embudos de conversión?\n\np.d. esta entrada se parece mucho a cómo escribe [@nikitonsky_pub](https://t.me/nikitonsky_pub), así que, si aún no conoces el canal, aquí tienes a un autor parecido\n\n*nota de una IA sobre Indonesia: desde abril de 2022, en los documentos nuevos el nombre debe tener al menos dos palabras. Pero la segunda no tiene por qué ser un apellido."
+  }
+ },
+ {
+  "id": 1336,
+  "date": "2026-12-14",
+  "text": {
+   "ru": "Давао, Филиппины",
+   "en": "Davao, Philippines",
+   "es": "Davao, Filipinas"
+  },
+  "cover": [
+   1,
+   3,
+   8,
+   5
+  ],
+  "photos": [
+   {
+    "file": "1336-01.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Уличный киоск под бетонным углом здания",
+     "en": "A street stall beneath the concrete corner of a building",
+     "es": "Un puesto bajo la esquina de hormigón de un edificio"
+    }
+   },
+   {
+    "file": "1336-02.webp",
+    "w": 800,
+    "h": 532,
+    "alt": {
+     "ru": "Тележка у металлических ворот",
+     "en": "A cart by a metal gate",
+     "es": "Un carro junto a una puerta metálica"
+    }
+   },
+   {
+    "file": "1336-03.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Прохожие в галерее с колоннами",
+     "en": "Pedestrians in a concrete arcade",
+     "es": "Peatones en una galería de hormigón"
+    }
+   },
+   {
+    "file": "1336-04.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Столы в тени навесов",
+     "en": "Tables under shaded roofs",
+     "es": "Mesas a la sombra de los toldos"
+    }
+   },
+   {
+    "file": "1336-05.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Бирюзовая машина на углу улицы",
+     "en": "A turquoise car at the corner",
+     "es": "Un coche turquesa en la esquina"
+    }
+   },
+   {
+    "file": "1336-06.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Провода над тихой улицей",
+     "en": "Wires over a quiet street",
+     "es": "Cables sobre una calle tranquila"
+    }
+   },
+   {
+    "file": "1336-07.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Раздвижная решётка",
+     "en": "A folding metal gate",
+     "es": "Una verja metálica plegable"
+    }
+   },
+   {
+    "file": "1336-08.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Птицы над зелёным гранёным куполом",
+     "en": "Birds above a green faceted dome",
+     "es": "Pájaros sobre una cúpula verde facetada"
+    }
+   },
+   {
+    "file": "1336-09.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Голубой «Жук» на тёмной улице",
+     "en": "A pale blue Beetle in a dark street",
+     "es": "Un Escarabajo celeste en una calle oscura"
+    }
+   },
+   {
+    "file": "1336-10.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Студенты разговаривают в компьютерном классе",
+     "en": "Students talking in a computer room",
+     "es": "Estudiantes conversando en una sala de ordenadores"
+    }
+   }
+  ]
+ },
+ {
+  "id": 1335,
+  "date": "2026-12-12",
+  "text": {
+   "ru": "Продолжая вайбкодить штуки под себя, тепер навайбкодил **офлайн** UV Index, с офлайн карта земли\n\nсайтик проекта: https://raylio.app\n\nеще обновил свой сайт: https://malina.page/",
+   "en": "Still vibe-coding things for myself. This time it’s an **offline** UV Index, with an offline map of the Earth\n\nthe project’s site: https://raylio.app\n\nalso updated my own site: https://malina.page/",
+   "es": "Sigo haciéndome cosas a base de vibe coding. Esta vez, un índice UV **sin conexión**, con un mapa de la Tierra también sin conexión\n\nla web del proyecto: https://raylio.app\n\nademás, he actualizado mi web: https://malina.page/"
+  }
+ },
+ {
+  "id": 1325,
+  "date": "2026-12-10",
+  "text": {
+   "ru": "Шанхай, Китай",
+   "en": "Shanghai, China",
+   "es": "Shanghái, China"
+  },
+  "cover": [
+   2,
+   6,
+   7
+  ],
+  "photos": [
+   {
+    "file": "1325-01.webp",
+    "w": 800,
+    "h": 534,
+    "alt": {
+     "ru": "Синие велосипеды у высоток",
+     "en": "Blue bicycles below apartment towers",
+     "es": "Bicicletas azules al pie de las torres"
+    }
+   },
+   {
+    "file": "1325-02.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Телебашня и силуэты на фоне ночного неба",
+     "en": "A red TV tower and silhouettes at night",
+     "es": "Una torre de televisión roja y siluetas de noche"
+    }
+   },
+   {
+    "file": "1325-03.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Трёхколёсный велосипед с картоном",
+     "en": "A tricycle loaded with cardboard",
+     "es": "Un triciclo cargado de cartón"
+    }
+   },
+   {
+    "file": "1325-04.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Вертикальные полосы света",
+     "en": "Vertical streaks of light",
+     "es": "Franjas de luz verticales"
+    }
+   },
+   {
+    "file": "1325-05.webp",
+    "w": 534,
+    "h": 800,
+    "alt": {
+     "ru": "Дом с цифровыми искажениями",
+     "en": "A digitally distorted house",
+     "es": "Una casa con distorsión digital"
+    }
+   },
+   {
+    "file": "1325-06.webp",
+    "w": 800,
+    "h": 534,
+    "alt": {
+     "ru": "Толпа на перекрёстке",
+     "en": "A crowd crossing the street",
+     "es": "Una multitud cruzando la calle"
+    }
+   },
+   {
+    "file": "1325-07.webp",
+    "w": 800,
+    "h": 534,
+    "alt": {
+     "ru": "Смазанные огни ночной дороги",
+     "en": "Light trails on a road at night",
+     "es": "Estelas de luz en la carretera de noche"
+    }
+   },
+   {
+    "file": "1325-08.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Моторикша на переходе",
+     "en": "A motor rickshaw at a crossing",
+     "es": "Un mototaxi en un paso de peatones"
+    }
+   },
+   {
+    "file": "1325-09.webp",
+    "w": 800,
+    "h": 534,
+    "alt": {
+     "ru": "Смазанные фигуры на широкой улице ночью",
+     "en": "Blurred figures crossing a wide street at night",
+     "es": "Figuras borrosas cruzando una avenida de noche"
+    }
+   },
+   {
+    "file": "1325-10.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Маленький ресторан с красной неоновой вывеской",
+     "en": "A small restaurant with a red neon sign",
+     "es": "Un pequeño restaurante con un letrero de neón rojo"
+    }
+   }
+  ]
+ },
+ {
+  "id": 1315,
+  "date": "2026-12-09",
+  "text": {
+   "ru": "Наконец я отобрал 10 кадров с похода по Фанским горам, это был мой первый 10 дневный поход с палаткой. Вообще нет, это был мой первый поход.\n\nБыло очень красиво и невероятно приятно было уйти подальше цивилизации",
+   "en": "At last I’ve picked 10 shots from a hike in the Fann Mountains, my first 10‑day hike with a tent. Actually, no: it was my first hike ever.\n\nIt was very beautiful, and getting away from civilization felt incredibly good",
+   "es": "Por fin he elegido 10 fotos de la travesía por los montes Fann, la primera que hago de 10 días con tienda de campaña. Bueno, en realidad fue mi primera travesía.\n\nFue muy bonito, y sentó increíblemente bien alejarse de la civilización"
+  },
+  "title": {
+   "ru": "Фанские горы",
+   "en": "Fann Mountains",
+   "es": "Montes Fann"
+  },
+  "cover": [
+   8,
+   2,
+   3
+  ],
+  "photos": [
+   {
+    "file": "1315-01.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Ледник и осыпь",
+     "en": "A glacier and a slope of loose rock",
+     "es": "Un glaciar y una ladera de rocas sueltas"
+    }
+   },
+   {
+    "file": "1315-02.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Маленькая фигура на заснеженном гребне",
+     "en": "A tiny figure on a snowy ridge",
+     "es": "Una figura diminuta en una cresta nevada"
+    }
+   },
+   {
+    "file": "1315-03.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Горы из палатки",
+     "en": "Mountains seen from the tent",
+     "es": "Montañas desde la tienda"
+    }
+   },
+   {
+    "file": "1315-04.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Горы из-под тента",
+     "en": "Peaks seen from under a tarp",
+     "es": "Picos vistos desde debajo de un toldo"
+    }
+   },
+   {
+    "file": "1315-05.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Хребет в облаках",
+     "en": "A ridge in the clouds",
+     "es": "Una cresta entre las nubes"
+    }
+   },
+   {
+    "file": "1315-06.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Скальная стена и камни",
+     "en": "A rock wall and boulders",
+     "es": "Una pared rocosa y peñascos"
+    }
+   },
+   {
+    "file": "1315-07.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Путник с рюкзаком со спины",
+     "en": "A hiker with a backpack seen from behind",
+     "es": "Un excursionista con mochila de espaldas"
+    }
+   },
+   {
+    "file": "1315-08.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Долина с озером",
+     "en": "A valley with a lake",
+     "es": "Un valle con un lago"
+    }
+   },
+   {
+    "file": "1315-09.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Дерево в красном свете под звёздами",
+     "en": "A tree lit up in red under the stars",
+     "es": "Un árbol iluminado en rojo bajo las estrellas"
+    }
+   },
+   {
+    "file": "1315-10.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Размытые фигуры в красном свете под звёздами",
+     "en": "Blurred figures in red light under the stars",
+     "es": "Figuras borrosas en luz roja bajo las estrellas"
+    }
+   }
+  ]
+ },
+ {
+  "id": 1314,
+  "date": "2026-09-09",
+  "text": {
+   "ru": "Наконец-то приложение добралось до Европпы!\n\nПоэтому немного похвастаюсь: его уже скачали около ~300 человек. А ещё оказалось, что люди действительно пишут в поддержку и это очень приятно.\n\nЗа это время я добавил фильтры для Facebook и Instagram. Теперь соцсети снова как в старые добрые времена - только фоточки еды и котиков.\n\nА ещё теперь Apple знает обо мне почти всё. Чтобы сделать приложение доступным в странах ЕС, пришлось отправить паспорт и подтверждение адреса. И это касается даже бесплатных приложений, а еще одобрения я ждал около месяцев...\n\nпум: https://slowth.app",
+   "en": "The app has finally made it to Europe!\n\nSo let me brag a little: about 300 people have already downloaded it. It also turns out that people really do write to support, and that’s very nice.\n\nIn the meantime I’ve added filters for Facebook and Instagram. Now social networks are like in the good old days again: just photos of food and cats.\n\nAnd Apple now knows almost everything about me. To make the app available in EU countries, I had to send my passport and proof of address. That applies even to free apps, and the approval took about a month...\n\nboop: https://slowth.app",
+   "es": "¡Por fin la aplicación ha llegado a Europa!\n\nAsí que voy a presumir un poco: ya la han descargado unas 300 personas. Además, resulta que la gente de verdad escribe al soporte, y eso da mucho gusto.\n\nEn este tiempo he añadido filtros para Facebook e Instagram. Ahora las redes sociales vuelven a ser como en los viejos tiempos: solo fotos de comida y gatitos.\n\nY ahora Apple lo sabe casi todo de mí. Para que la aplicación esté disponible en los países de la UE tuve que enviar el pasaporte y un justificante de domicilio. Se exige incluso para las aplicaciones gratuitas, y la aprobación tardó alrededor de un mes...\n\npum: https://slowth.app"
+  },
+  "reply": 1313
+ },
+ {
+  "id": 1313,
+  "date": "2026-05-06",
+  "text": {
+   "ru": "Заметил, что короткий контент пролез вообще везде. Заходишь на YouTube, а там в рекомендации пролезают Shorts. Открываешь Instagram, чтобы написать сообщение - Reels. Facebook, X - то же самое. TikTok... я его просто забанил.\n\nТак вот, навайбкодил приложение Slowth (iOS, macOS) - расширение для Safari, которое всё это вырубает/скрывает/блокирует.\n\nhttps://apps.apple.com/app/slowth-block-reels/id6764140763\n\nP.S. В ЕС пока недоступно, они требуют доп. валидации для разработчиков\n\nP.S.S. пум https://slowth.app",
+   "en": "I noticed that short content has crept in absolutely everywhere. You open YouTube, and Shorts creep into the recommendations. You open Instagram to write a message: Reels. Facebook, X: the same thing. TikTok... I simply banned it.\n\nSo I vibe-coded an app, Slowth (iOS, macOS): a Safari extension that switches off, hides and blocks all of that.\n\nhttps://apps.apple.com/app/slowth-block-reels/id6764140763\n\nP.S. Not available in the EU yet: they require extra verification from developers\n\nP.S.S. boop https://slowth.app",
+   "es": "Me di cuenta de que el contenido corto se ha colado en absolutamente todas partes. Entras en YouTube y en las recomendaciones se cuelan los Shorts. Abres Instagram para escribir un mensaje: Reels. Facebook, X: lo mismo. TikTok... simplemente lo bloqueé.\n\nAsí que hice con vibe coding una aplicación, Slowth (iOS, macOS): una extensión para Safari que apaga, oculta y bloquea todo eso.\n\nhttps://apps.apple.com/app/slowth-block-reels/id6764140763\n\nP.D. En la UE todavía no está disponible: exigen una verificación adicional a los desarrolladores\n\nP.D.D. pum https://slowth.app"
+  },
+  "title": {
+   "ru": "Slowth",
+   "en": "Slowth",
+   "es": "Slowth"
+  },
+  "photos": [
+   {
+    "file": "1313-01.webp",
+    "w": 800,
+    "h": 500,
+    "alt": {
+     "ru": "Slowth — Верните себе внимание.",
+     "en": "Slowth — Take back your focus.",
+     "es": "Slowth — Recupera tu concentración."
+    }
+   }
+  ]
+ },
+ {
+  "id": 1308,
+  "date": "2026-04-16",
+  "text": {
+   "ru": "Вспоминаю как снимать, Тбилиси",
+   "en": "Remembering how to take photos, Tbilisi",
+   "es": "Recordando cómo hacer fotos, Tiflis"
+  },
+  "cover": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "photos": [
+   {
+    "file": "1308-01.webp",
+    "w": 600,
+    "h": 800,
+    "alt": {
+     "ru": "Лестница и окно на балкон",
+     "en": "Stairs and a balcony window",
+     "es": "Escalera y ventana al balcón"
+    }
+   },
+   {
+    "file": "1308-02.webp",
+    "w": 600,
+    "h": 800,
+    "alt": {
+     "ru": "Голые ветви на стене",
+     "en": "Bare branches against a wall",
+     "es": "Ramas desnudas contra una pared"
+    }
+   },
+   {
+    "file": "1308-03.webp",
+    "w": 600,
+    "h": 800,
+    "alt": {
+     "ru": "Почтовые ящики и тени",
+     "en": "Mailboxes and shadows",
+     "es": "Buzones y sombras"
+    }
+   },
+   {
+    "file": "1308-04.webp",
+    "w": 600,
+    "h": 800,
+    "alt": {
+     "ru": "Полосы света в темноте",
+     "en": "Bands of light in the dark",
+     "es": "Franjas de luz en la oscuridad"
+    }
+   },
+   {
+    "file": "1308-05.webp",
+    "w": 600,
+    "h": 800,
+    "alt": {
+     "ru": "Огни ночного города",
+     "en": "City lights at night",
+     "es": "Luces de la ciudad de noche"
+    }
+   }
+  ]
+ },
+ {
+  "id": 1307,
+  "date": "2025-12-05",
+  "text": {
+   "ru": "Это просто восхитительно, у Noize MC вышел новый EP (мини альбом) !!!\n\nЯ тот самый человек, которому заходят все новые треки Нойза и Монеточки\n\nЭтот EP очень напоминает треки Atlantida Project\nа ссылка тут:\nhttps://ffm.to/alkhimiya",
+   "en": "This is simply wonderful: Noize MC has a new EP (a mini album) out!!!\n\nI’m the very person who enjoys every new track by Noize and Monetochka\n\nThis EP sounds a lot like Atlantida Project\nand here is the link:\nhttps://ffm.to/alkhimiya",
+   "es": "Es simplemente maravilloso: ¡¡¡Noize MC ha sacado un nuevo EP (miniálbum)!!!\n\nSoy esa persona a la que le gustan todos los temas nuevos de Noize y Monetochka\n\nEste EP recuerda mucho a los temas de Atlantida Project\ny aquí está el enlace:\nhttps://ffm.to/alkhimiya"
+  }
+ },
+ {
+  "id": 1299,
+  "date": "2025-11-14",
+  "text": {
+   "ru": "Монумент в Тбилиси, Грузия\nПервый раз вылезли на верх",
+   "en": "A monument in Tbilisi, Georgia\nMade it to the top for the first time",
+   "es": "Un monumento en Tiflis, Georgia\nLa primera vez que llegamos hasta arriba"
+  },
+  "cover": [
+   1,
+   5,
+   3
+  ],
+  "photos": [
+   {
+    "file": "1299-01.webp",
+    "w": 800,
+    "h": 706,
+    "alt": {
+     "ru": "Бетонная башня в поле",
+     "en": "A concrete tower in a field",
+     "es": "Una torre de hormigón en un campo"
+    }
+   },
+   {
+    "file": "1299-02.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Башня снизу вверх",
+     "en": "Looking up the tower",
+     "es": "La torre vista desde abajo"
+    }
+   },
+   {
+    "file": "1299-03.webp",
+    "w": 800,
+    "h": 799,
+    "alt": {
+     "ru": "Верёвка и снаряжение",
+     "en": "Rope and climbing gear",
+     "es": "Cuerda y equipo de escalada"
+    }
+   },
+   {
+    "file": "1299-04.webp",
+    "w": 800,
+    "h": 532,
+    "alt": {
+     "ru": "Человек на стене",
+     "en": "A climber on the wall",
+     "es": "Un escalador en la pared"
+    }
+   },
+   {
+    "file": "1299-05.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Тень скалолаза на бетоне",
+     "en": "A climber’s shadow on the concrete",
+     "es": "La sombra del escalador en el hormigón"
+    }
+   },
+   {
+    "file": "1299-06.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Человек на страховке у расписанного основания башни",
+     "en": "A climber on the painted base of the tower",
+     "es": "Una persona escalando en la base pintada de la torre"
+    }
+   },
+   {
+    "file": "1299-07.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Человек на стене смотрит вверх",
+     "en": "A climber looking up along the wall",
+     "es": "Una persona mira hacia arriba en el muro"
+    }
+   }
+  ]
+ }
+]

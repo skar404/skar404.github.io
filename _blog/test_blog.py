@@ -1,0 +1,58 @@
+"""python3 _blog/test_blog.py"""
+import json
+import random
+import re
+import unittest
+
+import blog
+
+POSTS = json.loads((blog.HERE / 'posts.json').read_text())
+
+
+class Blog(unittest.TestCase):
+    def test_any_order_keeps_every_post_and_photo_once(self):
+        for seed in range(40):
+            posts = random.Random(seed).sample(POSTS, len(POSTS))
+            html = blog.feed(posts)
+            self.assertEqual(re.findall(r'<article [^>]*id="post-(\d+)"', html), [str(p['id']) for p in posts])
+            shown = re.findall(r'src="photos/([^"]+)"', html)
+            self.assertEqual(sorted(shown), sorted(f['file'] for p in POSTS for f in p.get('photos', [])))
+            # A text sits beside an album only when the album is the next post.
+            kinds = [blog.kind(p) for p in posts]
+            for post, k, after in zip(posts, kinds, kinds[1:] + [None]):
+                if k in ('essay', 'brief'):
+                    self.assertEqual(f'class="{k} alone" id="post-{post["id"]}"' in html, after != 'album')
+
+    def test_text_is_escaped_and_only_http_becomes_a_link(self):
+        out = blog.inline('<script>x</script> [a](javascript:alert(1)) [b"](https://e.com/?a=1&b="onclick=x) **<i>** https://ok.com/x.')
+        self.assertEqual(set(re.findall(r'<(\w+)', out)), {'a', 'strong'})
+        self.assertNotIn('href="javascript', out)
+        self.assertNotRegex(out, r'<a [^>]*onclick="')
+        self.assertIn('<a href="https://ok.com/x">https://ok.com/x</a>.', out)
+        evil = {'id': 1, 'date': '2026-01-01', 'text': {'ru': '"><img src=x onerror=y>'},
+                'photos': [{'file': 'a.webp', 'w': 3, 'h': 2, 'alt': {'ru': '"><b>'}}, {'file': 'b.webp', 'w': 3, 'h': 2}]}
+        for html in (blog.feed([evil]), blog.preview([{**evil, 'text': {'ru': 'x', 'en': '"><img src=x onerror=y>'}}])):
+            self.assertNotIn('<img src=x', html)
+            self.assertNotIn('"><b>', html)
+
+    def test_no_posts_no_block(self):
+        self.assertEqual(blog.preview([]), '')
+        self.assertEqual(blog.blog([]), '')
+
+    def test_untranslated_post_is_shown_in_russian_and_kept_off_the_homepage(self):
+        post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': 'Привет'}}
+        self.assertIn('lang="en"><div lang="ru"><p class="lead">Привет</p></div>', blog.feed([post]))
+        self.assertNotIn('Привет', blog.preview([post, *POSTS]))
+
+    def test_message_from_the_channel(self):
+        m = blog.Message()
+        m.feed('''<a class="tgme_widget_message_reply" href="https://t.me/c/7"><div class="js-message_reply_text">old</div></a>
+          <a class="tgme_widget_message_photo_wrap" style="width:1px;background-image:url('https://x.y/1.jpg')"></a>
+          <div class="tgme_widget_message_text js-message_text">Раз &lt;b&gt; <b>два</b><br/><br/><a href="https://a.b/">https://a.b</a>
+          <a href="https://t.me/z">@z</a> <a href="tg://x">q</a> <i class="emoji"><b>🙂</b></i></div><time datetime="2026-12-14T16:19:37+00:00">''')
+        self.assertEqual((m.reply, m.photos, m.date), ('7', ['https://x.y/1.jpg'], '2026-12-14'))
+        self.assertEqual(blog.tidy(m.text), 'Раз <b> **два**\nhttps://a.b\n[@z](https://t.me/z) q 🙂')
+
+
+if __name__ == '__main__':
+    unittest.main()

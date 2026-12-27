@@ -31,3 +31,18 @@ Edit the site in `camera/`. After publishing the portfolio from `main`, publish 
 ```sh
 git subtree push --prefix=camera https://github.com/skar404/glitchy-camera-site.git main
 ```
+
+### Posts
+
+The blog at `malina.page/posts/` and its preview on the homepage are generated from `_blog/posts.json`. Take a new post from the Telegram channel by its number (needs ImageMagick for photos):
+
+```sh
+python3 _blog/blog.py add 1350
+```
+
+The post appears in Russian. Add `en` and `es` next to `ru` in `_blog/posts.json` and rebuild:
+
+```sh
+python3 _blog/blog.py build
+python3 _blog/test_blog.py
+```
