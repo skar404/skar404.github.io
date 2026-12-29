@@ -13,6 +13,8 @@ body {
   font: 16px/1.55 var(--studio-sans);
   -webkit-font-smoothing: antialiased;
 }
+/* Chrome on a Mac knows neither of the first two; without Menlo it sets Cyrillic in Times. */
+body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 a { color: inherit; }
 a:hover { color: var(--studio-accent); }
 p, h1, h2, h3 { margin: 0; }
