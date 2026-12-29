@@ -197,12 +197,11 @@
     <footer><bdi dir="ltr">© 2026 Denis Malin</bdi></footer>
   </div>
   <script>
-    // A language without a blog leads to that of another one; posts/posts.js needs to know the way back.
+    // The way back for the blog of another language (posts/posts.js) and the pages in English only (back.js), until the tab is closed.
     (() => {
-      try {
-        if (true) sessionStorage.home = 'en ' + location.pathname;
-        else delete sessionStorage.home;
-      } catch {}
+      const save = () => { try { sessionStorage.home = 'en /hu/'; } catch {} };
+      save();
+      addEventListener('pageshow', save);
     })();
     // The menu of languages closes on Escape and on a click outside, as in posts/posts.js.
     (() => {

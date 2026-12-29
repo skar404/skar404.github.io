@@ -5,7 +5,7 @@ One list of languages for every product on malina.page: apps, sites, browser ext
 ## What is translated
 
 - The interface of an app, its store page, its site and the error page: into the whole pool.
-- The posts of the blog on malina.page: into ten languages, marked "blog" in the tables. From a homepage in another language the links lead to the English blog, from a regional variant to the blog in its language. The way back leads to the homepage the reader came from.
+- The posts of the blog on malina.page: into ten languages, marked "blog" in the tables. From a homepage in another language the links lead to the English blog, from a regional variant to the blog in its language. The way back leads to the homepage the reader came from. So does the way back from the pages in English only, such as `/zorro/`: they end with `<script src="../back.js" defer></script>`.
 
 ## Rules
 
