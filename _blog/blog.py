@@ -10,7 +10,8 @@ Posts live in posts.json, newest first. Text is plain: a blank line starts a par
 and [name](https://…) are the only markup. A post without a translation
 is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post;
 `name` is only the caption of its photos in the viewer. `cover` lists the frames to show first; without it, frames go in order.
-`show` is how many frames the feed shows, FRAMES by default; the whole series opens on click.
+A series of mostly tall frames becomes a reel: large frames that scroll sideways.
+`show` is how many frames the feed shows, FRAMES by default, all of them in a reel; the whole series opens on click.
 The newest two years are at /posts/, every older year has its own page, /posts/2024/.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
@@ -193,10 +194,19 @@ def rows(photos, frame, first, rest):
 PLACES = {'essay': (1.5, 2.4), 'brief': (3, 4.2), 'story': (2.3, 3.4), 'full': (3.4, 4.4)}
 
 
+def is_reel(photos):
+    """Tall frames in rows turn into thumbnails; they are better large and scrolled sideways."""
+    return len(photos) > 3 and sum(map(tall, photos)) >= .7 * len(photos)
+
+
 def gallery(post, place):
     """The first frames in rows; the rest wait in a template for the viewer."""
     ph = covered(post)
-    shown = ph[:post.get('show', FRAMES)]
+    reel = is_reel(ph)
+    if reel and not post.get('cover'):   # a wide first frame would hide that there is more to scroll
+        ph.insert(0, ph.pop(next(i for i, p in enumerate(ph) if tall(p))))
+    shown = ph[:post.get('show', len(ph) if reel else FRAMES)]
+    reel = reel and is_reel(shown)
 
     def frame(p):
         return f'<button type="button" class="frame" style="--r:{ratio(p):.4f}" aria-haspopup="dialog" disabled>{img(post, p)}</button>'
@@ -208,7 +218,13 @@ def gallery(post, place):
     n = len(ph)
     count = (f'<button type="button" class="count" aria-haspopup="dialog" disabled>{STACK}'
              f'{editions(lambda l: f"{n} " + photos_word(n, l))}</button>') if n > 1 else ''
-    return (f'<div class="gallery {place}-album" style="--sum:{least:.4f}">{rows(shown, frame, *PLACES[place])}'
+    if reel:
+        frames = f'<div class="reel">{"".join(map(frame, shown))}</div>'
+        count = ('<div class="turn" hidden><button type="button" aria-label="Back">←</button>'
+                 f'<button type="button" aria-label="Forward">→</button></div>{count}')
+    else:
+        frames = rows(shown, frame, *PLACES[place])
+    return (f'<div class="gallery {place}-album" style="--sum:{9 if reel else least:.4f}">{frames}'
             f'<div class="caption">{place_name}{count}</div><template>{rest}</template></div>')
 
 

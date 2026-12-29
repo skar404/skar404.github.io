@@ -178,7 +178,28 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
   .journal .frame { border-radius: 8px; }
   .journal .frame:enabled { cursor: zoom-in; }
   .frame:enabled:hover { outline: 2px solid var(--studio-ink); outline-offset: 3px; }
-  .gallery { max-width: calc(var(--sum) * 460px); }
+  .gallery { min-width: 0; max-width: calc(var(--sum) * 460px); }
+  /* Tall frames: a few large ones, the edge of the next one shows there is more to scroll. */
+  .reel {
+    --see: 2.3;
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+    margin: -5px;
+    padding: 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 5px;
+    scrollbar-width: none;
+  }
+  .full-album .reel { --see: 3.6; }
+  .reel .frame { flex: none; width: calc(100% / var(--see) * var(--r) * 1.5); max-width: 100%; scroll-snap-align: start; }
+  .reel img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); border-radius: 8px; }
+  .turn { display: flex; margin-left: auto; font-size: 20px; }
+  .turn + .count { margin-left: 0; }
+  .turn button:disabled { opacity: .3; }
+  @media (prefers-reduced-motion: no-preference) { .reel { scroll-behavior: smooth; } }
   .caption { justify-content: space-between; margin-top: 3px; gap: 12px; }
   .count { gap: 7px; flex: none; margin-left: auto; }
   .count:enabled:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -257,6 +278,10 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     .caption { align-items: start; margin-top: 6px; gap: 7px; }
     .caption > div { padding-top: 13px; }
     .count { gap: 5px; }
+    .reel, .full-album .reel { --see: 1.45; }
+    .reel .frame { max-width: 88%; }
+    .turn { display: none; }
+    .turn + .count { margin-left: auto; }
     .journal .series { --h: 205px; }
     .journal .series::after { content: none; }
     .gallery { max-width: none; }

@@ -21,6 +21,7 @@
     for (const credit of journal.querySelectorAll('.translation p')) {
       credit.textContent = language === 'ru' ? 'Original in Russian' : 'Machine-translated from Russian';
     }
+    nameTurns();
     for (const img of journal.querySelectorAll('img')) img.alt = img.dataset[language];
     if (!atStart) {
       const next = entry.getBoundingClientRect();
@@ -29,6 +30,28 @@
   }
   for (const group of journal.querySelectorAll('.languages')) group.hidden = false;
   for (const button of buttons) button.onclick = () => setLanguage(button.dataset.lang);
+
+  // Arrows scroll a reel by the frames in view; a finger does without them.
+  function nameTurns() {
+    for (const turn of journal.querySelectorAll('.turn')) {
+      turn.firstElementChild.ariaLabel = translate('Back','Atrás','Назад');
+      turn.lastElementChild.ariaLabel = translate('Forward','Adelante','Вперёд');
+    }
+  }
+  for (const reel of journal.querySelectorAll('.reel')) {
+    const turn = reel.parentElement.querySelector('.turn');
+    const [left, right] = turn.children;
+    const update = () => {
+      const end = reel.scrollWidth - reel.clientWidth;
+      turn.hidden = end < 2;
+      left.disabled = reel.scrollLeft < 2;
+      right.disabled = reel.scrollLeft > end - 2;
+    };
+    left.onclick = () => reel.scrollBy({left: -reel.clientWidth * .8});
+    right.onclick = () => reel.scrollBy({left: reel.clientWidth * .8});
+    reel.addEventListener('scroll', update, {passive: true});
+    new ResizeObserver(update).observe(reel);
+  }
 
   const dialog = journal.querySelector('dialog');
   const series = dialog.querySelector('.series');
@@ -62,7 +85,7 @@
   for (const album of journal.querySelectorAll('[data-total]')) {
     const photos = [...album.querySelectorAll('img'), ...album.querySelector('template').content.querySelectorAll('img')];
     photos.sort((a,b) => a.dataset.frame - b.dataset.frame);
-    for (const button of album.querySelectorAll('button')) {
+    for (const button of album.querySelectorAll('.frame, .count')) {
       button.disabled = false;
       button.onclick = () => {
         trigger = button;

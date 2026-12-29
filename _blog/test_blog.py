@@ -56,6 +56,16 @@ class Blog(unittest.TestCase):
                         for part in re.findall(r'class="part" style="--r:([\d.]+)', html):
                             self.assertTrue(.6 < float(part) < 4.6, (album['id'], place, n, part))
 
+    def test_tall_series_is_a_reel(self):
+        photos = lambda *r: [{'file': f'{i}.webp', 'w': w, 'h': 100} for i, w in enumerate(r)]
+        post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': ''}}
+        for shape, reel in (((67,) * 8, True), ((67, 67, 67, 150), True), ((67,) * 3, False), ((67, 67, 150, 150), False)):
+            html = blog.feed([{**post, 'photos': photos(*shape)}])
+            self.assertEqual('class="reel"' in html, reel)
+            self.assertEqual(html.count('class="frame"'), len(shape) if reel else min(len(shape), blog.FRAMES))
+        html = blog.feed([{**post, 'photos': photos(150, 67, 67, 67)}])   # opens with a tall frame
+        self.assertEqual(re.findall(r'data-frame="(\d)', html), ['2', '1', '3', '4'])
+
     def test_title_heads_the_post_everywhere(self):
         post = {'id': 9, 'date': '2027-01-02', 'title': {'ru': 'Имя', 'en': 'A <b>'}, 'text': {'ru': 'Привет', 'en': 'Hello'}}
         html = blog.feed([post, {'id': 10, 'date': '2027-01-03', 'reply': 9, 'text': {'ru': 'Да'}}])
