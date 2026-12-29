@@ -1,0 +1,83 @@
+{
+ "language": "English",
+ "date": "{d} {m} {y}",
+ "months": [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec"
+ ],
+ "skip": "Skip to content",
+ "menu": "Main navigation",
+ "choose": "Language",
+ "projects": "Projects",
+ "posts": "Posts",
+ "connect": "Connect",
+ "description": "Denis Malin, software engineer, rock climber and photographer. Explore {names}.",
+ "intro": "Software engineer. I build small, opinionated tools, climb rocks, and take photos.",
+ "photo": "Denis Malin hanging upside down from a climbing rope between rock walls.",
+ "soon": "In development",
+ "in_english": "In English",
+ "support": "Support",
+ "updates": "Project updates",
+ "email": "Email",
+ "channel": "Channel",
+ "machine": "Machine-translated from Russian",
+ "original": "Original",
+ "all_posts": "All posts",
+ "read": "Read full post",
+ "photos": "{n} photos",
+ "about": "Notes and photos by Denis Malin.",
+ "blog_description": "Notes and photos by Denis Malin: apps in progress, travel, climbing and photography.",
+ "years": "Posts by year",
+ "jump": "Jump to a year",
+ "top": "Top",
+ "older": "Older posts",
+ "reply": "In reply to",
+ "close": "Close",
+ "previous": "Previous photo",
+ "next": "Next photo",
+ "all_photos": "All photos",
+ "lost_title": "Page not found",
+ "lost": "This page lost its <em>grip</em>",
+ "lost_why": "There is nothing at this address. The link may be old, or it has a typo.",
+ "home": "Home",
+ "apps": {
+  "slowth": [
+   "Short Video Blocker",
+   "Block apps when Reels or Shorts appear on iPhone and iPad. On Mac, hide short videos while browsing in Safari."
+  ],
+  "arrivals": [
+   "Travel Tracker",
+   "Choose your passport and see about how many days you can still stay. Your photos fill the calendar, and your data stays on iPhone."
+  ],
+  "raylio": [
+   "UV Index",
+   "Check the clear-sky UV Index, even with no signal. See the sun’s path on a 3D map, save places for a trip, and add widgets."
+  ],
+  "zorro": [
+   "Return Dislikes",
+   "See estimated dislike counts in Safari, or check a video from the iPhone and iPad share sheet."
+  ],
+  "camera": [
+   "Film & Digicam",
+   "Shoot on iPhone with film stocks, digicam looks and live glitch effects."
+  ],
+  "photolab": [
+   "Best Shots & Clean",
+   "Pick the best, most varied shots from a trip, and clear out duplicates and bursts. Every photo is analyzed privately on iPhone."
+  ],
+  "tablo": [
+   "Class Bookings",
+   "Send one link to your chat: people book themselves, and you see the list and the open spots."
+  ]
+ }
+}

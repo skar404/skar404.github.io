@@ -1,0 +1,83 @@
+{
+ "language": "Português",
+ "date": "{d} de {m} de {y}",
+ "months": [
+  "jan.",
+  "fev.",
+  "mar.",
+  "abr.",
+  "mai.",
+  "jun.",
+  "jul.",
+  "ago.",
+  "set.",
+  "out.",
+  "nov.",
+  "dez."
+ ],
+ "skip": "Ir para o conteúdo",
+ "menu": "Navegação principal",
+ "choose": "Idioma",
+ "projects": "Projetos",
+ "posts": "Notas",
+ "connect": "Contato",
+ "description": "Denis Malin: desenvolvimento de software, escalada e fotografia. Conheça {names}.",
+ "intro": "Desenvolvimento de software. Crio ferramentas pequenas e com personalidade, escalo em rocha e fotografo.",
+ "photo": "Denis Malin de cabeça para baixo, em uma corda de escalada entre paredes de rocha.",
+ "soon": "Em desenvolvimento",
+ "in_english": "Em inglês",
+ "support": "Suporte",
+ "updates": "Novidades do projeto",
+ "email": "E-mail",
+ "channel": "Canal",
+ "machine": "Tradução automática do russo",
+ "original": "Original",
+ "all_posts": "Todas as notas",
+ "read": "Ler na íntegra",
+ "photos": "{n} fotos",
+ "about": "Notas e fotos de Denis Malin.",
+ "blog_description": "Notas e fotos de Denis Malin: apps em andamento, viagens, escalada e fotografia.",
+ "years": "Notas por ano",
+ "jump": "Ir para um ano",
+ "top": "Topo",
+ "older": "Notas anteriores",
+ "reply": "Em resposta ao post de",
+ "close": "Fechar",
+ "previous": "Foto anterior",
+ "next": "Próxima foto",
+ "all_photos": "Todas as fotos",
+ "lost_title": "Página não encontrada",
+ "lost": "Esta página perdeu a <em>pegada</em>",
+ "lost_why": "Não há nada neste endereço. O link pode ser antigo ou ter um erro de digitação.",
+ "home": "Início",
+ "apps": {
+  "slowth": [
+   "Bloqueador de vídeos curtos",
+   "Bloqueia apps quando Reels ou Shorts aparecem no iPhone e no iPad. No Mac, esconde vídeos curtos no Safari."
+  ],
+  "arrivals": [
+   "Dias de viagem",
+   "Escolha seu passaporte e veja mais ou menos quantos dias ainda pode ficar. Suas fotos preenchem o calendário, e seus dados ficam no iPhone."
+  ],
+  "raylio": [
+   "Índice UV",
+   "Veja o índice UV de céu limpo, mesmo sem sinal. Acompanhe o caminho do sol em um mapa 3D, salve lugares para uma viagem e use widgets."
+  ],
+  "zorro": [
+   "Os dislikes de volta",
+   "Mostra no Safari uma estimativa de dislikes. No iPhone e no iPad, confira um vídeo pelo menu Compartilhar."
+  ],
+  "camera": [
+   "Filme e câmera digital",
+   "Fotografe no iPhone com estilos de filme, visual de câmera digital antiga e efeitos glitch ao vivo."
+  ],
+  "photolab": [
+   "Melhores fotos e limpeza",
+   "Escolhe as fotos melhores e mais variadas de uma viagem e elimina duplicatas e sequências. Cada foto é analisada com privacidade no iPhone."
+  ],
+  "tablo": [
+   "Reserva de aulas",
+   "Mande um link no seu chat: as pessoas se inscrevem sozinhas, e você vê a lista e as vagas livres."
+  ]
+ }
+}

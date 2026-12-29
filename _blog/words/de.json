@@ -1,0 +1,83 @@
+{
+ "language": "Deutsch",
+ "date": "{d}. {m} {y}",
+ "months": [
+  "Jan.",
+  "Feb.",
+  "März",
+  "Apr.",
+  "Mai",
+  "Juni",
+  "Juli",
+  "Aug.",
+  "Sept.",
+  "Okt.",
+  "Nov.",
+  "Dez."
+ ],
+ "skip": "Zum Inhalt springen",
+ "menu": "Hauptnavigation",
+ "choose": "Sprache",
+ "projects": "Projekte",
+ "posts": "Posts",
+ "connect": "Kontakt",
+ "description": "Denis Malin: Softwareentwicklung, Klettern und Fotografie. Entdecke {names}.",
+ "intro": "Softwareentwicklung. Ich baue kleine Tools mit eigenem Charakter, klettere an Felsen und fotografiere.",
+ "photo": "Denis Malin hängt kopfüber an einem Kletterseil zwischen Felswänden.",
+ "soon": "In Entwicklung",
+ "in_english": "Auf Englisch",
+ "support": "Support",
+ "updates": "Projekt-News",
+ "email": "E-Mail",
+ "channel": "Kanal",
+ "machine": "Maschinell aus dem Russischen übersetzt",
+ "original": "Original",
+ "all_posts": "Alle Posts",
+ "read": "Ganzen Post lesen",
+ "photos": "{n} Fotos",
+ "about": "Notizen und Fotos von Denis Malin.",
+ "blog_description": "Notizen und Fotos von Denis Malin: Apps in Arbeit, Reisen, Klettern und Fotografie.",
+ "years": "Posts nach Jahr",
+ "jump": "Zu einem Jahr springen",
+ "top": "Nach oben",
+ "older": "Ältere Posts",
+ "reply": "Antwort auf den Post vom",
+ "close": "Schließen",
+ "previous": "Vorheriges Foto",
+ "next": "Nächstes Foto",
+ "all_photos": "Alle Fotos",
+ "lost_title": "Seite nicht gefunden",
+ "lost": "Diese Seite hat den <em>Halt</em> verloren",
+ "lost_why": "Unter dieser Adresse gibt es nichts. Vielleicht ist der Link alt oder enthält einen Tippfehler.",
+ "home": "Startseite",
+ "apps": {
+  "slowth": [
+   "Blocker für Kurzvideos",
+   "Blockiert Apps, sobald auf iPhone und iPad Reels oder Shorts auftauchen. Auf dem Mac blendet es Kurzvideos in Safari aus."
+  ],
+  "arrivals": [
+   "Reisetage im Blick",
+   "Wähle deinen Pass und sieh, wie viele Tage du ungefähr noch bleiben kannst. Deine Fotos füllen den Kalender, deine Daten bleiben auf dem iPhone."
+  ],
+  "raylio": [
+   "UV-Index",
+   "Der UV-Index bei klarem Himmel, auch ohne Empfang. Sieh den Lauf der Sonne auf einer 3D-Karte, speichere Orte für eine Reise und nutze Widgets."
+  ],
+  "zorro": [
+   "Dislikes sind zurück",
+   "Zeigt in Safari die geschätzte Zahl der Dislikes. Auf iPhone und iPad prüfst du ein Video über das Teilen-Menü."
+  ],
+  "camera": [
+   "Film und Digicam",
+   "Fotografiere auf dem iPhone mit Filmlooks, dem Stil alter Digicams und Glitch-Effekten in Echtzeit."
+  ],
+  "photolab": [
+   "Beste Fotos und Aufräumen",
+   "Findet die besten und vielseitigsten Fotos einer Reise und räumt Duplikate und Serien auf. Jedes Foto wird privat auf dem iPhone analysiert."
+  ],
+  "tablo": [
+   "Kursbuchungen",
+   "Schick einen Link in deinen Chat: Die Leute tragen sich selbst ein, und du siehst die Liste und die freien Plätze."
+  ]
+ }
+}

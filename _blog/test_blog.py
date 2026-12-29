@@ -45,7 +45,8 @@ class Blog(unittest.TestCase):
 
     def test_untranslated_post_is_shown_in_russian_and_kept_off_the_homepage(self):
         post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': 'Привет'}}
-        self.assertIn('lang="en"><div lang="ru"><p class="lead">Привет</p></div>', blog.feed([post]))
+        self.assertIn('<div class="prose" lang="ru"><p class="lead">Привет</p></div>', blog.feed([post]))
+        self.assertIn('<div class="prose"><p class="lead">Привет</p></div>', blog.feed([post], lang='ru'))
         self.assertNotIn('Привет', blog.preview([post, *POSTS]))
 
     def test_any_number_of_frames(self):
@@ -97,9 +98,9 @@ class Blog(unittest.TestCase):
         post = {'id': 9, 'date': '2027-01-02', 'title': {'ru': 'Имя', 'en': 'A <b>'}, 'text': {'ru': 'Привет', 'en': 'Hello'}}
         html = blog.feed([post, {'id': 10, 'date': '2027-01-03', 'reply': 9, 'text': {'ru': 'Да'}}])
         self.assertIn('<h3 class="lead">A &lt;b&gt;</h3>\n<p>Hello</p>', html)
-        self.assertIn('<h3 class="lead">Имя</h3>\n<p>Привет</p>', html)
-        self.assertIn('excerpt" lang="en">A &lt;b&gt;<', html)
-        self.assertNotIn('<h3', blog.feed([{**POSTS[-1], 'name': {'ru': 'Имя'}}]))
+        self.assertIn('<h3 class="lead">Имя</h3>\n<p>Привет</p>', blog.feed([post], lang='ru'))
+        self.assertIn('excerpt">A &lt;b&gt;<', html)
+        self.assertNotIn('<h3', blog.feed([{**next(p for p in POSTS if not p.get('title')), 'name': {'ru': 'Имя'}}]))
         self.assertRegex(blog.preview([post]), r'<h3 [^>]*>A &lt;b&gt;</h3>\s*<p>Hello</p>')
 
     def test_code_is_kept_as_written(self):
@@ -131,6 +132,47 @@ class Blog(unittest.TestCase):
           <a href="https://t.me/z">@z</a> <a href="tg://x">q</a> <i class="emoji"><b>🙂</b></i></div><time datetime="2026-12-14T16:19:37+00:00">''')
         self.assertEqual((m.reply, m.photos, m.date), ('7', ['https://x.y/1.jpg'], '2026-12-14'))
         self.assertEqual(blog.tidy(m.text), 'Раз <b> **два**\nhttps://a.b\n[@z](https://t.me/z) q 🙂')
+
+
+class Languages(unittest.TestCase):
+    def test_every_language_has_every_word_and_project(self):
+        en = blog.WORDS['en']
+        projects = {p['id'] for p in json.loads((blog.HERE / 'projects.json').read_text())}
+        for lang, words in blog.WORDS.items():
+            self.assertEqual(set(words), set(en), lang)
+            self.assertEqual(set(words['apps']), projects, lang)
+            self.assertEqual([k for k in en if '{' in en[k] and k != 'date' and sorted(re.findall('{.*?}', en[k])) != sorted(re.findall('{.*?}', words[k]))], [], lang)
+
+    def test_translations_keep_links_code_and_paragraphs(self):
+        of = lambda text: (len(blog.paragraphs(text)), blog.BLOCK.findall(text)[1:], sorted(re.findall(r'!\[[\d,-]+\]', text)),
+                           sorted({u.rstrip('.,') for u in re.findall(r'https?://[^\s()<>"`\u3000-\u303f\uff00-\uff60]+', text) if 'wikipedia.org' not in u}))
+        for post in POSTS:
+            if post['text']['ru']:
+                self.assertEqual(set(post['text']), set(blog.LANGS), post['id'])
+                for lang in blog.LANGS:
+                    if lang not in ('ru', 'en'):
+                        self.assertEqual(of(post['text'][lang]), of(post['text']['en']), (post['id'], lang))
+
+    def test_links_stay_in_the_language(self):
+        html = blog.blog(POSTS, blog.recent(POSTS), 'pt-BR') + blog.more(POSTS, ['2025'], 'pt-BR') + blog.preview(POSTS, 'pt-BR')
+        inner = set(re.findall(r'href="(/[^"#]*)', html))
+        self.assertEqual({h for h in inner if not h.startswith('/pt-BR/')}, {'/ru/posts/'})   # the original
+
+    def test_an_address_ends_at_chinese_punctuation(self):
+        self.assertIn('<a href="https://a.b/">https://a.b/</a>（x）', blog.inline('https://a.b/（x）'))
+
+    def test_dates(self):
+        self.assertEqual([blog.day('2026-12-07', l) for l in ('en', 'ru', 'de', 'pt-BR', 'ja')],
+                         ['7 Dec 2026', '7 дек. 2026', '7. Dez. 2026', '7 de dez. de 2026', '2026年12月7日'])
+
+    def test_a_report_has_frames_between_paragraphs(self):
+        photos = [{'file': f'{i}.webp', 'w': 4, 'h': 3} for i in range(1, 7)]
+        html = blog.feed([{'id': 9, 'date': '2027-01-02', 'title': {'ru': 'И'}, 'photos': photos, 'text': {'ru': 'Раз\n\n![2-3,5] <b> [x](https://a.b)\n\n### Два'}}])
+        self.assertEqual(html.count('class="frame"'), 3)
+        self.assertEqual(re.findall(r'data-frame="(\d)"', html), list('235146'))
+        self.assertIn('<figcaption>&lt;b&gt; <a href="https://a.b">x</a></figcaption>', html)
+        self.assertIn('<h4>Два</h4>', html)
+        self.assertIn('6 photos', html)
 
 
 if __name__ == '__main__':

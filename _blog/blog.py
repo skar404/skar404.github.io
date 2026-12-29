@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""The blog at malina.page/posts/ and its preview on the homepage.
+"""The homepage, the blog at /posts/ and the 404 page of malina.page, in every language of words/.
 
   python3 _blog/blog.py add 1350   take one post from the Telegram channel, then build
   python3 _blog/blog.py show 1336 8   show 8 frames of that post in the feed, then build
   python3 _blog/blog.py build      rebuild the pages after editing posts.json
   python3 _blog/edit.py            choose the frames of every post in the browser
 
+English pages stand at the root, the others under their code: /de/, /de/posts/2024/. words/de.json holds the words of the
+interface; a new file there adds a language. projects.json holds the names, icons and links of the projects, once for all languages.
+Pages are made from home.html, page.html and 404.html.
+
 Posts live in posts.json, newest first. Text is plain: a blank line starts a paragraph,
-**bold**, ~~struck~~, `code`, ``` on its own line around a block of code
-and [name](https://…) are the only markup. A post without a translation
-is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post;
+**bold**, ~~struck~~, `code`, ``` on its own line around a block of code, ### before a heading
+and [name](https://…) are the only markup. `![3-5,8] caption` as a paragraph of its own puts these frames
+between the paragraphs; the others open with the series. A post without a translation is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post;
 `name` is only the caption of its photos in the viewer. `cover` lists the frames to show first; without it, frames go in order.
 The feed shows as many frames of an album as fit without turning into thumbnails, `show` sets the number by hand,
 `rows` such as [2, 3] also sets how they stand; settings.json holds the rules for all the other albums; the whole series opens on click.
@@ -32,12 +36,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CHANNEL = 'cod_percolator'
-LANGS = ('en', 'es', 'ru')
-MONTHS = {
-    'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(),
-    'es': 'ene feb mar abr may jun jul ago sep oct nov dic'.split(),
-    'ru': 'янв. февр. мар. апр. мая июн. июл. авг. сент. окт. нояб. дек.'.split(),
-}
+FIRST = 'en', 'es', 'ru'   # the order of the language menu; the others follow by name
+WORDS = {f.stem: json.loads(f.read_text()) for f in (HERE / 'words').glob('*.json')}
+LANGS = tuple(sorted(WORDS, key=lambda l: (FIRST.index(l) if l in FIRST else len(FIRST), WORDS[l]['language'])))
 LONG = 600     # characters of Russian text: a longer post is an essay
 LEAD = 170     # a first paragraph up to this length opens the post in large type
 CAPTION = 90   # an album with text up to this length is captioned, not narrated
@@ -52,7 +53,8 @@ STACK = ('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="cu
 
 # Text
 
-MARKUP = re.compile(r'\[([^\]\n]+)\]\((https?://[^\s()]+)\)|(https?://[^\s<>"]+)|\*\*(.+?)\*\*|`([^`\n]+)`|~~(.+?)~~')
+MARKUP = re.compile(r'\[([^\]\n]+)\]\((https?://[^\s()]+)\)|(https?://[^\s<>"\u3000-\u303f\uff00-\uff60]+)|\*\*(.+?)\*\*|`([^`\n]+)`|~~(.+?)~~')
+FRAMES = re.compile(r'!\[([\d,-]+)\][ \n]?(.*)', re.S)
 BLOCK = re.compile(r'^```\n(.*?)\n```$', re.S | re.M)
 
 
@@ -93,12 +95,28 @@ def has_lead(post):
     return not post.get('title') and len(plain(paragraphs(post['text']['ru'])[0])) <= LEAD
 
 
+def text_of(post, lang):
+    """The text in this language, or the Russian original."""
+    return post['text'].get(lang) or post['text']['ru']
+
+
+def original(post, lang):
+    """The mark of a text that has no translation yet."""
+    return '' if lang == 'ru' or post['text'].get(lang) else ' lang="ru"'
+
+
 def prose(post, lang):
     out = [f'<h3 class="lead">{escape(title(post, lang))}</h3>'] if post.get('title') else []
-    for i, p in enumerate(paragraphs(post['text'].get(lang) or post['text']['ru'])):
-        code = BLOCK.fullmatch(p)
+    for i, p in enumerate(paragraphs(text_of(post, lang))):
+        code, frames = BLOCK.fullmatch(p), FRAMES.fullmatch(p)
         if code:
             out.append(f'<pre><code>{escape(code[1].strip(chr(10)))}</code></pre>')
+            continue
+        if frames:
+            out.append(figure(post, frames[1], frames[2], lang))
+            continue
+        if p.startswith('### '):
+            out.append(f'<h4>{inline(p[4:])}</h4>')
             continue
         kind = ('lead' if i == 0 and has_lead(post) else 'foot' if p.startswith('*') and not p.startswith('**')
                 else 'aside' if re.match(r'p\.\s?[sd]\.|> ', p, re.I) else '')
@@ -107,31 +125,24 @@ def prose(post, lang):
     return '\n'.join(out)
 
 
-def editions(render, post=None, tag='span', cls='edition'):
-    """The same piece in three languages; the stylesheet shows one."""
-    out = ''
-    for lang in LANGS:
-        body = render(lang)
-        if post and lang != 'ru' and not post['text'].get(lang):
-            body = f'<{tag} lang="ru">{body}</{tag}>'
-        out += f'<{tag} class="{cls}" lang="{lang}">{body}</{tag}>'
-    return out
-
-
 def day(date, lang):
-    y, m, d = date.split('-')
-    return f'{int(d)} {MONTHS[lang][int(m) - 1]} {y}'
+    y, m, d = map(int, date.split('-'))
+    words = WORDS[lang]
+    return words['date'].format(y=y, n=m, d=d, m=words['months'][m - 1] if words['months'] else m)
 
 
-def stamp(date):
-    return f'<time datetime="{date}">{editions(lambda l: day(date, l))}</time>'
+def stamp(date, lang):
+    return f'<time datetime="{date}">{day(date, lang)}</time>'
 
 
 def excerpt(post, lang):
     if post.get('title'):
         return title(post, lang)
-    text = plain(paragraphs(post['text'].get(lang) or post['text']['ru'])[0])
-    return re.split(r'(?<=[.!?])\s', text)[0]
+    return re.split(r'(?<=[.!?])\s|(?<=[。！？])', plain(paragraphs(text_of(post, lang))[0]))[0]
+
+
+def link(lang, path=''):
+    return f'/{"" if lang == "en" else lang + "/"}{path}'
 
 
 # Layout: every choice follows from the kind of post, its neighbours and the shape of its frames
@@ -143,6 +154,8 @@ def tall(p): return ratio(p) < .9
 
 def kind(post):
     n, text = len(post.get('photos', [])), post['text']['ru']
+    if n and '![' in text:
+        return 'report'
     if n and len(plain(text)) <= CAPTION and 'http' not in text:
         return 'album'
     if n:
@@ -164,10 +177,36 @@ def alt(post, p, lang):
     return words.get(lang) or words.get('ru') or f'{title(post, lang)} · {p["n"]}'
 
 
-def img(post, p):
-    alts = ' '.join(f'data-{l}="{escape(alt(post, p, l))}"' for l in LANGS)
+def img(post, p, lang):
     return (f'<img data-frame="{p["n"]}" loading="lazy" width="{p["w"]}" height="{p["h"]}" src="/posts/photos/{escape(p["file"])}" '
-            f'alt="{escape(alt(post, p, "en"))}" {alts}>')
+            f'alt="{escape(alt(post, p, lang))}">')
+
+
+def button(post, p, lang):
+    return f'<button type="button" class="frame" style="--r:{ratio(p):.4f}" aria-haspopup="dialog" disabled>{img(post, p, lang)}</button>'
+
+
+def chosen(numbers):
+    """'3-5,8' is 3, 4, 5 and 8."""
+    ends = [part.partition('-') for part in numbers.split(',')]
+    return [n for a, _, b in ends for n in range(int(a), int(b or a) + 1)]
+
+
+def figure(post, numbers, caption, lang):
+    """Frames between the paragraphs of a report."""
+    photos = covered(post)
+    layout = split([next(p for p in photos if p['n'] == n) for n in chosen(numbers)], 3.4, 3.4)
+    least = min(sum(map(ratio, row)) for row in layout)
+    return (f'<figure style="--sum:{least:.4f}">{rows(layout, lambda p: button(post, p, lang))}'
+            f'{f"<figcaption>{inline(caption)}</figcaption>" if caption else ""}</figure>')
+
+
+def series(post, shown, lang):
+    """What opens the whole series: the number of photos, and the frames that are not on the page."""
+    photos = covered(post)
+    count = (f'<button type="button" class="count" aria-haspopup="dialog" disabled>{STACK}'
+             f'<span>{WORDS[lang]["photos"].format(n=len(photos))}</span></button>') if len(photos) > 1 else ''
+    return count, '<template>' + ''.join(img(post, p, lang) for p in photos if p['n'] not in shown) + '</template>'
 
 
 def split(photos, first, rest, share=0):
@@ -223,7 +262,7 @@ def large(photos, place):
     return split(photos[:min(3, SETTINGS['frames'])], *PLACES[place])
 
 
-def gallery(post, place):
+def gallery(post, place, lang='en'):
     """The first frames in rows; the rest wait in a template for the viewer."""
     ph = covered(post)
     if post.get('rows'):
@@ -231,26 +270,12 @@ def gallery(post, place):
         layout = [ph[a:b] for a, b in zip([0, *ends], ends)]
     else:
         layout = split(ph[:post['show']], *PLACES[place]) if post.get('show') else large(ph, place)
-    shown = sum(layout, [])
-
-    def frame(p):
-        return f'<button type="button" class="frame" style="--r:{ratio(p):.4f}" aria-haspopup="dialog" disabled>{img(post, p)}</button>'
-
     # Few or narrow frames stop growing before they fill the screen in height.
     least = min(sum(map(ratio, row)) for row in layout)
-    rest = ''.join(img(post, p) for p in ph[len(shown):])
-    place_name = f'<div class="place">{editions(lambda l: inline(post["text"].get(l) or post["text"]["ru"]), post)}</div>' if kind(post) == 'album' and post['text']['ru'] else ''
-    n = len(ph)
-    count = (f'<button type="button" class="count" aria-haspopup="dialog" disabled>{STACK}'
-             f'{editions(lambda l: f"{n} " + photos_word(n, l))}</button>') if n > 1 else ''
-    return (f'<div class="gallery {place}-album" style="--sum:{least:.4f}">{rows(layout, frame)}'
-            f'<div class="caption">{place_name}{count}</div><template>{rest}</template></div>')
-
-
-def photos_word(n, lang):
-    if lang == 'ru':
-        return 'фото'
-    return {'en': 'photo', 'es': 'foto'}[lang] + ('s' if n > 1 else '')
+    name = f'<div class="place"{original(post, lang)}>{inline(text_of(post, lang))}</div>' if kind(post) == 'album' and post['text']['ru'] else ''
+    count, rest = series(post, {p['n'] for row in layout for p in row}, lang)
+    return (f'<div class="gallery {place}-album" style="--sum:{least:.4f}">{rows(layout, lambda p: button(post, p, lang))}'
+            f'<div class="caption">{name}{count}</div>{rest}</div>')
 
 
 def title(post, lang):
@@ -258,7 +283,7 @@ def title(post, lang):
     if words:
         return words.get(lang) or words['ru']
     if kind(post) == 'album' and post['text']['ru']:
-        return plain((post['text'].get(lang) or post['text']['ru']).split('\n')[0])
+        return plain(text_of(post, lang).split('\n')[0])
     return day(post['date'], lang)
 
 
@@ -267,53 +292,53 @@ def recent(posts):
     return sorted({p['date'][:4] for p in posts}, reverse=True)[:2]
 
 
-def address(post, posts):
+def address(post, posts, lang='en'):
     year = post['date'][:4]
-    return f'/posts/{"" if year in recent(posts) else year + "/"}#post-{post["id"]}'
+    return link(lang, f'posts/{"" if year in recent(posts) else year + "/"}#post-{post["id"]}')
 
 
-def reference(post, posts):
+def reference(post, posts, lang):
     target = next((p for p in posts if p['id'] == post.get('reply')), None)
     if not target:
         return ''
-    label = editions(lambda l: {'en': 'In reply to', 'es': 'En respuesta a', 'ru': 'Ответ на пост от'}[l])
-    return (f'<a class="reference" href="{address(target, posts)}"><span>↳ {label} {stamp(target["date"])}</span>'
-            f'{editions(lambda l: escape(excerpt(target, l)), target, cls="edition excerpt")}</a>')
+    return (f'<a class="reference" href="{address(target, posts, lang)}"><span>↳ {WORDS[lang]["reply"]} {stamp(target["date"], lang)}</span>'
+            f'<span class="excerpt"{original(target, lang)}>{escape(excerpt(target, lang))}</span></a>')
 
 
-def article(post, posts, before, after, flip):
+def article(post, posts, before, after, flip, lang):
     k, i, photos = kind(post), post['id'], post.get('photos', [])
-    date = f'<a class="source" id="date-{i}" href="#post-{i}">{stamp(post["date"])}</a>'
-    text = '' if k == 'album' else editions(lambda l: prose(post, l), post, 'div', 'edition prose')
-    ref = reference(post, posts)
+    date = f'<a class="source" id="date-{i}" href="#post-{i}">{stamp(post["date"], lang)}</a>'
+    text = '' if k == 'album' else f'<div class="prose"{original(post, lang)}>{prose(post, lang)}</div>'
+    ref = reference(post, posts, lang)
+    long = len(post['text']['ru']) > LONG
     if k == 'album':
-        body = date + gallery(post, before if before in ('essay', 'brief') else 'full')
+        body = date + gallery(post, before if before in ('essay', 'brief') else 'full', lang)
+    elif k == 'report':
+        count, rest = series(post, {n for m in re.finditer(r'!\[([\d,-]+)\]', text_of(post, lang)) for n in chosen(m[1])}, lang)
+        body = f'{date}{ref}{text}<div class="caption">{count}</div>{rest}'
     elif k == 'story':
-        long = len(post['text']['ru']) > LONG
-        body = f'<div class="copy">{date}{ref}{text}</div>{gallery(post, "essay" if long else "story")}'
+        body = f'<div class="copy">{date}{ref}{text}</div>{gallery(post, "essay" if long else "story", lang)}'
     elif k == 'single':
-        p = covered(post)[0]
-        body = (f'<div class="copy">{date}{ref}{text}</div>'
-                f'<button type="button" class="frame" aria-haspopup="dialog" disabled>{img(post, p)}</button><template></template>')
+        body = f'<div class="copy">{date}{ref}{text}</div>{button(post, covered(post)[0], lang)}<template></template>'
     elif k == 'reply' and ref:
         body = f'<div class="context">{date}{ref}</div>{text}'
     else:
         k = 'brief' if k == 'reply' else k
         body = date + text
     cls = k + (' alone' if k in ('essay', 'brief') and after != 'album' else '') + (' flip' if flip else '')
-    if k == 'story' and len(post['text']['ru']) > LONG:
+    if k == 'story' and long:
         cls = 'story long'
-    data = f' data-total="{len(photos)}" ' + ' '.join(f'data-{l}="{escape(title(post, l))}"' for l in LANGS) if photos else ''
+    data = f' data-total="{len(photos)}" data-title="{escape(title(post, lang))}"' if photos else ''
     if k == 'single' and tall(photos[0]):
         data += ' data-tall'
     return f'<article class="{cls}" id="post-{i}" aria-labelledby="date-{i}"{data}>\n{body}\n</article>'
 
 
-def feed(posts, everything=None):
+def feed(posts, everything=None, lang='en'):
     kinds = [kind(p) for p in posts]
     around = [None, *kinds, None]
     return '\n'.join(
-        article(p, everything or posts, around[j], around[j + 2], kinds[j] == 'story' and kinds[:j].count('story') % 2 == 1)
+        article(p, everything or posts, around[j], around[j + 2], kinds[j] == 'story' and kinds[:j].count('story') % 2 == 1, lang)
         for j, p in enumerate(posts))
 
 
@@ -321,16 +346,9 @@ STRIP = '''<section class="year" aria-labelledby="year-{year}">
 <div class="strip">
   <details class="jump">
     <summary><h2 id="year-{year}">{year}</h2><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>
-    <nav aria-label="Jump to a year">{jump}</nav>
+    <nav aria-label="{words[jump]}">{jump}</nav>
   </details>
-  <div class="translation" lang="en">
-    <p aria-live="polite">Machine-translated from Russian</p>
-    <div class="languages" role="group" aria-label="Post language" hidden>
-      <button type="button" data-lang="en" aria-pressed="true" aria-label="EN, English">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false" aria-label="ES, Spanish">ES</button>
-      <button type="button" data-lang="ru" aria-pressed="false" aria-label="RU, Russian original">RU</button>
-    </div>
-  </div>
+  {credit}
 </div>
 <div class="feed">
 {feed}
@@ -338,72 +356,121 @@ STRIP = '''<section class="year" aria-labelledby="year-{year}">
 </section>'''
 
 
-def blog(posts, years):
-    top = f'<a href="#top">{editions(lambda l: {"en": "Top", "es": "Arriba", "ru": "Наверх"}[l])} ↑</a>'
-    return '\n'.join(STRIP.format(year=y, jump=top + years_nav(posts, [y]), feed=feed([p for p in posts if p['date'][:4] == y], posts)) for y in years)
+def blog(posts, years, lang='en'):
+    words = WORDS[lang]
+    top = f'<a href="#top">{words["top"]} ↑</a>'
+    credit = '' if lang == 'ru' else (f'<p class="translation"><span>{words["machine"]}</span> '
+                                      f'<a href="/ru/posts/" hreflang="ru">{words["original"]}</a></p>')
+    return '\n'.join(STRIP.format(year=y, words=words, credit=credit, jump=top + years_nav(posts, [y], lang),
+                                  feed=feed([p for p in posts if p['date'][:4] == y], posts, lang)) for y in years)
 
 
-def years_nav(posts, here):
+def years_nav(posts, here, lang='en'):
     """Links to every year; `here` are the years on this page."""
     front, out = recent(posts), ''
     for y in sorted({p['date'][:4] for p in posts}, reverse=True):
-        href = f'#year-{y}' if y in here else f'/posts/#year-{y}' if y in front else f'/posts/{y}/'
+        href = f'#year-{y}' if y in here else link(lang, f'posts/#year-{y}' if y in front else f'posts/{y}/')
         out += f'<a href="{href}"{" aria-current=" + chr(34) + "true" + chr(34) if y in here else ""}>{y}</a>'
     return out
 
 
-def more(posts, here):
+def more(posts, here, lang='en'):
     """The link to the next older year; posts.js follows it by itself."""
     older = [y for y in sorted({p['date'][:4] for p in posts}, reverse=True) if y < min(here)]
     if not older:
         return ''
-    words = editions(lambda l: {'en': 'Older posts', 'es': 'Entradas anteriores', 'ru': 'Раньше'}[l])
-    return f'<a class="more" href="/posts/{older[0]}/" data-next><span>{words}, {older[0]}</span></a>'
+    return f'<a class="more" href="{link(lang, f"posts/{older[0]}/")}" data-next><span>{WORDS[lang]["older"]}, {older[0]}</span></a>'
 
 
 # Homepage preview: the newest translated text and the newest other album
 
-def preview(posts):
-    ready = [p for p in posts if p['text'].get('en')]
+def preview(posts, lang='en'):
+    words = WORDS[lang]
+    ready = [p for p in posts if p['text'].get(lang)]
     note = next((p for p in ready if kind(p) != 'album'), None)
     album = next((p for p in ready if len(p.get('photos', [])) > 1 and p is not note), None)
     if not (note or album):
         return ''
-    out = ''
+    out, machine = '', '' if lang == 'ru' else f'<span>{words["machine"]}</span>'
     if note:
-        first, *more = paragraphs(note['text']['en'])
+        first, *more = paragraphs(note['text'][lang])
         if note.get('title'):
-            opening, body = title(note, 'en'), [first, *more]
+            opening, body = title(note, lang), [first, *more]
         else:
-            opening, body = (first, more) if has_lead(note) else (excerpt(note, 'en'), [first])
+            opening, body = (first, more) if has_lead(note) else (excerpt(note, lang), [first])
         body = body[:3] if body and len(body[0]) < 160 else body[:1]
-        words = ''.join(f'\n            <p>{escape(plain(p))}</p>' for p in body)
+        text = ''.join(f'\n            <p>{escape(plain(p))}</p>' for p in body)
         out += f'''
           <article class="note" aria-labelledby="opening-{note["id"]}">
-            <div class="byline"><time datetime="{note["date"]}">{day(note["date"], "en")}</time><span>Machine-translated from Russian</span></div>
-            <h3 class="opening" id="opening-{note["id"]}">{escape(plain(opening))}</h3>{words}
-            <a class="read" href="{address(note, posts)}"><span>Read full post</span><svg width="19" height="16" viewBox="0 0 19 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 8h17m-6-6 6 6-6 6"/></svg></a>
+            <div class="byline"><time datetime="{note["date"]}">{day(note["date"], lang)}</time>{machine}</div>
+            <h3 class="opening" id="opening-{note["id"]}">{escape(plain(opening))}</h3>{text}
+            <a class="read" href="{address(note, posts, lang)}"><span>{words["read"]}</span><svg width="19" height="16" viewBox="0 0 19 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 8h17m-6-6 6 6-6 6"/></svg></a>
           </article>'''
     if album:
         ph = covered(album)
         images = rows(split(ph[:HOME], 2.2, 4), lambda p: (
-            f'<img src="posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
-            f'alt="{escape(alt(album, p, "en"))}">'))
+            f'<img src="/posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
+            f'alt="{escape(alt(album, p, lang))}">'))
         out += f'''
-          <a class="album" href="{address(album, posts)}" aria-labelledby="caption-{album["id"]}">
+          <a class="album" href="{address(album, posts, lang)}" aria-labelledby="caption-{album["id"]}">
             {images}
-            <span class="caption" id="caption-{album["id"]}"><span>{escape(title(album, "en"))}</span> <time datetime="{album["date"]}">{day(album["date"], "en")}</time> <span class="count">{STACK}{len(ph)} photos</span></span>
+            <span class="caption" id="caption-{album["id"]}"><span>{escape(title(album, lang))}</span> <time datetime="{album["date"]}">{day(album["date"], lang)}</time> <span class="count">{STACK}{words["photos"].format(n=len(ph))}</span></span>
           </a>'''
     return f'''
       <section class="latest" id="posts" aria-labelledby="posts-title">
         <header class="mast">
-          <h2 id="posts-title" class="section-title">Posts</h2>
-          <a class="all" href="posts/"><span>All posts</span><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 10h23m-8-8 8 8-8 8"/></svg></a>
+          <h2 id="posts-title" class="section-title">{words["posts"]}</h2>
+          <a class="all" href="{link(lang, "posts/")}"><span>{words["all_posts"]}</span><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 10h23m-8-8 8 8-8 8"/></svg></a>
         </header>
         <div class="spread{"" if note and album else " solo"}">{out}
         </div>
       </section>
       '''
+
+
+# The rest of the pages
+
+def projects(lang, soon):
+    """The cards of the projects: the released ones, or those in development."""
+    words, out = WORDS[lang], ''
+    for p in json.loads((HERE / 'projects.json').read_text()):
+        if p.get('soon', False) != soon:
+            continue
+        subtitle, text = words['apps'][p['id']]
+        url = p['url'] + (lang + '/' if lang in p.get('languages', []) else '')
+        anchor, inner = (f' id="{a}"' if a else '' for a in [*p.get('anchors', []), '', ''][:2])
+        devices = p['devices'] + (f' · {words["in_english"]}' if p.get('english') and lang != 'en' else '')
+        links = ''.join(f'<a href="{escape(to)}">{words.get(name, name)}</a>' for name, to in p['links'])
+        arrow = '' if soon else '<span class="visit-arrow" aria-hidden="true">↗</span>'
+        out += f'''
+          <article class="project {p["id"]}"{anchor}>
+            <a class="project-link"{inner} href="{escape(url)}">
+              <div class="art" aria-hidden="true"><img src="{escape(p["icon"])}" alt="" width="{p["size"]}" height="{p["size"]}"></div>
+              <h3>{escape(p["name"])}<span class="subtitle"><span class="sr-only">: </span>{escape(subtitle)}</span>{arrow}</h3>
+            </a>
+            <p>{escape(text)}</p>
+            <div class="project-footer"><span>{devices}</span>{f"<div>{links}</div>" if links else ""}</div>
+          </article>'''
+    return out
+
+
+def menu(lang, path):
+    """The same page in the other languages."""
+    items = ''.join(f'<li><a href="{link(l, path)}" lang="{l}" hreflang="{l}"{" aria-current=" + chr(34) + "page" + chr(34) if l == lang else ""}>'
+                    f'{WORDS[l]["language"]}</a></li>' for l in LANGS)
+    name = WORDS[lang]['language']
+    return f'<details class="langs"><summary aria-label="{WORDS[lang]["choose"]}: {name}">{name}</summary><ul>{items}</ul></details>'
+
+
+def alternates(path):
+    return '\n  '.join(f'<link rel="alternate" hreflang="{code}" href="https://malina.page{link(l, path)}">'
+                       for code, l in [*((l, l) for l in LANGS), ('x-default', 'en')])
+
+
+def fill(template, lang, path, **more):
+    """Put {name} from `more` and {words[name]} from words/ into a template."""
+    values = {'lang': lang, 'home': link(lang), 'blog': link(lang, 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
+    return re.sub(r'\{words\[(\w+)\]\}|\{([\w./]+)\}', lambda m: WORDS[lang][m[1]] if m[1] else values[m[2]], template)
 
 
 def between(text, name, value):
@@ -422,32 +489,42 @@ def build(root=ROOT):
     posts = json.loads((HERE / 'posts.json').read_text())
     posts.sort(key=lambda p: (p['date'], p['id']), reverse=True)
     SETTINGS.update(DEFAULTS, **json.loads((HERE / 'settings.json').read_text()))
-    page = (HERE / 'page.html').read_text().replace('{phone}', str(SETTINGS['phone']))
+    home, page, lost = ((HERE / name).read_text() for name in ('home.html', 'page.html', '404.html'))
     ids = {p['id'] for p in posts}
     for p in posts:
         if p.get('reply') not in ids:
             p.pop('reply', None)
-    for name in ('studio.css', 'style.css', 'posts/style.css', 'posts/posts.js'):
-        page = page.replace(f'{{{name}}}', version(root / name))
+    files = {name: version(root / name) for name in ('studio.css', 'style.css', 'posts/style.css', 'posts/posts.js')}
+    names = ', '.join(p['name'] for p in json.loads((HERE / 'projects.json').read_text()))
     front = recent(posts)
     older = sorted({p['date'][:4] for p in posts} - set(front), reverse=True)
-    for years in [front, *([y] for y in older)]:
-        path = '' if years == front else f'{years[0]}/'
-        (root / 'posts' / path).mkdir(exist_ok=True)
-        (root / 'posts' / path / 'index.html').write_text(
-            page.replace('{stack}', STACK).replace('{path}', path).replace('{title}', f'Posts, {years[0]}' if path else 'Posts')
-            .replace('{years}', years_nav(posts, years)).replace('{more}', more(posts, years)).replace('{posts}', blog(posts, years)))
-    for old in (root / 'posts').glob('20[0-9][0-9]/index.html'):
-        if old.parent.name not in older:
-            old.unlink()
+
+    def write(lang, path, html):
+        folder = root / link(lang, path).strip('/')
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / 'index.html').write_text(html)
+
+    for lang in LANGS:
+        words = WORDS[lang]
+        write(lang, '', fill(home, lang, '', **files, description=words['description'].format(names=names), posts=preview(posts, lang),
+                             released=projects(lang, False), soon=projects(lang, True)))
+        for years in [front, *([y] for y in older)]:
+            path = '' if years == front else f'{years[0]}/'
+            write(lang, 'posts/' + path, fill(
+                page, lang, 'posts/' + path, **files, stack=STACK, phone=str(SETTINGS['phone']), front=' '.join(front),
+                title=words['posts'] + (f', {years[0]}' if path else ''), years=years_nav(posts, years, lang),
+                more=more(posts, years, lang), posts=blog(posts, years, lang)))
+        for old in (root / link(lang, 'posts').strip('/')).glob('20[0-9][0-9]/index.html'):
+            if old.parent.name not in older:
+                old.unlink()
+    # GitHub Pages has one 404 page for the whole site; it takes the language from the address.
+    keys = 'lost_title', 'lost', 'lost_why', 'home', 'projects', 'posts', 'connect', 'photo'
+    data = json.dumps({l: {k: WORDS[l][k] for k in keys} for l in LANGS if l != 'en'}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    (root / '404.html').write_text(fill(lost, 'en', '', **files, data=data))
     sitemap = root / 'sitemap.xml'
-    sitemap.write_text(between(sitemap.read_text(), 'posts', ''.join(f'\n  <url><loc>https://malina.page/posts/{y}</loc></url>' for y in ['', *(y + '/' for y in older)]) + '\n  '))
-    home = (root / 'index.html').read_text()
-    block = preview(posts)
-    home = between(home, 'posts', block)
-    home = between(home, 'posts-nav', '<a class="posts-link" href="/posts/">Posts</a>' if block else '')
-    (root / 'index.html').write_text(home)
-    print(f'{len(posts)} posts: index.html, posts/index.html' + ''.join(f', posts/{y}/index.html' for y in older))
+    pages = [link(l) for l in LANGS if l != 'en'] + [link(l, f'posts/{y}') for l in LANGS for y in ['', *(y + '/' for y in older)]]
+    sitemap.write_text(between(sitemap.read_text(), 'posts', ''.join(f'\n  <url><loc>https://malina.page{p}</loc></url>' for p in pages) + '\n  '))
+    print(f'{len(posts)} posts, {len(LANGS)} languages: homepages, 404.html, posts/' + ''.join(f', posts/{y}/' for y in older))
 
 
 # Import from the channel's public page
@@ -562,7 +639,7 @@ def add(number):
     posts = sorted([post, *posts], key=lambda p: (p['date'], p['id']), reverse=True)
     source.write_text(json.dumps(posts, ensure_ascii=False, indent=1) + '\n')
     build()
-    print(f'Post {number} added in Russian. To translate it, add "en" and "es" next to "ru" in _blog/posts.json and run build.')
+    print(f'Post {number} added in Russian. To translate it, add the other languages next to "ru" in _blog/posts.json and run build.')
 
 
 def show(number, count):

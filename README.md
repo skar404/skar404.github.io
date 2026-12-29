@@ -32,22 +32,31 @@ Edit the site in `camera/`. After publishing the portfolio from `main`, publish 
 git subtree push --prefix=camera https://github.com/skar404/glitchy-camera-site.git main
 ```
 
-### Posts
+### Homepage, posts and languages
 
-The blog at `malina.page/posts/` and its preview on the homepage are generated from `_blog/posts.json`. Take a new post from the Telegram channel by its number (needs ImageMagick for photos):
+The homepage, the blog at `malina.page/posts/` and `404.html` are generated in eight languages; English stands at the root, the others under their code, such as `/de/` and `/de/posts/`. Do not edit the resulting pages. Edit the files in `_blog/` and rebuild:
 
-```sh
-python3 _blog/blog.py add 1350
-```
-
-The two newest years are on `/posts/`, each older year has its own page such as `/posts/2024/`, and scrolling to the end of a page adds the next year to it; the build also updates their links in `sitemap.xml`.
-
-The post appears in Russian. Add `en` and `es` next to `ru` in `_blog/posts.json`, a `title` in the same languages if the post needs a heading, and rebuild:
+- `home.html`, `page.html`, `404.html`: the templates
+- `projects.json`: the names, icons, links and order of the projects, once for all languages
+- `words/de.json`: the words of the interface and the descriptions of the projects in one language; a new file adds a language
+- `posts.json`: the posts
 
 ```sh
 python3 _blog/blog.py build
 python3 _blog/test_blog.py
 ```
+
+Take a new post from the Telegram channel by its number (needs ImageMagick for photos):
+
+```sh
+python3 _blog/blog.py add 1350
+```
+
+The post appears in Russian. Add the other languages next to `ru` in `_blog/posts.json`, a `title` in the same languages if the post needs a heading, and rebuild.
+
+The two newest years are on `/posts/`, each older year has its own page such as `/posts/2024/`, and scrolling to the end of a page adds the next year to it; the build also updates their links in `sitemap.xml`.
+
+A long story can have subheadings (`### Name`) and photos between its paragraphs: `![3-5,8] caption` as a paragraph of its own.
 
 An album shows up to six frames in the feed, as many as stay large, and the whole series opens on click. To show eight frames of post 1336 (stored as `show` in `_blog/posts.json`):
 

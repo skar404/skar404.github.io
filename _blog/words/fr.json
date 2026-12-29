@@ -1,0 +1,83 @@
+{
+ "language": "Français",
+ "date": "{d} {m} {y}",
+ "months": [
+  "janv.",
+  "févr.",
+  "mars",
+  "avr.",
+  "mai",
+  "juin",
+  "juil.",
+  "août",
+  "sept.",
+  "oct.",
+  "nov.",
+  "déc."
+ ],
+ "skip": "Aller au contenu",
+ "menu": "Navigation principale",
+ "choose": "Langue",
+ "projects": "Projets",
+ "posts": "Notes",
+ "connect": "Contact",
+ "description": "Denis Malin : développement, escalade et photographie. Découvrez {names}.",
+ "intro": "Développement logiciel. Je crée de petits outils qui ont du caractère, je grimpe et je prends des photos.",
+ "photo": "Denis Malin, la tête en bas, suspendu à une corde d’escalade entre des parois rocheuses.",
+ "soon": "En développement",
+ "in_english": "En anglais",
+ "support": "Assistance",
+ "updates": "Actualités du projet",
+ "email": "E-mail",
+ "channel": "Canal",
+ "machine": "Traduction automatique du russe",
+ "original": "Original",
+ "all_posts": "Toutes les notes",
+ "read": "Lire en entier",
+ "photos": "{n} photos",
+ "about": "Notes et photos de Denis Malin.",
+ "blog_description": "Notes et photos de Denis Malin : applis en cours, voyages, escalade et photographie.",
+ "years": "Notes par année",
+ "jump": "Aller à une année",
+ "top": "Haut de page",
+ "older": "Notes plus anciennes",
+ "reply": "En réponse au post du",
+ "close": "Fermer",
+ "previous": "Photo précédente",
+ "next": "Photo suivante",
+ "all_photos": "Toutes les photos",
+ "lost_title": "Page introuvable",
+ "lost": "Cette page a lâché <em>prise</em>",
+ "lost_why": "Il n’y a rien à cette adresse. Le lien est peut-être ancien ou contient une faute de frappe.",
+ "home": "Accueil",
+ "apps": {
+  "slowth": [
+   "Bloqueur de vidéos courtes",
+   "Bloque les applis dès que des Reels ou des Shorts apparaissent sur iPhone et iPad. Sur Mac, masque les vidéos courtes dans Safari."
+  ],
+  "arrivals": [
+   "Jours de voyage",
+   "Choisissez votre passeport et voyez environ combien de jours vous pouvez encore rester. Vos photos remplissent le calendrier, vos données restent sur l’iPhone."
+  ],
+  "raylio": [
+   "Indice UV",
+   "L’indice UV par ciel clair, même sans réseau. Suivez la course du soleil sur une carte 3D, enregistrez des lieux pour un voyage et ajoutez des widgets."
+  ],
+  "zorro": [
+   "Le retour des « Je n’aime pas »",
+   "Affiche dans Safari une estimation des « Je n’aime pas ». Sur iPhone et iPad, vérifiez une vidéo depuis le menu Partager."
+  ],
+  "camera": [
+   "Pellicule et numérique",
+   "Photographiez sur iPhone avec des rendus de pellicule, un style d’ancien appareil numérique et des effets glitch en direct."
+  ],
+  "photolab": [
+   "Meilleures photos et tri",
+   "Choisit les photos les meilleures et les plus variées d’un voyage, et élimine doublons et rafales. Chaque photo est analysée en privé sur l’iPhone."
+  ],
+  "tablo": [
+   "Réservation de cours",
+   "Envoyez un lien dans votre chat : chacun s’inscrit, et vous voyez la liste et les places libres."
+  ]
+ }
+}

@@ -55,6 +55,31 @@ p, h1, h2, h3 { margin: 0; }
   text-decoration-color: transparent;
 }
 .site-header nav a:hover { text-decoration-color: currentColor; }
+.site-header nav { margin: 0 12px 0 auto; }
+.langs { position: relative; font-size: 14px; }
+.langs summary { display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; list-style: none; white-space: nowrap; color: var(--studio-muted); }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: ""; width: 6px; height: 6px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.langs summary:hover, .langs[open] summary { color: var(--studio-ink); }
+.langs ul {
+  position: absolute;
+  top: 100%;
+  right: -12px;
+  z-index: 3;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--studio-paper);
+  border: 1px solid var(--studio-rule);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgb(32 40 32 / .14);
+}
+.langs li a { display: flex; align-items: center; min-height: 44px; padding-inline: 16px 28px; white-space: nowrap; text-decoration: none; }
+.langs [aria-current] { font-weight: 700; }
+.langs:not([open]) ul { display: none; }
+/* Chinese and Japanese are not set tight, and have no italics. */
+:is(:lang(ja), :lang(zh)) :is(h2, h3, p, a, span, em, summary) { letter-spacing: 0; }
+:is(:lang(ja), :lang(zh)) em { font-style: normal; }
 .intro {
   display: grid;
   grid-template-columns: minmax(0, max-content) clamp(76px, 19vw, 160px);
@@ -310,6 +335,15 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
   .art img { width: min(32%, 155px); }
   .contact { margin-top: 52px; }
 }
+@media (max-width: 640px) {
+  .site-header { flex-wrap: wrap; padding-top: 6px; gap: 0 16px; }
+  .site-header nav { order: 1; width: 100%; margin: 0; gap: clamp(20px, 7vw, 32px); }
+}
+@media (max-width: 350px) {
+  .site-header { column-gap: 8px; }
+  .site-header .studio-author, .site-header .studio-project { gap: 5px; font-size: 14px; }
+  .langs { font-size: 13px; }
+}
 @media (max-width: 600px) {
   .intro-copy { margin-top: 6px; }
 }
@@ -335,18 +369,6 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 }
 
 /* Posts preview; the markup comes from _blog/blog.py. */
-.posts-link { position: relative; }
-.posts-link::before { content: ""; position: absolute; inset: -2px -5px; }
-@media (max-width: 371px) {
-  .site-header { gap: 8px; }
-  .site-header nav { gap: 12px; }
-  .site-header .studio-author { gap: 5px; font-size: 14px; }
-}
-@media (max-width: 344px) {
-  .site-header { flex-wrap: wrap; padding-top: 10px; gap: 0; }
-  .site-header nav { width: 100%; justify-content: space-between; }
-}
-
 .latest {
   --label: 13px/1.5 var(--studio-mono);
   --gap: clamp(10px, 1vw, 14px);

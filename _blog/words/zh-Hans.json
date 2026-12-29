@@ -1,0 +1,70 @@
+{
+ "language": "简体中文",
+ "date": "{y}年{n}月{d}日",
+ "months": [],
+ "skip": "跳到正文",
+ "menu": "主导航",
+ "choose": "语言",
+ "projects": "项目",
+ "posts": "帖子",
+ "connect": "联系",
+ "description": "Denis Malin：软件开发、攀岩与摄影。看看 {names}。",
+ "intro": "软件工程师。做有个性的小工具，爬岩壁，也拍照片。",
+ "photo": "Denis Malin 倒挂在岩壁之间的攀岩绳上。",
+ "soon": "开发中",
+ "in_english": "英文",
+ "support": "支持",
+ "updates": "项目动态",
+ "email": "邮箱",
+ "channel": "频道",
+ "machine": "由俄语机器翻译",
+ "original": "原文",
+ "all_posts": "全部帖子",
+ "read": "阅读全文",
+ "photos": "{n} 张照片",
+ "about": "Denis Malin 的笔记和照片。",
+ "blog_description": "Denis Malin 的笔记和照片：开发中的应用、旅行、攀岩与摄影。",
+ "years": "按年份浏览",
+ "jump": "跳到某一年",
+ "top": "回到顶部",
+ "older": "更早的帖子",
+ "reply": "回复：",
+ "close": "关闭",
+ "previous": "上一张",
+ "next": "下一张",
+ "all_photos": "全部照片",
+ "lost_title": "找不到页面",
+ "lost": "这个页面<em>脱手</em>了",
+ "lost_why": "这个地址什么都没有。链接可能已过期，或者输错了。",
+ "home": "首页",
+ "apps": {
+  "slowth": [
+   "短视频拦截",
+   "在 iPhone 和 iPad 上出现 Reels 或 Shorts 时拦截应用；在 Mac 上浏览 Safari 时隐藏短视频。"
+  ],
+  "arrivals": [
+   "旅行天数",
+   "选择你的护照，看看大约还能停留多少天。日历由你的照片填满，数据只留在 iPhone 上。"
+  ],
+  "raylio": [
+   "紫外线指数",
+   "没有信号也能查看晴空紫外线指数。在 3D 地图上看太阳的轨迹，为旅行保存地点，还可以添加小组件。"
+  ],
+  "zorro": [
+   "找回点踩数",
+   "在 Safari 中显示估算的点踩数；在 iPhone 和 iPad 上可从共享菜单查询视频。"
+  ],
+  "camera": [
+   "胶片与数码相机",
+   "用 iPhone 拍出胶片质感、老式数码相机风格和实时故障效果。"
+  ],
+  "photolab": [
+   "精选与清理",
+   "从旅行照片中挑出最好、最多样的，清理重复照片和连拍。每张照片都只在 iPhone 上分析。"
+  ],
+  "tablo": [
+   "课程预约",
+   "在聊天里发一个链接：大家自己报名，你能看到名单和空位。"
+  ]
+ }
+}

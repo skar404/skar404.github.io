@@ -1,0 +1,83 @@
+{
+ "language": "Español",
+ "date": "{d} {m} {y}",
+ "months": [
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic"
+ ],
+ "skip": "Ir al contenido",
+ "menu": "Navegación principal",
+ "choose": "Idioma",
+ "projects": "Proyectos",
+ "posts": "Notas",
+ "connect": "Contacto",
+ "description": "Denis Malin, ingeniería de software, escalada y fotografía. Descubre {names}.",
+ "intro": "Ingeniería de software. Creo herramientas pequeñas y con carácter, escalo en roca y hago fotos.",
+ "photo": "Denis Malin cuelga boca abajo de una cuerda de escalada entre paredes de roca.",
+ "soon": "En desarrollo",
+ "in_english": "En inglés",
+ "support": "Ayuda",
+ "updates": "Novedades",
+ "email": "Correo",
+ "channel": "Canal",
+ "machine": "Traducción automática del ruso",
+ "original": "Original",
+ "all_posts": "Todas las notas",
+ "read": "Leer entera",
+ "photos": "{n} fotos",
+ "about": "Notas y fotos de Denis Malin.",
+ "blog_description": "Notas y fotos de Denis Malin: aplicaciones en marcha, viajes, escalada y fotografía.",
+ "years": "Notas por año",
+ "jump": "Ir a un año",
+ "top": "Arriba",
+ "older": "Notas anteriores",
+ "reply": "En respuesta a",
+ "close": "Cerrar",
+ "previous": "Foto anterior",
+ "next": "Foto siguiente",
+ "all_photos": "Todas las fotos",
+ "lost_title": "Página no encontrada",
+ "lost": "Esta página se <em>soltó</em> de la cuerda",
+ "lost_why": "No hay nada en esta dirección. Puede que el enlace sea antiguo o tenga una errata.",
+ "home": "Inicio",
+ "apps": {
+  "slowth": [
+   "Bloqueador de vídeos cortos",
+   "Bloquea aplicaciones cuando aparecen Reels o Shorts en el iPhone y el iPad. En el Mac, oculta los vídeos cortos al navegar en Safari."
+  ],
+  "arrivals": [
+   "Días de viaje",
+   "Elige tu pasaporte y mira cuántos días más puedes quedarte, aproximadamente. Tus fotos rellenan el calendario y tus datos se quedan en el iPhone."
+  ],
+  "raylio": [
+   "Índice UV",
+   "Consulta el índice UV con cielo despejado, incluso sin cobertura. Mira el recorrido del sol en un mapa 3D, guarda lugares para un viaje y añade widgets."
+  ],
+  "zorro": [
+   "Los «no me gusta» de vuelta",
+   "Mira en Safari cuántos «no me gusta» tiene un vídeo, según estimaciones, o compruébalo desde el menú Compartir del iPhone y el iPad."
+  ],
+  "camera": [
+   "Película y cámara digital",
+   "Haz fotos con el iPhone con estilos de película, estética de cámara digital y efectos glitch en directo."
+  ],
+  "photolab": [
+   "Mejores fotos y limpieza",
+   "Elige las fotos mejores y más variadas de un viaje y elimina duplicados y ráfagas. Cada foto se analiza en privado en el iPhone."
+  ],
+  "tablo": [
+   "Reservas de clases",
+   "Envía un enlace a tu chat: la gente se apunta sola y tú ves la lista y las plazas libres."
+  ]
+ }
+}

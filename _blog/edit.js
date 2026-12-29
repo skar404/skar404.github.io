@@ -28,7 +28,7 @@
     body { padding-bottom: 90px; }
   `}));
 
-  // The page is rebuilt on the server and reloaded in place, in the same language.
+  // The page is rebuilt on the server and reloaded in place.
   const memory = JSON.parse(sessionStorage.edit || '{}');
   delete sessionStorage.edit;
   async function send(path, body, anchor) {
@@ -38,7 +38,7 @@
       return;
     }
     anchor ||= [...document.querySelectorAll('article')].find(a => a.getBoundingClientRect().bottom > 100);
-    sessionStorage.edit = JSON.stringify({id: anchor.id, top: anchor.getBoundingClientRect().top, lang: document.querySelector('.journal').lang, phone: phone.isConnected ? phoneTop() : null});
+    sessionStorage.edit = JSON.stringify({id: anchor.id, top: anchor.getBoundingClientRect().top, phone: phone.isConnected ? phoneTop() : null});
     history.scrollRestoration = 'manual';
     location.replace(location.pathname + '?edit');
   }
@@ -107,7 +107,6 @@
   function showPhone(top) {
     phone.src = location.pathname;
     phone.onload = () => {
-      phone.contentDocument.querySelector(`[data-lang=${document.querySelector('.journal').lang}]`).click();
       const near = [...document.querySelectorAll('article')].find(a => a.getBoundingClientRect().bottom > 100);
       if (top == null) phone.contentDocument.getElementById(near.id).scrollIntoView();
       else phone.contentWindow.scrollTo(0, top);
@@ -120,8 +119,7 @@
     make('button', {type: 'button', textContent: 'Как было', onclick: () => send('settings', state.defaults)}),
     make('button', {type: 'button', textContent: 'Телефон', onclick: () => phone.isConnected ? phone.remove() : showPhone()}), note)));
 
-  for (const a of document.querySelectorAll('a[href^="/posts/"]')) a.href = a.getAttribute('href').replace(/#|$/, '?edit$&');
-  if (memory.lang) document.querySelector(`[data-lang=${memory.lang}]`).click();
+  for (const a of document.querySelectorAll('a[href^="/"][href*="posts/"]')) a.href = a.getAttribute('href').replace(/#|$/, '?edit$&');
   const entry = memory.id && document.getElementById(memory.id);
   if (entry) scrollBy({top: entry.getBoundingClientRect().top - memory.top, behavior: 'instant'});
   if (memory.phone != null) showPhone(memory.phone);

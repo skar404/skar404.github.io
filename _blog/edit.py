@@ -83,7 +83,7 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path == '/__edit.js':
             return self.reply(200, (blog.HERE / 'edit.js').read_text(), 'text/javascript')
         page = blog.ROOT / url.path.strip('/') / 'index.html'
-        if 'edit' in parse_qs(url.query, keep_blank_values=True) and url.path.startswith('/posts/') and '..' not in url.path and page.is_file():
+        if 'edit' in parse_qs(url.query, keep_blank_values=True) and '/posts/' in url.path and '..' not in url.path and page.is_file():
             with LOCK:
                 state = {'settings': {**blog.DEFAULTS, **json.loads(SETTINGS.read_text())}, 'defaults': blog.DEFAULTS,
                          'posts': {p['id']: {k: p[k] for k in ('show', 'rows', 'cover') if k in p} for p in json.loads(POSTS.read_text())}}

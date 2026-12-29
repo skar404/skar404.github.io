@@ -57,7 +57,7 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
   .years { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 10px; margin: -14px 0 -16px -8px; font: 15px/1 var(--studio-mono); }
   .years a { display: grid; place-items: center; padding-inline: 8px; color: var(--studio-muted); }
   .years [aria-current] { color: var(--studio-ink); font-weight: 700; }
-  .strip, .translation, .languages, .source, .caption, .count {
+  .strip, .translation, .source, .caption, .count {
     display: flex;
     align-items: center;
   }
@@ -103,15 +103,7 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     letter-spacing: 0;
     margin-right: -6px;
   }
-  .languages button { position: relative; font: 14px/1 var(--studio-mono); }
-  .languages [aria-pressed=true] { font-weight: 700; color: var(--studio-ink); }
-  .languages [aria-pressed=true]::after {
-    content: "";
-    position: absolute;
-    inset: auto 10px 5px;
-    height: 2px;
-    background: currentColor;
-  }
+  .translation a { display: inline-flex; align-items: center; justify-content: center; padding-inline: 6px; color: var(--studio-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .feed {
     padding-top: clamp(16px, 1.7vw, 26px);
     display: grid;
@@ -144,8 +136,7 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
   .prose p { text-wrap: pretty; }
   .prose p + p { margin-top: .9em; }
   .prose a {
-    display: inline-block;
-    max-width: 100%;
+    display: inline;
     padding-block: 10px;
     margin-block: -10px;
     color: var(--studio-accent);
@@ -268,9 +259,8 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     .strip { padding-block: 3px; gap: 16px; }
     .strip h2 { font-size: 25px; }
     .translation { font-size: 12px; margin-right: -9px; }
-    .translation p { text-wrap: balance; }
+    .translation span { text-wrap: balance; text-align: right; }
     .translation { gap: 12px; }
-    .languages button { font-size: 14px; }
     .feed { padding-top: 10px; }
     .feed article, .feed .brief { font-size: 17px; line-height: 1.52; }
     .source { margin-bottom: 5px; }
@@ -354,13 +344,15 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
 
   .journal .bar h3, .journal .controls span { font: var(--mono); }
   .journal .bar { display: flex; align-items: center; }
-  .journal[lang=en] .edition:not([lang=en]),
-  .journal[lang=es] .edition:not([lang=es]),
-  .journal[lang=ru] .edition:not([lang=ru]) { display: none; }
-  @media (max-width: 350px) {
-    .site-header { gap: 8px; }
-    .site-header nav { gap: 10px; }
-    .site-header nav a { font-size: 13px; }
-    .site-header .studio-author, .site-header .studio-project { font-size: 14px; }
-    .site-header .studio-author { gap: 5px; }
-  }
+
+  /* A long story with its photos between the paragraphs. */
+  .report { width: 100%; max-width: 56rem; justify-self: center; }
+  .report .prose > :not(figure, .lead) { max-width: 42rem; }
+  .report .prose .lead { font-size: clamp(30px, 3.1vw, 44px); }
+  .prose h4 { margin: 1.9em 0 .6em; font: 400 clamp(23px, 1.9vw, 27px)/1.2 var(--studio-display); letter-spacing: -.03em; }
+  .report figure { margin: 1.7em 0; max-width: calc(var(--sum) * 460px); }
+  .report figcaption { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--studio-muted); }
+  .report figcaption a { padding-block: 4px; margin-block: -4px; min-height: 0; }
+  .report .prose .aside { padding-left: 16px; border-left: 2px solid var(--studio-rule); color: var(--studio-muted); }
+  /* Chinese and Japanese are not set tight, and have no italics. */
+  :is(:lang(ja), :lang(zh)) :is(.journal, .journal *) { letter-spacing: 0; }
