@@ -504,6 +504,14 @@ def between(text, name, value):
     return new
 
 
+OURS = re.compile(r'(<a href="https://(?:slowth\.app|arrivals\.day|raylio\.app|malina\.page))/?((?:support\.html)?")')
+
+
+def same_language(html, lang):
+    """Lead the links to our other sites, which are in the same languages, to the language of the page."""
+    return html if lang == 'en' else OURS.sub(lambda m: f'{m[1]}/{lang}/{m[2]}', html)
+
+
 def version(path):
     return hashlib.md5(path.read_bytes()).hexdigest()[:10]
 
@@ -525,7 +533,7 @@ def build(root=ROOT):
     def write(lang, path, html):
         folder = root / link(lang, path).strip('/')
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / 'index.html').write_text(html)
+        (folder / 'index.html').write_text(same_language(html, lang))
 
     for lang in HOMES:
         words = WORDS[lang]
