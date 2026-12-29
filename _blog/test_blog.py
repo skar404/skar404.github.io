@@ -15,7 +15,7 @@ class Blog(unittest.TestCase):
             posts = random.Random(seed).sample(POSTS, len(POSTS))
             html = blog.feed(posts)
             self.assertEqual(re.findall(r'<article [^>]*id="post-(\d+)"', html), [str(p['id']) for p in posts])
-            shown = re.findall(r'src="photos/([^"]+)"', html)
+            shown = re.findall(r'src="/posts/photos/([^"]+)"', html)
             self.assertEqual(sorted(shown), sorted(f['file'] for p in POSTS for f in p.get('photos', [])))
             # A text sits beside an album only when the album is the next post.
             kinds = [blog.kind(p) for p in posts]
@@ -37,7 +37,7 @@ class Blog(unittest.TestCase):
 
     def test_no_posts_no_block(self):
         self.assertEqual(blog.preview([]), '')
-        self.assertEqual(blog.blog([]), '')
+        self.assertEqual(blog.blog([], []), '')
 
     def test_untranslated_post_is_shown_in_russian_and_kept_off_the_homepage(self):
         post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': 'Привет'}}
@@ -64,6 +64,21 @@ class Blog(unittest.TestCase):
         self.assertIn('excerpt" lang="en">A &lt;b&gt;<', html)
         self.assertNotIn('<h3', blog.feed([{**POSTS[-1], 'name': {'ru': 'Имя'}}]))
         self.assertRegex(blog.preview([post]), r'<h3 [^>]*>A &lt;b&gt;</h3>\s*<p>Hello</p>')
+
+    def test_code_is_kept_as_written(self):
+        post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': 'Вот\n\n```\nif a < b:\n\n  **x**\n```\n\n`y` ~~z~~'}}
+        html = blog.feed([post])
+        self.assertIn('<pre><code>if a &lt; b:\n\n  **x**</code></pre>', html)
+        self.assertIn('<code>y</code> <s>z</s>', html)
+
+    def test_older_years_have_their_own_pages(self):
+        posts = [{'id': y, 'date': f'{y}-01-01', 'text': {'ru': 'x'}} for y in (2026, 2025, 2024)]
+        self.assertEqual([blog.address(p, posts) for p in posts], ['/posts/#post-2026', '/posts/#post-2025', '/posts/2024/#post-2024'])
+        self.assertEqual(blog.years_nav(posts, ['2024']), '<a href="/posts/#year-2026">2026</a><a href="/posts/#year-2025">2025</a><a href="/posts/2024/" aria-current="true">2024</a>'.replace('/posts/2024/', '#year-2024'))
+
+    def test_album_without_words(self):
+        post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': ''}, 'photos': [{'file': 'a.webp', 'w': 3, 'h': 2}] * 2}
+        self.assertIn('2 photos', blog.feed([post]))
 
     def test_message_from_the_channel(self):
         m = blog.Message()

@@ -395,8 +395,8 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 /* Rows of frames, equal in height. --r is width / height, summed for a part; --n is the gaps inside it. */
 .rows { display: flex; flex-direction: column; gap: var(--gap); }
 .row, .part { display: flex; gap: var(--gap); min-width: 0; }
-.part { flex: var(--r) 1 calc(var(--n) * var(--gap)); }
-.part > * { flex: var(--r) 1 0; min-width: 0; }
+.part { flex: calc(var(--r) * 100) 1 calc(var(--n) * var(--gap)); }
+.part > * { flex: calc(var(--r) * 100) 1 0; min-width: 0; }
 .rows img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); border-radius: 8px; }
 @media (max-width: 680px) {
   .row { flex-direction: column; }

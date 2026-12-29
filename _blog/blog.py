@@ -6,10 +6,12 @@
   python3 _blog/blog.py build      rebuild the pages after editing posts.json
 
 Posts live in posts.json, newest first. Text is plain: a blank line starts a paragraph,
-**bold** and [name](https://…) are the only markup. A post without a translation
+**bold**, ~~struck~~, `code`, ``` on its own line around a block of code
+and [name](https://…) are the only markup. A post without a translation
 is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post;
 `name` is only the caption of its photos in the viewer. `cover` lists the frames to show first; without it, frames go in order.
 `show` is how many frames the feed shows, FRAMES by default; the whole series opens on click.
+The newest two years are at /posts/, every older year has its own page, /posts/2024/.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
 import hashlib
@@ -43,17 +45,22 @@ STACK = ('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="cu
 
 # Text
 
-MARKUP = re.compile(r'\[([^\]\n]+)\]\((https?://[^\s()]+)\)|(https?://[^\s<>"]+)|\*\*(.+?)\*\*')
+MARKUP = re.compile(r'\[([^\]\n]+)\]\((https?://[^\s()]+)\)|(https?://[^\s<>"]+)|\*\*(.+?)\*\*|`([^`\n]+)`|~~(.+?)~~')
+BLOCK = re.compile(r'^```\n(.*?)\n```$', re.S | re.M)
 
 
 def inline(text):
-    """Escape everything; only http(s) links and bold become tags."""
+    """Escape everything; only http(s) links, bold, code and struck text become tags."""
     out, at = '', 0
     for m in MARKUP.finditer(text):
         out += escape(text[at:m.start()])
         at = m.end()
         if m[4]:
-            out += f'<strong>{escape(m[4])}</strong>'
+            out += f'<strong>{inline(m[4])}</strong>'
+        elif m[5]:
+            out += f'<code>{escape(m[5])}</code>'
+        elif m[6]:
+            out += f'<s>{inline(m[6])}</s>'
         else:
             url = m[2] or m[3].rstrip('.,;:!?)')
             at -= len(m[3]) - len(url) if m[3] else 0
@@ -62,11 +69,17 @@ def inline(text):
 
 
 def plain(text):
-    return MARKUP.sub(lambda m: m[1] or m[3] or m[4], text)
+    return MARKUP.sub(lambda m: m[1] or m[3] or m[4] or m[5] or m[6], text)
 
 
 def paragraphs(text):
-    return [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
+    out, at = [], 0
+    for m in [*BLOCK.finditer(text), None]:
+        out += [p.strip() for p in re.split(r'\n\s*\n', text[at:m.start() if m else None]) if p.strip()]
+        if m:
+            out.append(m[0])
+            at = m.end()
+    return out or ['']
 
 
 def has_lead(post):
@@ -76,8 +89,13 @@ def has_lead(post):
 def prose(post, lang):
     out = [f'<h3 class="lead">{escape(title(post, lang))}</h3>'] if post.get('title') else []
     for i, p in enumerate(paragraphs(post['text'].get(lang) or post['text']['ru'])):
+        code = BLOCK.fullmatch(p)
+        if code:
+            out.append(f'<pre><code>{escape(code[1].strip(chr(10)))}</code></pre>')
+            continue
         kind = ('lead' if i == 0 and has_lead(post) else 'foot' if p.startswith('*') and not p.startswith('**')
-                else 'aside' if re.match(r'p\.\s?[sd]\.', p, re.I) else '')
+                else 'aside' if re.match(r'p\.\s?[sd]\.|> ', p, re.I) else '')
+        p = p[2:] if p.startswith('> ') and kind == 'aside' else p
         out.append(f'<p{f" class={chr(34)}{kind}{chr(34)}" if kind else ""}>{inline(p)}</p>')
     return '\n'.join(out)
 
@@ -141,7 +159,7 @@ def alt(post, p, lang):
 
 def img(post, p):
     alts = ' '.join(f'data-{l}="{escape(alt(post, p, l))}"' for l in LANGS)
-    return (f'<img data-frame="{p["n"]}" loading="lazy" width="{p["w"]}" height="{p["h"]}" src="photos/{escape(p["file"])}" '
+    return (f'<img data-frame="{p["n"]}" loading="lazy" width="{p["w"]}" height="{p["h"]}" src="/posts/photos/{escape(p["file"])}" '
             f'alt="{escape(alt(post, p, "en"))}" {alts}>')
 
 
@@ -186,7 +204,7 @@ def gallery(post, place):
     # Few or narrow frames stop growing before they fill the screen in height.
     least = min(sum(map(ratio, row)) for row in split(shown, *PLACES[place]))
     rest = ''.join(img(post, p) for p in ph[len(shown):])
-    place_name = f'<div class="place">{editions(lambda l: inline(post["text"].get(l) or post["text"]["ru"]), post)}</div>' if kind(post) == 'album' else ''
+    place_name = f'<div class="place">{editions(lambda l: inline(post["text"].get(l) or post["text"]["ru"]), post)}</div>' if kind(post) == 'album' and post['text']['ru'] else ''
     n = len(ph)
     count = (f'<button type="button" class="count" aria-haspopup="dialog" disabled>{STACK}'
              f'{editions(lambda l: f"{n} " + photos_word(n, l))}</button>') if n > 1 else ''
@@ -204,9 +222,19 @@ def title(post, lang):
     words = post.get('title') or post.get('name')
     if words:
         return words.get(lang) or words['ru']
-    if kind(post) == 'album':
+    if kind(post) == 'album' and post['text']['ru']:
         return plain((post['text'].get(lang) or post['text']['ru']).split('\n')[0])
     return day(post['date'], lang)
+
+
+def recent(posts):
+    """The years on the front page of the blog."""
+    return sorted({p['date'][:4] for p in posts}, reverse=True)[:2]
+
+
+def address(post, posts):
+    year = post['date'][:4]
+    return f'/posts/{"" if year in recent(posts) else year + "/"}#post-{post["id"]}'
 
 
 def reference(post, posts):
@@ -214,7 +242,7 @@ def reference(post, posts):
     if not target:
         return ''
     label = editions(lambda l: {'en': 'In reply to', 'es': 'En respuesta a', 'ru': 'Ответ на пост от'}[l])
-    return (f'<a class="reference" href="#post-{target["id"]}"><span>↳ {label} {stamp(target["date"])}</span>'
+    return (f'<a class="reference" href="{address(target, posts)}"><span>↳ {label} {stamp(target["date"])}</span>'
             f'{editions(lambda l: escape(excerpt(target, l)), target, cls="edition excerpt")}</a>')
 
 
@@ -226,7 +254,8 @@ def article(post, posts, before, after, flip):
     if k == 'album':
         body = date + gallery(post, before if before in ('essay', 'brief') else 'full')
     elif k == 'story':
-        body = f'<div class="copy">{date}{ref}{text}</div>{gallery(post, "story")}'
+        long = len(post['text']['ru']) > LONG
+        body = f'<div class="copy">{date}{ref}{text}</div>{gallery(post, "essay" if long else "story")}'
     elif k == 'single':
         p = covered(post)[0]
         body = (f'<div class="copy">{date}{ref}{text}</div>'
@@ -237,6 +266,8 @@ def article(post, posts, before, after, flip):
         k = 'brief' if k == 'reply' else k
         body = date + text
     cls = k + (' alone' if k in ('essay', 'brief') and after != 'album' else '') + (' flip' if flip else '')
+    if k == 'story' and len(post['text']['ru']) > LONG:
+        cls = 'story long'
     data = f' data-total="{len(photos)}" ' + ' '.join(f'data-{l}="{escape(title(post, l))}"' for l in LANGS) if photos else ''
     if k == 'single' and tall(photos[0]):
         data += ' data-tall'
@@ -269,9 +300,17 @@ STRIP = '''<section class="year" aria-labelledby="year-{year}">
 </section>'''
 
 
-def blog(posts):
-    years = sorted({p['date'][:4] for p in posts}, reverse=True)
+def blog(posts, years):
     return '\n'.join(STRIP.format(year=y, feed=feed([p for p in posts if p['date'][:4] == y], posts)) for y in years)
+
+
+def years_nav(posts, here):
+    """Links to every year; `here` are the years on this page."""
+    front, out = recent(posts), ''
+    for y in sorted({p['date'][:4] for p in posts}, reverse=True):
+        href = f'#year-{y}' if y in here else f'/posts/#year-{y}' if y in front else f'/posts/{y}/'
+        out += f'<a href="{href}"{" aria-current=" + chr(34) + "true" + chr(34) if y in here else ""}>{y}</a>'
+    return out
 
 
 # Homepage preview: the newest translated text and the newest other album
@@ -295,7 +334,7 @@ def preview(posts):
           <article class="note" aria-labelledby="opening-{note["id"]}">
             <div class="byline"><time datetime="{note["date"]}">{day(note["date"], "en")}</time><span>Machine-translated from Russian</span></div>
             <h3 class="opening" id="opening-{note["id"]}">{escape(plain(opening))}</h3>{words}
-            <a class="read" href="posts/#post-{note["id"]}"><span>Read full post</span><svg width="19" height="16" viewBox="0 0 19 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 8h17m-6-6 6 6-6 6"/></svg></a>
+            <a class="read" href="{address(note, posts)}"><span>Read full post</span><svg width="19" height="16" viewBox="0 0 19 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 8h17m-6-6 6 6-6 6"/></svg></a>
           </article>'''
     if album:
         ph = covered(album)
@@ -303,7 +342,7 @@ def preview(posts):
             f'<img src="posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
             f'alt="{escape(alt(album, p, "en"))}">'), 2.2, 4)
         out += f'''
-          <a class="album" href="posts/#post-{album["id"]}" aria-labelledby="caption-{album["id"]}">
+          <a class="album" href="{address(album, posts)}" aria-labelledby="caption-{album["id"]}">
             {images}
             <span class="caption" id="caption-{album["id"]}"><span>{escape(title(album, "en"))}</span> <time datetime="{album["date"]}">{day(album["date"], "en")}</time> <span class="count">{STACK}{len(ph)} photos</span></span>
           </a>'''
@@ -323,7 +362,7 @@ def between(text, name, value):
     """Replace what stands between <!-- name --> and <!-- /name -->."""
     new, n = re.subn(rf'(<!-- {name} -->).*?(<!-- /{name} -->)', lambda m: m[1] + value + m[2], text, flags=re.S)
     if n != 1:
-        sys.exit(f'index.html: expected one pair of {name} markers, found {n}')
+        sys.exit(f'expected one pair of {name} markers, found {n}')
     return new
 
 
@@ -335,24 +374,43 @@ def build(root=ROOT):
     posts = json.loads((HERE / 'posts.json').read_text())
     posts.sort(key=lambda p: (p['date'], p['id']), reverse=True)
     page = (HERE / 'page.html').read_text()
+    ids = {p['id'] for p in posts}
+    for p in posts:
+        if p.get('reply') not in ids:
+            p.pop('reply', None)
     for name in ('studio.css', 'style.css', 'posts/style.css', 'posts/posts.js'):
         page = page.replace(f'{{{name}}}', version(root / name))
-    (root / 'posts/index.html').write_text(page.replace('{stack}', STACK).replace('{posts}', blog(posts)))
+    front = recent(posts)
+    older = sorted({p['date'][:4] for p in posts} - set(front), reverse=True)
+    for years in [front, *([y] for y in older)]:
+        path = '' if years == front else f'{years[0]}/'
+        (root / 'posts' / path).mkdir(exist_ok=True)
+        (root / 'posts' / path / 'index.html').write_text(
+            page.replace('{stack}', STACK).replace('{path}', path).replace('{title}', f'Posts, {years[0]}' if path else 'Posts')
+            .replace('{years}', years_nav(posts, years)).replace('{posts}', blog(posts, years)))
+    for old in (root / 'posts').glob('20[0-9][0-9]/index.html'):
+        if old.parent.name not in older:
+            old.unlink()
+    sitemap = root / 'sitemap.xml'
+    sitemap.write_text(between(sitemap.read_text(), 'posts', ''.join(f'\n  <url><loc>https://malina.page/posts/{y}</loc></url>' for y in ['', *(y + '/' for y in older)]) + '\n  '))
     home = (root / 'index.html').read_text()
     block = preview(posts)
     home = between(home, 'posts', block)
     home = between(home, 'posts-nav', '<a class="posts-link" href="#posts">Posts</a>' if block else '')
     (root / 'index.html').write_text(home)
-    print(f'{len(posts)} posts: posts/index.html, index.html')
+    print(f'{len(posts)} posts: index.html, posts/index.html' + ''.join(f', posts/{y}/index.html' for y in older))
 
 
 # Import from the channel's public page
+
+WRAP = {'b': '**', 'strong': '**', 'code': '`', 's': '~~', 'del': '~~'}
+
 
 class Message(HTMLParser):
     def __init__(self):
         super().__init__()
         self.text, self.photos, self.date, self.reply, self.video = '', [], None, None, False
-        self.depth, self.links, self.emoji = 0, [], 0
+        self.depth, self.links, self.emoji, self.open, self.pre = 0, [], 0, [], False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -372,8 +430,11 @@ class Message(HTMLParser):
                 self.text += '\n'
             elif tag == 'i':
                 self.emoji += 1
-            elif tag in ('b', 'strong') and not self.emoji:
-                self.text += '**'
+            elif tag == 'pre':
+                self.pre = True
+                self.text = self.text.rstrip('\n') + '\n\n```\n'
+            elif tag in WRAP and not self.emoji and not self.pre:
+                self.open.append(len(self.text))
             elif tag == 'a':
                 self.links.append((a.get('href') or '', len(self.text)))
 
@@ -384,13 +445,19 @@ class Message(HTMLParser):
             self.depth -= 1
         elif tag == 'i':
             self.emoji -= 1
-        elif tag in ('b', 'strong') and not self.emoji:
-            self.text += '**'
+        elif tag == 'pre':
+            self.pre = False
+            self.text = self.text.rstrip('\n') + '\n```\n\n'
+        elif tag in WRAP and self.open and not self.emoji and not self.pre:
+            start, mark = self.open.pop(), WRAP[tag]
+            self.text = self.text[:start] + re.sub(r'(?m)^([ \t]*)(\S.*?)([ \t]*)$', rf'\1{mark}\2{mark}\3', self.text[start:])
         elif tag == 'a' and self.links:
             href, start = self.links.pop()
-            name = self.text[start:]
+            name = self.text[start:].strip()
+            tail = self.text[start:][len(self.text[start:].rstrip()):]
+            href = href.replace('(', '%28').replace(')', '%29')
             if re.match(r'https?://', href) and name.rstrip('/') != href.rstrip('/'):
-                self.text = f'{self.text[:start]}[{name}]({href})'
+                self.text = f'{self.text[:start]}[{name}]({href}){tail}' if name else self.text[:start] + tail
 
     def handle_data(self, data):
         if self.depth:
@@ -399,7 +466,8 @@ class Message(HTMLParser):
 
 def tidy(text):
     """Trim lines, keep a caption in one piece, let a short first sentence open a longer post."""
-    text = re.sub(r'\n{3,}', '\n\n', '\n'.join(line.strip() for line in text.split('\n'))).strip()
+    text = '\n\n'.join(p if BLOCK.fullmatch(p) else re.sub(r'\n{3,}', '\n\n', '\n'.join(line.strip() for line in p.split('\n'))).strip()
+                       for p in re.split(r'(^```\n.*?\n```$)', text, flags=re.S | re.M) if p.strip())
     if len(plain(text)) <= CAPTION:
         return text.replace('\n\n', '\n')
     first, _, rest = text.partition('\n')
@@ -432,7 +500,7 @@ def add(number):
         sys.exit(f'post {number} is already in posts.json')
     m = Message()
     m.feed(fetch(f'https://t.me/{CHANNEL}/{number}?embed=1&mode=tme').decode())
-    if m.video or not m.date or not m.text.strip():
+    if m.video or not m.date or not (m.text.strip() or m.photos):
         sys.exit(f'post {number}: ' + ('video is not supported' if m.video else 'no text found'))
     post = {'id': number, 'date': m.date, 'text': {'ru': tidy(m.text)}}
     if m.reply and m.reply.isdigit():

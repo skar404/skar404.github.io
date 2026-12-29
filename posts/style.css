@@ -54,6 +54,9 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     color: var(--studio-muted);
     text-wrap: pretty;
   }
+  .years { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 10px; margin: -14px 0 -16px -8px; font: 15px/1 var(--studio-mono); }
+  .years a { display: grid; place-items: center; padding-inline: 8px; color: var(--studio-muted); }
+  .years [aria-current] { color: var(--studio-ink); font-weight: 700; }
   .strip, .translation, .languages, .source, .caption, .count {
     display: flex;
     align-items: center;
@@ -127,6 +130,9 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     text-decoration-thickness: 1px;
   }
   .journal .prose a:hover { color: var(--studio-ink); }
+  .prose code { font: .86em/1.5 var(--studio-mono); letter-spacing: 0; background: rgb(32 40 32 / .06); border-radius: 4px; padding: .1em .3em; }
+  .prose pre { overflow-x: auto; margin-block: 1em; padding: 14px 16px; background: rgb(32 40 32 / .06); border-radius: 8px; overflow-wrap: normal; }
+  .prose pre code { padding: 0; background: none; font-size: 14px; }
   .prose .lead {
     display: block;
     font-family: var(--studio-sans);
@@ -187,6 +193,10 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
   .story.flip { grid-template-columns: 38fr 62fr; }
   .story.flip .gallery { grid-area: 1/2; }
   .story.flip .copy { grid-area: 1/1; }
+  /* A long story: the photos stay in view beside the text. */
+  .long, .long.flip { grid-template-columns: 1fr 1fr; }
+  .long .gallery, .long.flip .gallery { grid-area: 1/2; position: sticky; top: 84px; margin-top: 54px; }
+  .long .copy, .long.flip .copy { grid-area: 1/1; align-self: start; padding: 0; }
   .single[data-tall] .frame { max-width: 420px; }
   .story .copy { align-self: center; padding-bottom: 44px; }
   .story .lead { font-size: clamp(25px, 2.05vw, 30px); }
@@ -216,6 +226,7 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     .feed .story, .feed .single, .feed .reply { display: flex; flex-direction: column; gap: 22px; }
     .copy, .reply .prose { width: 100%; max-width: 40rem; }
     .story .copy { padding: 0; align-self: flex-start; }
+    .long .gallery, .long.flip .gallery { position: static; margin-top: 0; }
     .single .frame { margin-top: 0; max-width: 640px; }
     .reply .prose { padding-top: 0; }
     .reference { max-width: 32rem; }
@@ -227,6 +238,8 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     .mast { display: block; padding: 23px 0 22px; }
     .mast h1 { font-size: 76px; margin-bottom: 9px; }
     .channel { font-size: clamp(24px, 8vw, 34px); }
+    .years { margin: 6px 0 -12px -4px; gap: 0 2px; }
+    .years a { padding-inline: 4px; }
     .mast p:not(.channel) { font-size: 15px; margin-top: 2px; }
     .strip { padding-block: 3px; gap: 16px; }
     .strip h2 { font-size: 25px; }
