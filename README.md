@@ -49,7 +49,7 @@ python3 _blog/blog.py build
 python3 _blog/test_blog.py
 ```
 
-An album shows six frames in the feed (a series of mostly tall frames becomes a sideways reel with all of them), and the whole series opens on click. To show eight frames of post 1336 (stored as `show` in `_blog/posts.json`):
+An album shows up to six frames in the feed, as many as stay large, and the whole series opens on click. To show eight frames of post 1336 (stored as `show` in `_blog/posts.json`):
 
 ```sh
 python3 _blog/blog.py show 1336 8

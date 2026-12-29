@@ -56,15 +56,11 @@ class Blog(unittest.TestCase):
                         for part in re.findall(r'class="part" style="--r:([\d.]+)', html):
                             self.assertTrue(.6 < float(part) < 4.6, (album['id'], place, n, part))
 
-    def test_tall_series_is_a_reel(self):
+    def test_frames_in_the_feed_are_large(self):
         photos = lambda *r: [{'file': f'{i}.webp', 'w': w, 'h': 100} for i, w in enumerate(r)]
-        post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': ''}}
-        for shape, reel in (((67,) * 8, True), ((67, 67, 67, 150), True), ((67,) * 3, False), ((67, 67, 150, 150), False)):
-            html = blog.feed([{**post, 'photos': photos(*shape)}])
-            self.assertEqual('class="reel"' in html, reel)
-            self.assertEqual(html.count('class="frame"'), len(shape) if reel else min(len(shape), blog.FRAMES))
-        html = blog.feed([{**post, 'photos': photos(150, 67, 67, 67)}])   # opens with a tall frame
-        self.assertEqual(re.findall(r'data-frame="(\d)', html), ['2', '1', '3', '4'])
+        for place, shape, want in (('story', (67,) * 5, [3]), ('story', (67, 150, 150, 67, 150, 67), [2, 2]), ('story', (133,) * 9, [2, 2]),
+                                   ('full', (67,) * 10, [5]), ('full', (67, 150, 150, 67, 150, 67), [3, 3]), ('story', (67, 67), [2])):
+            self.assertEqual([len(row) for row in blog.large(photos(*shape), place)], want, (place, shape))
 
     def test_title_heads_the_post_everywhere(self):
         post = {'id': 9, 'date': '2027-01-02', 'title': {'ru': 'Имя', 'en': 'A <b>'}, 'text': {'ru': 'Привет', 'en': 'Hello'}}

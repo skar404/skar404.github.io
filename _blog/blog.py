@@ -10,8 +10,7 @@ Posts live in posts.json, newest first. Text is plain: a blank line starts a par
 and [name](https://…) are the only markup. A post without a translation
 is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post;
 `name` is only the caption of its photos in the viewer. `cover` lists the frames to show first; without it, frames go in order.
-A series of mostly tall frames becomes a reel: large frames that scroll sideways.
-`show` is how many frames the feed shows, FRAMES by default, all of them in a reel; the whole series opens on click.
+The feed shows as many frames of an album as fit without turning into thumbnails, `show` sets the number by hand; the whole series opens on click.
 The newest two years are at /posts/, every older year has its own page, /posts/2024/.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
@@ -24,6 +23,7 @@ import sys
 import urllib.request
 from html import escape
 from html.parser import HTMLParser
+from itertools import combinations
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -38,7 +38,7 @@ MONTHS = {
 LONG = 600     # characters of Russian text: a longer post is an essay
 LEAD = 170     # a first paragraph up to this length opens the post in large type
 CAPTION = 90   # an album with text up to this length is captioned, not narrated
-FRAMES = 6     # frames of an album in the feed, unless the post has its own `show`
+FRAMES = 6     # at most so many frames of an album in the feed, unless the post has its own `show`
 HOME = 5       # frames of the album on the homepage
 STACK = ('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
          '<rect x="5.5" y="2.5" width="12" height="12" rx="2"/><path d="M2 6v9.5A2.5 2.5 0 0 0 4.5 18H14"/></svg>')
@@ -180,10 +180,10 @@ def split(photos, first, rest, share=0):
     return best[-1][1]
 
 
-def rows(photos, frame, first, rest):
+def rows(layout, frame):
     """Rows of equal height at any number of frames. On a phone each part of a row becomes a row."""
     out = ''
-    for row in split(photos, first, rest):
+    for row in layout:
         parts = ''.join(f'<span class="part" style="--r:{sum(map(ratio, part)):.4f};--n:{len(part) - 1}">{"".join(map(frame, part))}</span>'
                         for part in split(row, 2.2, 2.2, .25))
         out += f'<span class="row">{parts}</span>'
@@ -194,37 +194,44 @@ def rows(photos, frame, first, rest):
 PLACES = {'essay': (1.5, 2.4), 'brief': (3, 4.2), 'story': (2.3, 3.4), 'full': (3.4, 4.4)}
 
 
-def is_reel(photos):
-    """Tall frames in rows turn into thumbnails; they are better large and scrolled sideways."""
-    return len(photos) > 3 and sum(map(tall, photos)) >= .7 * len(photos)
+# What keeps frames large: rows, share of the row's width for each frame, sum of ratios in a row,
+# height of all rows over their width.
+LARGE = {'essay': (3, .28, 3.05, 1.5), 'brief': (2, .28, 3.05, .98), 'story': (2, .28, 3.05, .98), 'full': (2, .18, 4.1, .75)}
+
+
+def large(photos, place):
+    """The most frames, in order, that stay large in this place, broken into even rows."""
+    count, share, widest, height = LARGE[place]
+    for n in range(min(len(photos), FRAMES), 1, -1):
+        good = []
+        for cuts in (c for k in range(count) for c in combinations(range(1, n), k)):
+            layout = [photos[a:b] for a, b in zip((0, *cuts), (*cuts, n))]
+            sums = [sum(map(ratio, row)) for row in layout]
+            if (max(sums) <= widest and sum(1 / s for s in sums) <= height
+                    and all(ratio(p) >= share * s for row, s in zip(layout, sums) for p in row)):
+                good.append((max(sums) - min(sums), cuts, layout))
+        if good:
+            return min(good, key=lambda g: g[:2])[2]
+    return split(photos[:3], *PLACES[place])
 
 
 def gallery(post, place):
     """The first frames in rows; the rest wait in a template for the viewer."""
     ph = covered(post)
-    reel = is_reel(ph)
-    if reel and not post.get('cover'):   # a wide first frame would hide that there is more to scroll
-        ph.insert(0, ph.pop(next(i for i, p in enumerate(ph) if tall(p))))
-    shown = ph[:post.get('show', len(ph) if reel else FRAMES)]
-    reel = reel and is_reel(shown)
+    layout = split(ph[:post['show']], *PLACES[place]) if post.get('show') else large(ph, place)
+    shown = sum(layout, [])
 
     def frame(p):
         return f'<button type="button" class="frame" style="--r:{ratio(p):.4f}" aria-haspopup="dialog" disabled>{img(post, p)}</button>'
 
     # Few or narrow frames stop growing before they fill the screen in height.
-    least = min(sum(map(ratio, row)) for row in split(shown, *PLACES[place]))
+    least = min(sum(map(ratio, row)) for row in layout)
     rest = ''.join(img(post, p) for p in ph[len(shown):])
     place_name = f'<div class="place">{editions(lambda l: inline(post["text"].get(l) or post["text"]["ru"]), post)}</div>' if kind(post) == 'album' and post['text']['ru'] else ''
     n = len(ph)
     count = (f'<button type="button" class="count" aria-haspopup="dialog" disabled>{STACK}'
              f'{editions(lambda l: f"{n} " + photos_word(n, l))}</button>') if n > 1 else ''
-    if reel:
-        frames = f'<div class="reel">{"".join(map(frame, shown))}</div>'
-        count = ('<div class="turn" hidden><button type="button" aria-label="Back">←</button>'
-                 f'<button type="button" aria-label="Forward">→</button></div>{count}')
-    else:
-        frames = rows(shown, frame, *PLACES[place])
-    return (f'<div class="gallery {place}-album" style="--sum:{9 if reel else least:.4f}">{frames}'
+    return (f'<div class="gallery {place}-album" style="--sum:{least:.4f}">{rows(layout, frame)}'
             f'<div class="caption">{place_name}{count}</div><template>{rest}</template></div>')
 
 
@@ -354,9 +361,9 @@ def preview(posts):
           </article>'''
     if album:
         ph = covered(album)
-        images = rows(ph[:HOME], lambda p: (
+        images = rows(split(ph[:HOME], 2.2, 4), lambda p: (
             f'<img src="posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
-            f'alt="{escape(alt(album, p, "en"))}">'), 2.2, 4)
+            f'alt="{escape(alt(album, p, "en"))}">'))
         out += f'''
           <a class="album" href="{address(album, posts)}" aria-labelledby="caption-{album["id"]}">
             {images}
