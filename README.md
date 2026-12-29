@@ -34,7 +34,7 @@ git subtree push --prefix=camera https://github.com/skar404/glitchy-camera-site.
 
 ### Homepage, posts and languages
 
-The homepage, the blog at `malina.page/posts/` and `404.html` are generated in eight languages; English stands at the root, the others under their code, such as `/de/` and `/de/posts/`. Do not edit the resulting pages. Edit the files in `_blog/` and rebuild:
+The homepage, the blog at `malina.page/posts/` and `404.html` are generated in every language of `_blog/words/`; English stands at the root, the others under their code, such as `/de/` and `/de/posts/`. Do not edit the resulting pages. Edit the files in `_blog/` and rebuild:
 
 - `home.html`, `page.html`, `404.html`: the templates
 - `projects.json`: the names, icons, links and order of the projects, once for all languages

@@ -258,7 +258,7 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     .mast p:not(.channel) { font-size: 15px; margin-top: 2px; }
     .strip { padding-block: 3px; gap: 16px; }
     .strip h2 { font-size: 25px; }
-    .translation { font-size: 12px; margin-right: -9px; }
+    .translation { font-size: 12px; margin-right: -6px; }
     .translation span { text-wrap: balance; text-align: right; }
     .translation { gap: 12px; }
     .feed { padding-top: 10px; }

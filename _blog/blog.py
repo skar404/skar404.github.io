@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CHANNEL = 'cod_percolator'
-FIRST = 'en', 'es', 'ru'   # the order of the language menu; the others follow by name
+FIRST = 'en', 'be', 'uk', 'es', 'ru'   # the order of the language menu; the others follow by name
 WORDS = {f.stem: json.loads(f.read_text()) for f in (HERE / 'words').glob('*.json')}
 LANGS = tuple(sorted(WORDS, key=lambda l: (FIRST.index(l) if l in FIRST else len(FIRST), WORDS[l]['language'])))
 LONG = 600     # characters of Russian text: a longer post is an essay
