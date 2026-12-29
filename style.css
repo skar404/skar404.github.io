@@ -57,7 +57,7 @@ p, h1, h2, h3 { margin: 0; }
   text-decoration-color: transparent;
 }
 .site-header nav a:hover { text-decoration-color: currentColor; }
-.site-header nav { margin: 0 12px 0 auto; }
+.site-header nav { margin-inline: auto 12px; }
 .langs { position: relative; font-size: 14px; }
 .langs summary { display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; list-style: none; white-space: nowrap; color: var(--studio-muted); }
 .langs summary::-webkit-details-marker { display: none; }
@@ -66,7 +66,7 @@ p, h1, h2, h3 { margin: 0; }
 .langs ul {
   position: absolute;
   top: 100%;
-  right: -12px;
+  inset-inline-end: -12px;
   z-index: 3;
   margin: 0;
   padding: 6px 0;
@@ -79,9 +79,20 @@ p, h1, h2, h3 { margin: 0; }
 .langs li a { display: flex; align-items: center; min-height: 44px; padding-inline: 16px 28px; white-space: nowrap; text-decoration: none; }
 .langs [aria-current] { font-weight: 700; }
 .langs:not([open]) ul { display: none; }
-/* Chinese and Japanese are not set tight, and have no italics. */
-:is(:lang(ja), :lang(zh)) :is(h2, h3, p, a, span, em, summary) { letter-spacing: 0; }
-:is(:lang(ja), :lang(zh)) em { font-style: normal; }
+.langs .many {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(720px, 100vw - 16px);
+  max-height: min(78vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.langs .many li a { padding-inline: 16px 8px; white-space: normal; line-height: 1.25; }
+.langs .rule { grid-column: 1 / -1; height: 1px; margin-block: 6px; background: var(--studio-rule); }
+@media (max-width: 700px) { .langs .many { grid-template-columns: 1fr 1fr; } }
+/* Scripts that are not set tight and have no italics. */
+.upright :is(h2, h3, p, a, span, em, summary) { letter-spacing: 0; }
+.upright em { font-style: normal; }
 .intro {
   display: grid;
   grid-template-columns: minmax(0, max-content) clamp(76px, 19vw, 160px);
@@ -243,7 +254,7 @@ h2, h3 {
 .project h3 {
   position: relative;
   margin-top: 15px;
-  padding-right: 38px;
+  padding-inline-end: 38px;
   font-size: clamp(32px, 3.1vw, 43px);
   line-height: 1.03;
   letter-spacing: -.05em;
@@ -258,7 +269,7 @@ h2, h3 {
 }
 .visit-arrow {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: 2px;
   display: grid;
   place-items: center;
@@ -358,11 +369,11 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 }
 
 /* Projects in development: a small picture beside the text, quieter than the released ones. */
-.soon .project { position: relative; min-height: 84px; padding-left: 102px; }
+.soon .project { position: relative; min-height: 84px; padding-inline-start: 102px; }
 .soon .project-link { position: static; }
-.soon .art { position: absolute; inset: 0 auto auto 0; width: 84px; aspect-ratio: 1; }
+.soon .art { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 84px; aspect-ratio: 1; }
 .soon .art img { width: 62%; }
-.soon .project h3 { margin-top: 0; padding-right: 0; font-size: 25px; letter-spacing: -.04em; }
+.soon .project h3 { margin-top: 0; padding-inline-end: 0; font-size: 25px; letter-spacing: -.04em; }
 .soon .subtitle { margin-top: 3px; font-size: 12px; }
 .soon .project p { margin-block: 8px 0; font-size: 14px; line-height: 1.5; }
 .soon .project-footer { min-height: 0; flex-direction: row; justify-content: flex-start; margin-top: 0; padding-top: 8px; border-top: 0; }
@@ -466,7 +477,7 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-left: auto;
+  margin-inline-start: auto;
   white-space: nowrap;
 }
 @media (min-width: 781px) and (max-width: 1120px) {
@@ -497,3 +508,5 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
   .latest .count { grid-area: 1/2/3/3; }
 }
   
+[dir=rtl] body { --studio-mono: var(--studio-sans); }
+[dir=rtl] :is(.visit-arrow, .latest .all svg) { transform: scaleX(-1); }

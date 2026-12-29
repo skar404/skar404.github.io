@@ -1,0 +1,52 @@
+{
+ "language": "Română",
+ "skip": "Sari la conținut",
+ "menu": "Navigare principală",
+ "choose": "Limbă",
+ "projects": "Proiecte",
+ "posts": "Postări",
+ "connect": "Contact",
+ "intro": "Dezvoltare software. Creez instrumente mici, cu personalitate, mă cațăr pe stânci și fac fotografii.",
+ "photo": "Denis Malin atârnă cu capul în jos de o coardă de cățărat, între pereți de stâncă.",
+ "soon": "În dezvoltare",
+ "in_english": "În engleză",
+ "support": "Asistență",
+ "updates": "Noutăți despre proiect",
+ "email": "E-mail",
+ "channel": "Canal",
+ "all_posts": "Toate postările",
+ "lost_title": "Pagina nu a fost găsită",
+ "lost": "Pagina aceasta și-a pierdut <em>priza</em>",
+ "lost_why": "Nu este nimic la această adresă. Linkul poate fi vechi sau conține o greșeală.",
+ "home": "Acasă",
+ "apps": {
+  "slowth": [
+   "Blocarea videoclipurilor scurte",
+   "Blochează aplicațiile când apar Reels sau Shorts pe iPhone și iPad. Pe Mac ascunde videoclipurile scurte în timp ce navighezi în Safari."
+  ],
+  "arrivals": [
+   "Zile de călătorie",
+   "Alege pașaportul și vezi cam câte zile mai poți sta. Fotografiile tale completează calendarul, iar datele rămân pe iPhone."
+  ],
+  "raylio": [
+   "Indice UV",
+   "Vezi indicele UV pentru cer senin, chiar și fără semnal. Urmărește traseul soarelui pe o hartă 3D, salvează locuri pentru o călătorie și adaugă widgeturi."
+  ],
+  "zorro": [
+   "Revin aprecierile negative",
+   "Vezi în Safari numărul estimat de aprecieri negative sau verifică un videoclip din meniul de partajare de pe iPhone și iPad."
+  ],
+  "camera": [
+   "Film și cameră digitală",
+   "Fotografiază pe iPhone cu stiluri de film, aspect de cameră digitală veche și efecte glitch în timp real."
+  ],
+  "photolab": [
+   "Cele mai bune cadre și curățenie",
+   "Alege cele mai bune și mai variate cadre dintr-o călătorie și elimină duplicatele și rafalele. Fiecare fotografie este analizată privat pe iPhone."
+  ],
+  "tablo": [
+   "Înscrieri la cursuri",
+   "Trimite un singur link în chat: oamenii se înscriu singuri, iar tu vezi lista și locurile libere."
+  ]
+ }
+}

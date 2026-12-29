@@ -1,0 +1,52 @@
+{
+ "language": "Português (Portugal)",
+ "skip": "Saltar para o conteúdo",
+ "menu": "Navegação principal",
+ "choose": "Idioma",
+ "projects": "Projetos",
+ "posts": "Notas",
+ "connect": "Contacto",
+ "intro": "Desenvolvimento de software. Crio ferramentas pequenas e com personalidade, faço escalada em rocha e tiro fotografias.",
+ "photo": "Denis Malin de cabeça para baixo, suspenso numa corda de escalada entre paredes de rocha.",
+ "soon": "Em desenvolvimento",
+ "in_english": "Em inglês",
+ "support": "Suporte",
+ "updates": "Novidades do projeto",
+ "email": "E-mail",
+ "channel": "Canal",
+ "all_posts": "Todas as notas",
+ "lost_title": "Página não encontrada",
+ "lost": "Esta página perdeu a <em>preensão</em>",
+ "lost_why": "Não há nada neste endereço. A ligação pode ser antiga ou ter uma gralha.",
+ "home": "Início",
+ "apps": {
+  "slowth": [
+   "Bloqueador de vídeos curtos",
+   "Bloqueia aplicações quando aparecem Reels ou Shorts no iPhone e no iPad. No Mac, esconde os vídeos curtos enquanto navega no Safari."
+  ],
+  "arrivals": [
+   "Dias de viagem",
+   "Escolha o seu passaporte e veja quantos dias, aproximadamente, ainda pode ficar. As suas fotografias preenchem o calendário e os dados ficam no iPhone."
+  ],
+  "raylio": [
+   "Índice UV",
+   "Consulte o índice UV com céu limpo, mesmo sem rede. Veja o percurso do sol num mapa 3D, guarde locais para uma viagem e adicione widgets."
+  ],
+  "zorro": [
+   "Os «não gosto» de volta",
+   "Veja no Safari uma estimativa dos «não gosto», ou verifique um vídeo a partir do menu Partilhar do iPhone e do iPad."
+  ],
+  "camera": [
+   "Filme e câmara digital",
+   "Fotografe no iPhone com estilos de filme, visual de câmara digital antiga e efeitos glitch em direto."
+  ],
+  "photolab": [
+   "Melhores fotos e limpeza",
+   "Escolhe as fotografias melhores e mais variadas de uma viagem e elimina duplicados e sequências. Cada fotografia é analisada em privado no iPhone."
+  ],
+  "tablo": [
+   "Marcação de aulas",
+   "Envie uma ligação para o seu chat: as pessoas inscrevem-se sozinhas e vê a lista e as vagas."
+  ]
+ }
+}

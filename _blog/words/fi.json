@@ -1,0 +1,52 @@
+{
+ "language": "Suomi",
+ "skip": "Siirry sisältöön",
+ "menu": "Päävalikko",
+ "choose": "Kieli",
+ "projects": "Projektit",
+ "posts": "Julkaisut",
+ "connect": "Yhteys",
+ "intro": "Ohjelmistokehitystä. Teen pieniä, omaleimaisia työkaluja, kiipeilen kalliolla ja valokuvaan.",
+ "photo": "Denis Malin roikkuu pää alaspäin kiipeilyköydessä kallioseinien välissä.",
+ "soon": "Kehitteillä",
+ "in_english": "Englanniksi",
+ "support": "Tuki",
+ "updates": "Projektin uutiset",
+ "email": "Sähköposti",
+ "channel": "Kanava",
+ "all_posts": "Kaikki julkaisut",
+ "lost_title": "Sivua ei löytynyt",
+ "lost": "Tämän sivun <em>ote</em> petti",
+ "lost_why": "Tässä osoitteessa ei ole mitään. Linkki voi olla vanha tai siinä on kirjoitusvirhe.",
+ "home": "Etusivu",
+ "apps": {
+  "slowth": [
+   "Lyhytvideoiden esto",
+   "Estää sovellukset, kun Reels tai Shorts ilmestyy näkyviin iPhonessa ja iPadissa. Macissa piilottaa lyhytvideot Safarissa."
+  ],
+  "arrivals": [
+   "Matkapäivät",
+   "Valitse passisi ja katso, montako päivää voit suunnilleen vielä viipyä. Kuvasi täyttävät kalenterin, ja tietosi pysyvät iPhonessa."
+  ],
+  "raylio": [
+   "UV-indeksi",
+   "Katso kirkkaan taivaan UV-indeksi, myös ilman verkkoa. Seuraa auringon rataa 3D-kartalla, tallenna paikkoja matkaa varten ja lisää widgetejä."
+  ],
+  "zorro": [
+   "Peukut alas takaisin",
+   "Näe arvio ei-tykkäysten määrästä Safarissa tai tarkista video iPhonen ja iPadin jakovalikosta."
+  ],
+  "camera": [
+   "Filmi ja digipokkari",
+   "Kuvaa iPhonella filmityyleillä, vanhan digikameran ilmeellä ja reaaliaikaisilla glitch-tehosteilla."
+  ],
+  "photolab": [
+   "Parhaat kuvat ja siivous",
+   "Poimii matkan parhaat ja monipuolisimmat kuvat ja siivoaa kaksoiskappaleet ja sarjakuvat. Jokainen kuva analysoidaan yksityisesti iPhonessa."
+  ],
+  "tablo": [
+   "Tuntivaraukset",
+   "Lähetä yksi linkki ryhmäkeskusteluun: ihmiset ilmoittautuvat itse, ja sinä näet listan ja vapaat paikat."
+  ]
+ }
+}

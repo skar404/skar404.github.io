@@ -1,0 +1,52 @@
+{
+ "language": "Italiano",
+ "skip": "Vai al contenuto",
+ "menu": "Navigazione principale",
+ "choose": "Lingua",
+ "projects": "Progetti",
+ "posts": "Note",
+ "connect": "Contatti",
+ "intro": "Sviluppo software. Creo piccoli strumenti con carattere, arrampico su roccia e scatto foto.",
+ "photo": "Denis Malin a testa in giù, appeso a una corda da arrampicata tra pareti di roccia.",
+ "soon": "In sviluppo",
+ "in_english": "In inglese",
+ "support": "Supporto",
+ "updates": "Novità del progetto",
+ "email": "E-mail",
+ "channel": "Canale",
+ "all_posts": "Tutte le note",
+ "lost_title": "Pagina non trovata",
+ "lost": "Questa pagina ha perso la <em>presa</em>",
+ "lost_why": "Non c’è niente a questo indirizzo. Il link può essere vecchio o contenere un errore di battitura.",
+ "home": "Home",
+ "apps": {
+  "slowth": [
+   "Blocco dei video brevi",
+   "Blocca le app quando su iPhone e iPad compaiono Reels o Shorts. Su Mac nasconde i video brevi mentre navighi in Safari."
+  ],
+  "arrivals": [
+   "Giorni di viaggio",
+   "Scegli il tuo passaporto e scopri più o meno quanti giorni puoi ancora restare. Le tue foto riempiono il calendario e i tuoi dati restano su iPhone."
+  ],
+  "raylio": [
+   "Indice UV",
+   "Controlla l’indice UV a cielo sereno, anche senza campo. Guarda il percorso del sole su una mappa 3D, salva i luoghi di un viaggio e aggiungi i widget."
+  ],
+  "zorro": [
+   "Tornano i «Non mi piace»",
+   "Vedi in Safari una stima dei «Non mi piace», oppure controlla un video dal menu Condividi di iPhone e iPad."
+  ],
+  "camera": [
+   "Pellicola e digitale",
+   "Scatta con iPhone con stili di pellicola, look da vecchia compatta digitale ed effetti glitch dal vivo."
+  ],
+  "photolab": [
+   "Foto migliori e pulizia",
+   "Sceglie le foto migliori e più varie di un viaggio ed elimina duplicati e raffiche. Ogni foto viene analizzata in privato su iPhone."
+  ],
+  "tablo": [
+   "Prenotazione lezioni",
+   "Manda un solo link nella chat: le persone si iscrivono da sole e tu vedi l’elenco e i posti liberi."
+  ]
+ }
+}

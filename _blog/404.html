@@ -15,6 +15,7 @@
     .lost { display: grid; grid-template-columns: 1fr minmax(0, 440px); align-items: center; gap: clamp(28px, 6vw, 90px); padding-block: clamp(32px, 6vw, 84px); }
     .lost .code { font: 15px/1.4 var(--studio-mono); color: var(--studio-muted); }
     .lost h1 { margin-top: 14px; font: 400 clamp(46px, 7.2vw, 100px)/.98 var(--studio-display); letter-spacing: -.05em; text-wrap: balance; }
+    .upright .lost h1 { font-size: clamp(38px, 5.6vw, 76px); line-height: 1.25; letter-spacing: 0; }
     .lost em { color: var(--studio-accent); }
     .lost .why { max-width: 27em; margin-top: 22px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--studio-muted); text-wrap: pretty; }
     .lost .ways { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 20px; font-size: 18px; }
@@ -40,7 +41,7 @@
       </div>
       <img src="/img/denis-climbing.jpg" width="886" height="886" alt="{words[photo]}">
     </main>
-    <footer>© 2026 Denis Malin</footer>
+    <footer><bdi dir="ltr">© 2026 Denis Malin</bdi></footer>
   </div>
   <script>
     // The language comes from the address: /de/anything is in German.
@@ -49,10 +50,15 @@
       const code = Object.keys(all).find(l => l.toLowerCase() === location.pathname.split('/')[1].toLowerCase());
       if (!code) return;
       const words = all[code];
-      document.documentElement.lang = code;
+      const root = document.documentElement;
+      root.lang = code;
+      root.dir = words.rtl ? 'rtl' : 'ltr';
+      root.classList.toggle('upright', words.upright);
       document.title = words.lost_title + ' — Denis Malin';
       for (const el of document.querySelectorAll('[data-word]')) el.innerHTML = words[el.dataset.word];
-      for (const a of document.querySelectorAll('.shell a')) a.href = '/' + code + a.getAttribute('href');
+      for (const a of document.querySelectorAll('.shell a')) {
+        if (words.blog || a.pathname !== '/posts/') a.href = '/' + code + a.getAttribute('href');
+      }
       document.querySelector('.lost img').alt = words.photo;
     })();
   </script>

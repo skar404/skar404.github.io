@@ -1,0 +1,52 @@
+{
+ "language": "Hausa",
+ "skip": "Tsallaka zuwa abun ciki",
+ "menu": "Babban kewayawa",
+ "choose": "Harshe",
+ "projects": "Ayyuka",
+ "posts": "Rubuce-rubuce",
+ "connect": "Tuntuɓa",
+ "intro": "Injiniyan software. Ina gina ƙananan kayan aiki masu halinsu, ina hawan duwatsu, kuma ina ɗaukar hotuna.",
+ "photo": "Denis Malin yana rataye kansa a ƙasa a igiyar hawan dutse tsakanin bangon duwatsu.",
+ "soon": "Ana kan ginawa",
+ "in_english": "Da Turanci",
+ "support": "Taimako",
+ "updates": "Labaran aikin",
+ "email": "Imel",
+ "channel": "Tasha",
+ "all_posts": "Duk rubuce-rubuce",
+ "lost_title": "Ba a sami shafin ba",
+ "lost": "Wannan shafin ya rasa <em>riƙonsa</em>",
+ "lost_why": "Babu komai a wannan adireshin. Wataƙila hanyar ta tsufa, ko akwai kuskuren rubutu a ciki.",
+ "home": "Gida",
+ "apps": {
+  "slowth": [
+   "Mai toshe gajerun bidiyo",
+   "Yana toshe manhajoji idan Reels ko Shorts suka bayyana a iPhone da iPad. A Mac, yana ɓoye gajerun bidiyo yayin amfani da Safari."
+  ],
+  "arrivals": [
+   "Kwanakin tafiya",
+   "Zaɓi fasfo ɗinka ka ga kusan kwanaki nawa za ka iya ƙara zama. Hotunanka suna cike kalanda, kuma bayananka suna zama a iPhone."
+  ],
+  "raylio": [
+   "Ma’aunin UV",
+   "Duba ma’aunin UV na sararin sama mai haske, ko babu sigina. Ga hanyar rana a taswirar 3D, ajiye wurare don tafiya, kuma ƙara widget."
+  ],
+  "zorro": [
+   "Dawo da dislike",
+   "Ga ƙiyasin adadin dislike a Safari, ko duba bidiyo daga menu na rabawa na iPhone da iPad."
+  ],
+  "camera": [
+   "Fim da tsohuwar kyamara",
+   "Ɗauki hoto a iPhone da salon fim, kamannin tsohuwar kyamarar dijital da tasirin glitch kai tsaye."
+  ],
+  "photolab": [
+   "Mafi kyawun hotuna da tsaftacewa",
+   "Yana zaɓar hotuna mafi kyau kuma mabambanta daga tafiya, yana cire kwafi da jerin hotuna. Ana nazarin kowane hoto a sirrance a iPhone."
+  ],
+  "tablo": [
+   "Yin rajistar darasi",
+   "Aika hanya ɗaya zuwa tattaunawarku: mutane suna yin rajista da kansu, kai kuma kana ganin jeri da guraben da suka rage."
+  ]
+ }
+}

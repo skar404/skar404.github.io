@@ -1,0 +1,52 @@
+{
+ "language": "Bahasa Indonesia",
+ "skip": "Lewati ke konten",
+ "menu": "Navigasi utama",
+ "choose": "Bahasa",
+ "projects": "Proyek",
+ "posts": "Tulisan",
+ "connect": "Kontak",
+ "intro": "Pengembang perangkat lunak. Saya membuat alat kecil yang berkarakter, memanjat tebing, dan memotret.",
+ "photo": "Denis Malin bergantung terbalik pada tali panjat di antara dinding tebing.",
+ "soon": "Sedang dikembangkan",
+ "in_english": "Dalam bahasa Inggris",
+ "support": "Dukungan",
+ "updates": "Kabar proyek",
+ "email": "Email",
+ "channel": "Kanal",
+ "all_posts": "Semua tulisan",
+ "lost_title": "Halaman tidak ditemukan",
+ "lost": "Halaman ini kehilangan <em>pegangan</em>",
+ "lost_why": "Tidak ada apa-apa di alamat ini. Tautannya mungkin sudah lama atau salah ketik.",
+ "home": "Beranda",
+ "apps": {
+  "slowth": [
+   "Pemblokir video pendek",
+   "Memblokir aplikasi saat Reels atau Shorts muncul di iPhone dan iPad. Di Mac, menyembunyikan video pendek saat menjelajah di Safari."
+  ],
+  "arrivals": [
+   "Hari perjalanan",
+   "Pilih paspor dan lihat kira-kira berapa hari lagi Anda bisa tinggal. Foto Anda mengisi kalender, dan data Anda tetap di iPhone."
+  ],
+  "raylio": [
+   "Indeks UV",
+   "Cek indeks UV langit cerah, bahkan tanpa sinyal. Lihat jalur matahari di peta 3D, simpan tempat untuk perjalanan, dan tambahkan widget."
+  ],
+  "zorro": [
+   "Dislike kembali",
+   "Lihat perkiraan jumlah dislike di Safari, atau periksa video dari menu berbagi iPhone dan iPad."
+  ],
+  "camera": [
+   "Film dan digicam",
+   "Memotret di iPhone dengan gaya film, tampilan kamera digital lama, dan efek glitch langsung."
+  ],
+  "photolab": [
+   "Foto terbaik dan bersih-bersih",
+   "Memilih foto terbaik dan paling beragam dari perjalanan, serta membersihkan duplikat dan foto beruntun. Setiap foto dianalisis secara privat di iPhone."
+  ],
+  "tablo": [
+   "Pendaftaran kelas",
+   "Kirim satu tautan ke obrolan: peserta mendaftar sendiri, dan Anda melihat daftar serta tempat yang tersisa."
+  ]
+ }
+}

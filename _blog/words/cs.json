@@ -1,0 +1,52 @@
+{
+ "language": "Čeština",
+ "skip": "Přejít na obsah",
+ "menu": "Hlavní navigace",
+ "choose": "Jazyk",
+ "projects": "Projekty",
+ "posts": "Příspěvky",
+ "connect": "Kontakt",
+ "intro": "Vývoj softwaru. Tvořím malé nástroje s vlastním názorem, lezu po skalách a fotím.",
+ "photo": "Denis Malin visí hlavou dolů na laně mezi skalními stěnami.",
+ "soon": "Ve vývoji",
+ "in_english": "V angličtině",
+ "support": "Podpora",
+ "updates": "Novinky o projektu",
+ "email": "E-mail",
+ "channel": "Kanál",
+ "all_posts": "Všechny příspěvky",
+ "lost_title": "Stránka nenalezena",
+ "lost": "Tahle stránka <em>ztratila chyt</em>",
+ "lost_why": "Na této adrese nic není. Odkaz může být starý nebo je v něm překlep.",
+ "home": "Domů",
+ "apps": {
+  "slowth": [
+   "Blokování krátkých videí",
+   "Zablokuje aplikace, když se na iPhonu a iPadu objeví Reels nebo Shorts. Na Macu skryje krátká videa při prohlížení v Safari."
+  ],
+  "arrivals": [
+   "Dny na cestách",
+   "Vyberte svůj pas a podívejte se, kolik dní přibližně ještě můžete zůstat. Kalendář vyplní vaše fotky a data zůstanou v iPhonu."
+  ],
+  "raylio": [
+   "UV index",
+   "UV index při jasné obloze, i bez signálu. Sledujte dráhu slunce na 3D mapě, uložte si místa na cestu a přidejte widgety."
+  ],
+  "zorro": [
+   "Návrat palců dolů",
+   "V Safari ukáže odhad počtu palců dolů. Na iPhonu a iPadu ověříte video z nabídky sdílení."
+  ],
+  "camera": [
+   "Film a digitál",
+   "Foťte iPhonem se styly filmů, vzhledem starých digitálů a živými glitch efekty."
+  ],
+  "photolab": [
+   "Nejlepší snímky a úklid",
+   "Vybere nejlepší a nejrozmanitější snímky z cesty a uklidí duplikáty a série. Každá fotka se analyzuje soukromě v iPhonu."
+  ],
+  "tablo": [
+   "Rezervace lekcí",
+   "Pošlete do chatu jeden odkaz: lidé se zapíšou sami a vy vidíte seznam i volná místa."
+  ]
+ }
+}

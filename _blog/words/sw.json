@@ -1,0 +1,52 @@
+{
+ "language": "Kiswahili",
+ "skip": "Ruka hadi kwenye maudhui",
+ "menu": "Urambazaji mkuu",
+ "choose": "Lugha",
+ "projects": "Miradi",
+ "posts": "Machapisho",
+ "connect": "Mawasiliano",
+ "intro": "Mhandisi wa programu. Ninatengeneza zana ndogo zenye tabia yake, ninapanda miamba, na ninapiga picha.",
+ "photo": "Denis Malin ananing’inia kichwa chini kwenye kamba ya kupandia kati ya kuta za miamba.",
+ "soon": "Inatengenezwa",
+ "in_english": "Kwa Kiingereza",
+ "support": "Msaada",
+ "updates": "Habari za mradi",
+ "email": "Barua pepe",
+ "channel": "Kituo",
+ "all_posts": "Machapisho yote",
+ "lost_title": "Ukurasa haukupatikana",
+ "lost": "Ukurasa huu umepoteza <em>mshiko</em>",
+ "lost_why": "Hakuna kitu kwenye anwani hii. Huenda kiungo ni cha zamani au kina kosa la uandishi.",
+ "home": "Mwanzo",
+ "apps": {
+  "slowth": [
+   "Kizuizi cha video fupi",
+   "Huzuia programu Reels au Shorts zinapoonekana kwenye iPhone na iPad. Kwenye Mac, huficha video fupi unapovinjari katika Safari."
+  ],
+  "arrivals": [
+   "Siku za safari",
+   "Chagua pasipoti yako uone takriban siku ngapi bado unaweza kukaa. Picha zako hujaza kalenda, na data yako hubaki kwenye iPhone."
+  ],
+  "raylio": [
+   "Kipimo cha UV",
+   "Angalia kipimo cha UV cha anga safi, hata bila mtandao. Ona njia ya jua kwenye ramani ya 3D, hifadhi maeneo ya safari, na uongeze wijeti."
+  ],
+  "zorro": [
+   "Dislike zimerudi",
+   "Ona makadirio ya idadi ya dislike katika Safari, au kagua video kutoka menyu ya kushiriki ya iPhone na iPad."
+  ],
+  "camera": [
+   "Filamu na kamera ya kidijitali",
+   "Piga picha kwa iPhone kwa mitindo ya filamu, mwonekano wa kamera za kidijitali za zamani na madoido ya glitch ya moja kwa moja."
+  ],
+  "photolab": [
+   "Picha bora na usafi",
+   "Huchagua picha bora na zenye utofauti zaidi za safari, na kuondoa nakala na picha za mfululizo. Kila picha huchambuliwa kwa faragha kwenye iPhone."
+  ],
+  "tablo": [
+   "Kujisajili kwa madarasa",
+   "Tuma kiungo kimoja kwenye gumzo lako: watu hujisajili wenyewe, nawe unaona orodha na nafasi zilizobaki."
+  ]
+ }
+}

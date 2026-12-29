@@ -1,0 +1,52 @@
+{
+ "language": "Slovenčina",
+ "skip": "Prejsť na obsah",
+ "menu": "Hlavná navigácia",
+ "choose": "Jazyk",
+ "projects": "Projekty",
+ "posts": "Príspevky",
+ "connect": "Kontakt",
+ "intro": "Vývoj softvéru. Tvorím malé nástroje s vlastným názorom, leziem po skalách a fotím.",
+ "photo": "Denis Malin visí dolu hlavou na lane medzi skalnými stenami.",
+ "soon": "Vo vývoji",
+ "in_english": "V angličtine",
+ "support": "Podpora",
+ "updates": "Novinky o projekte",
+ "email": "E-mail",
+ "channel": "Kanál",
+ "all_posts": "Všetky príspevky",
+ "lost_title": "Stránka sa nenašla",
+ "lost": "Táto stránka <em>stratila chyt</em>",
+ "lost_why": "Na tejto adrese nič nie je. Odkaz môže byť starý alebo je v ňom preklep.",
+ "home": "Domov",
+ "apps": {
+  "slowth": [
+   "Blokovanie krátkych videí",
+   "Zablokuje aplikácie, keď sa na iPhone a iPade objavia Reels alebo Shorts. Na Macu skryje krátke videá pri prehliadaní v Safari."
+  ],
+  "arrivals": [
+   "Dni na cestách",
+   "Vyberte svoj pas a pozrite sa, koľko dní približne ešte môžete zostať. Kalendár vyplnia vaše fotky a údaje zostanú v iPhone."
+  ],
+  "raylio": [
+   "UV index",
+   "UV index pri jasnej oblohe, aj bez signálu. Sledujte dráhu slnka na 3D mape, uložte si miesta na cestu a pridajte widgety."
+  ],
+  "zorro": [
+   "Návrat palcov dole",
+   "V Safari ukáže odhad počtu palcov dole. Na iPhone a iPade overíte video z ponuky zdieľania."
+  ],
+  "camera": [
+   "Film a digitál",
+   "Foťte iPhonom so štýlmi filmov, vzhľadom starých digitálov a živými glitch efektmi."
+  ],
+  "photolab": [
+   "Najlepšie zábery a upratovanie",
+   "Vyberie najlepšie a najrozmanitejšie zábery z cesty a uprace duplikáty a série. Každá fotka sa analyzuje súkromne v iPhone."
+  ],
+  "tablo": [
+   "Rezervácia lekcií",
+   "Pošlite do četu jeden odkaz: ľudia sa zapíšu sami a vy vidíte zoznam aj voľné miesta."
+  ]
+ }
+}

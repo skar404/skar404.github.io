@@ -1,0 +1,52 @@
+{
+ "language": "Tiếng Việt",
+ "skip": "Chuyển đến nội dung",
+ "menu": "Điều hướng chính",
+ "choose": "Ngôn ngữ",
+ "projects": "Dự án",
+ "posts": "Bài viết",
+ "connect": "Liên hệ",
+ "intro": "Kỹ sư phần mềm. Tôi làm những công cụ nhỏ có cá tính, leo núi đá và chụp ảnh.",
+ "photo": "Denis Malin treo ngược mình trên dây leo núi giữa những vách đá.",
+ "soon": "Đang phát triển",
+ "in_english": "Bằng tiếng Anh",
+ "support": "Hỗ trợ",
+ "updates": "Tin tức dự án",
+ "email": "Email",
+ "channel": "Kênh",
+ "all_posts": "Tất cả bài viết",
+ "lost_title": "Không tìm thấy trang",
+ "lost": "Trang này đã <em>tuột tay</em>",
+ "lost_why": "Không có gì ở địa chỉ này. Liên kết có thể đã cũ hoặc bị gõ sai.",
+ "home": "Trang chủ",
+ "apps": {
+  "slowth": [
+   "Chặn video ngắn",
+   "Chặn ứng dụng khi Reels hoặc Shorts xuất hiện trên iPhone và iPad. Trên Mac, ẩn video ngắn khi duyệt web bằng Safari."
+  ],
+  "arrivals": [
+   "Số ngày du lịch",
+   "Chọn hộ chiếu và xem bạn còn có thể ở lại khoảng bao nhiêu ngày. Ảnh của bạn sẽ lấp đầy lịch, còn dữ liệu ở lại trên iPhone."
+  ],
+  "raylio": [
+   "Chỉ số UV",
+   "Xem chỉ số UV khi trời quang, kể cả khi không có sóng. Theo dõi đường đi của mặt trời trên bản đồ 3D, lưu địa điểm cho chuyến đi và thêm tiện ích."
+  ],
+  "zorro": [
+   "Lượt không thích trở lại",
+   "Xem số lượt không thích ước tính trong Safari, hoặc kiểm tra video từ bảng chia sẻ trên iPhone và iPad."
+  ],
+  "camera": [
+   "Phim và máy ảnh số cũ",
+   "Chụp bằng iPhone với phong cách phim, vẻ của máy ảnh số đời cũ và hiệu ứng glitch trực tiếp."
+  ],
+  "photolab": [
+   "Ảnh đẹp nhất và dọn dẹp",
+   "Chọn những tấm ảnh đẹp và đa dạng nhất của chuyến đi, dọn ảnh trùng và ảnh chụp liên tục. Mỗi tấm ảnh được phân tích riêng tư trên iPhone."
+  ],
+  "tablo": [
+   "Đăng ký lớp học",
+   "Gửi một liên kết vào nhóm chat: mọi người tự đăng ký, còn bạn thấy danh sách và chỗ trống."
+  ]
+ }
+}

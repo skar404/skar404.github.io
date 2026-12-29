@@ -1,0 +1,52 @@
+{
+ "language": "Norsk bokmål",
+ "skip": "Gå til innholdet",
+ "menu": "Hovednavigasjon",
+ "choose": "Språk",
+ "projects": "Prosjekter",
+ "posts": "Innlegg",
+ "connect": "Kontakt",
+ "intro": "Programvareutvikling. Jeg lager små verktøy med særpreg, klatrer på fjell og tar bilder.",
+ "photo": "Denis Malin henger opp ned i et klatretau mellom fjellvegger.",
+ "soon": "Under utvikling",
+ "in_english": "På engelsk",
+ "support": "Støtte",
+ "updates": "Nytt om prosjektet",
+ "email": "E-post",
+ "channel": "Kanal",
+ "all_posts": "Alle innlegg",
+ "lost_title": "Fant ikke siden",
+ "lost": "Denne siden mistet <em>grepet</em>",
+ "lost_why": "Det er ingenting på denne adressen. Lenken kan være gammel, eller den har en skrivefeil.",
+ "home": "Hjem",
+ "apps": {
+  "slowth": [
+   "Blokkering av korte videoer",
+   "Blokkerer apper når Reels eller Shorts dukker opp på iPhone og iPad. På Mac skjuler den korte videoer mens du bruker Safari."
+  ],
+  "arrivals": [
+   "Reisedager",
+   "Velg passet ditt og se omtrent hvor mange dager du fortsatt kan bli. Bildene dine fyller kalenderen, og dataene blir på iPhone."
+  ],
+  "raylio": [
+   "UV-indeks",
+   "Sjekk UV-indeksen ved klar himmel, også uten dekning. Se solens bane på et 3D-kart, lagre steder til en reise og legg til widgeter."
+  ],
+  "zorro": [
+   "Dislikes er tilbake",
+   "Se anslått antall dislikes i Safari, eller sjekk en video fra delingsmenyen på iPhone og iPad."
+  ],
+  "camera": [
+   "Film og digitalkamera",
+   "Ta bilder på iPhone med filmtyper, uttrykket til gamle digitalkameraer og glitch-effekter i sanntid."
+  ],
+  "photolab": [
+   "Beste bilder og opprydding",
+   "Velger de beste og mest varierte bildene fra en reise og rydder bort duplikater og serier. Hvert bilde analyseres privat på iPhone."
+  ],
+  "tablo": [
+   "Timepåmelding",
+   "Send én lenke til chatten: Folk melder seg på selv, og du ser listen og de ledige plassene."
+  ]
+ }
+}

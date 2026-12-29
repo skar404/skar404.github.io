@@ -1,0 +1,52 @@
+{
+ "language": "Català",
+ "skip": "Ves al contingut",
+ "menu": "Navegació principal",
+ "choose": "Idioma",
+ "projects": "Projectes",
+ "posts": "Notes",
+ "connect": "Contacte",
+ "intro": "Enginyeria de programari. Creo eines petites i amb caràcter, escalo roca i faig fotos.",
+ "photo": "Denis Malin penja cap per avall d’una corda d’escalada entre parets de roca.",
+ "soon": "En desenvolupament",
+ "in_english": "En anglès",
+ "support": "Suport",
+ "updates": "Novetats del projecte",
+ "email": "Correu",
+ "channel": "Canal",
+ "all_posts": "Totes les notes",
+ "lost_title": "No s’ha trobat la pàgina",
+ "lost": "Aquesta pàgina s’ha <em>deixat anar</em> de la corda",
+ "lost_why": "No hi ha res en aquesta adreça. Potser l’enllaç és antic o té una errada.",
+ "home": "Inici",
+ "apps": {
+  "slowth": [
+   "Bloquejador de vídeos curts",
+   "Bloqueja aplicacions quan apareixen Reels o Shorts a l’iPhone i l’iPad. Al Mac, amaga els vídeos curts mentre navegues amb Safari."
+  ],
+  "arrivals": [
+   "Dies de viatge",
+   "Tria el teu passaport i mira quants dies més t’hi pots quedar, aproximadament. Les teves fotos omplen el calendari i les dades es queden a l’iPhone."
+  ],
+  "raylio": [
+   "Índex UV",
+   "Consulta l’índex UV amb cel clar, fins i tot sense cobertura. Mira el recorregut del sol en un mapa 3D, desa llocs per a un viatge i afegeix ginys."
+  ],
+  "zorro": [
+   "Tornen els «no m’agrada»",
+   "Mira a Safari una estimació dels «no m’agrada», o comprova un vídeo des del menú Compartir de l’iPhone i l’iPad."
+  ],
+  "camera": [
+   "Pel·lícula i càmera digital",
+   "Fes fotos amb l’iPhone amb estils de pel·lícula, estètica de càmera digital antiga i efectes glitch en directe."
+  ],
+  "photolab": [
+   "Millors fotos i neteja",
+   "Tria les fotos millors i més variades d’un viatge i elimina duplicats i ràfegues. Cada foto s’analitza en privat a l’iPhone."
+  ],
+  "tablo": [
+   "Reserves de classes",
+   "Envia un enllaç al teu xat: la gent s’hi apunta sola i tu veus la llista i les places lliures."
+  ]
+ }
+}

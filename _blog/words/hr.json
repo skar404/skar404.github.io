@@ -1,0 +1,52 @@
+{
+ "language": "Hrvatski",
+ "skip": "Prijeđi na sadržaj",
+ "menu": "Glavna navigacija",
+ "choose": "Jezik",
+ "projects": "Projekti",
+ "posts": "Objave",
+ "connect": "Kontakt",
+ "intro": "Razvoj softvera. Radim male alate s karakterom, penjem se po stijenama i fotografiram.",
+ "photo": "Denis Malin visi naglavce na užetu za penjanje između stijena.",
+ "soon": "U razvoju",
+ "in_english": "Na engleskom",
+ "support": "Podrška",
+ "updates": "Novosti o projektu",
+ "email": "E-pošta",
+ "channel": "Kanal",
+ "all_posts": "Sve objave",
+ "lost_title": "Stranica nije pronađena",
+ "lost": "Ova je stranica izgubila <em>hvat</em>",
+ "lost_why": "Na ovoj adresi nema ničega. Poveznica je možda stara ili sadrži tipfeler.",
+ "home": "Početna",
+ "apps": {
+  "slowth": [
+   "Blokada kratkih videa",
+   "Blokira aplikacije kad se na iPhoneu i iPadu pojave Reels ili Shorts. Na Macu skriva kratke videe dok pregledavate u Safariju."
+  ],
+  "arrivals": [
+   "Dani na putu",
+   "Odaberite putovnicu i pogledajte koliko otprilike dana još možete ostati. Vaše fotografije ispunjavaju kalendar, a podaci ostaju na iPhoneu."
+  ],
+  "raylio": [
+   "UV indeks",
+   "UV indeks za vedro nebo, čak i bez signala. Pratite putanju sunca na 3D karti, spremite mjesta za putovanje i dodajte widgete."
+  ],
+  "zorro": [
+   "Povratak dislajkova",
+   "Pogledajte procijenjeni broj dislajkova u Safariju ili provjerite video iz izbornika za dijeljenje na iPhoneu i iPadu."
+  ],
+  "camera": [
+   "Film i digitalac",
+   "Snimajte iPhoneom sa stilovima filma, izgledom starih digitalnih fotoaparata i glitch efektima uživo."
+  ],
+  "photolab": [
+   "Najbolje snimke i čišćenje",
+   "Bira najbolje i najraznolikije snimke s puta te uklanja duplikate i rafale. Svaka se fotografija analizira privatno na iPhoneu."
+  ],
+  "tablo": [
+   "Prijave na satove",
+   "Pošaljite jednu poveznicu u chat: ljudi se prijave sami, a vi vidite popis i slobodna mjesta."
+  ]
+ }
+}

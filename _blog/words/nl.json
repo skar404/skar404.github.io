@@ -1,0 +1,52 @@
+{
+ "language": "Nederlands",
+ "skip": "Naar de inhoud",
+ "menu": "Hoofdnavigatie",
+ "choose": "Taal",
+ "projects": "Projecten",
+ "posts": "Berichten",
+ "connect": "Contact",
+ "intro": "Softwareontwikkeling. Ik maak kleine tools met karakter, klim op rotsen en maak foto’s.",
+ "photo": "Denis Malin hangt ondersteboven aan een klimtouw tussen rotswanden.",
+ "soon": "In ontwikkeling",
+ "in_english": "In het Engels",
+ "support": "Ondersteuning",
+ "updates": "Projectnieuws",
+ "email": "E-mail",
+ "channel": "Kanaal",
+ "all_posts": "Alle berichten",
+ "lost_title": "Pagina niet gevonden",
+ "lost": "Deze pagina verloor haar <em>grip</em>",
+ "lost_why": "Op dit adres staat niets. Misschien is de link oud of bevat hij een typefout.",
+ "home": "Home",
+ "apps": {
+  "slowth": [
+   "Blokkeert korte video’s",
+   "Blokkeert apps zodra Reels of Shorts verschijnen op iPhone en iPad. Op de Mac verbergt het korte video’s tijdens het browsen in Safari."
+  ],
+  "arrivals": [
+   "Reisdagen",
+   "Kies je paspoort en zie ongeveer hoeveel dagen je nog kunt blijven. Je foto’s vullen de kalender en je gegevens blijven op je iPhone."
+  ],
+  "raylio": [
+   "UV-index",
+   "Bekijk de UV-index bij heldere hemel, ook zonder bereik. Zie de baan van de zon op een 3D-kaart, bewaar plekken voor een reis en voeg widgets toe."
+  ],
+  "zorro": [
+   "Dislikes zijn terug",
+   "Zie in Safari een schatting van het aantal dislikes, of check een video via het deelmenu op iPhone en iPad."
+  ],
+  "camera": [
+   "Film en digicam",
+   "Fotografeer op iPhone met filmstijlen, de look van oude digicams en live glitch-effecten."
+  ],
+  "photolab": [
+   "Beste foto’s en opruimen",
+   "Kiest de beste en meest gevarieerde foto’s van een reis en ruimt dubbele foto’s en reeksen op. Elke foto wordt privé op de iPhone geanalyseerd."
+  ],
+  "tablo": [
+   "Lessen boeken",
+   "Stuur één link naar je chat: mensen schrijven zichzelf in en jij ziet de lijst en de vrije plekken."
+  ]
+ }
+}

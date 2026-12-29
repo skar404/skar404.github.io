@@ -7,7 +7,8 @@
   python3 _blog/edit.py            choose the frames of every post in the browser
 
 English pages stand at the root, the others under their code: /de/, /de/posts/2024/. words/de.json holds the words of the
-interface; a new file there adds a language. projects.json holds the names, icons and links of the projects, once for all languages.
+interface; a new file there adds a language. A file without the words of the blog (such as "months") adds only the homepage
+and the 404 page; their links to the posts lead to the English blog. projects.json holds the names, icons and links of the projects, once for all languages.
 Pages are made from home.html, page.html and 404.html.
 
 Posts live in posts.json, newest first. Text is plain: a blank line starts a paragraph,
@@ -38,7 +39,10 @@ ROOT = HERE.parent
 CHANNEL = 'cod_percolator'
 FIRST = 'en', 'be', 'uk', 'es', 'ru'   # the order of the language menu; the others follow by name
 WORDS = {f.stem: json.loads(f.read_text()) for f in (HERE / 'words').glob('*.json')}
-LANGS = tuple(sorted(WORDS, key=lambda l: (FIRST.index(l) if l in FIRST else len(FIRST), WORDS[l]['language'])))
+LANGS = tuple(sorted((l for l in WORDS if 'months' in WORDS[l]), key=lambda l: (FIRST.index(l) if l in FIRST else len(FIRST), WORDS[l]['language'])))
+HOMES = LANGS + tuple(sorted(set(WORDS) - set(LANGS), key=lambda l: WORDS[l]['language']))   # only the homepage and the 404 page
+RTL = 'ar', 'he', 'ur', 'pa-Arab'
+UPRIGHT = *RTL, *'ja zh-Hans zh-Hant yue ko hy ka bn hi mr ne gu pa or ta te kn ml th'.split()   # no italics, no tight setting
 LONG = 600     # characters of Russian text: a longer post is an essay
 LEAD = 170     # a first paragraph up to this length opens the post in large type
 CAPTION = 90   # an album with text up to this length is captioned, not narrated
@@ -385,13 +389,17 @@ def more(posts, here, lang='en'):
 # Homepage preview: the newest translated text and the newest other album
 
 def preview(posts, lang='en'):
+    """Two posts. A language without a blog shows them in English."""
+    own, mark = WORDS[lang], ''
+    if lang not in LANGS:
+        mark, lang = f'<span lang="{lang}"{" dir=" + chr(34) + "rtl" + chr(34) if lang in RTL else ""}>{own["in_english"]}</span>', 'en'
     words = WORDS[lang]
     ready = [p for p in posts if p['text'].get(lang)]
     note = next((p for p in ready if kind(p) != 'album'), None)
     album = next((p for p in ready if len(p.get('photos', [])) > 1 and p is not note), None)
     if not (note or album):
         return ''
-    out, machine = '', '' if lang == 'ru' else f'<span>{words["machine"]}</span>'
+    out, machine = '', mark or ('' if lang == 'ru' else f'<span>{words["machine"]}</span>')
     if note:
         first, *more = paragraphs(note['text'][lang])
         if note.get('title'):
@@ -419,10 +427,10 @@ def preview(posts, lang='en'):
     return f'''
       <section class="latest" id="posts" aria-labelledby="posts-title">
         <header class="mast">
-          <h2 id="posts-title" class="section-title">{words["posts"]}</h2>
-          <a class="all" href="{link(lang, "posts/")}"><span>{words["all_posts"]}</span><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 10h23m-8-8 8 8-8 8"/></svg></a>
+          <h2 id="posts-title" class="section-title">{own["posts"]}</h2>
+          <a class="all" href="{link(lang, "posts/")}"><span>{own["all_posts"]}</span><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 10h23m-8-8 8 8-8 8"/></svg></a>
         </header>
-        <div class="spread{"" if note and album else " solo"}">{out}
+        <div class="spread{"" if note and album else " solo"}"{' lang="en" dir="ltr"' if mark else ""}>{out}
         </div>
       </section>
       '''
@@ -437,7 +445,8 @@ def projects(lang, soon):
         if p.get('soon', False) != soon:
             continue
         subtitle, text = words['apps'][p['id']]
-        url = p['url'] + (lang + '/' if lang in p.get('languages', []) else '')
+        known = p.get('languages', [])
+        url = p['url'] + (lang + '/' if lang != 'en' and (known == 'all' or lang in known) else '')
         anchor, inner = (f' id="{a}"' if a else '' for a in [*p.get('anchors', []), '', ''][:2])
         devices = p['devices'] + (f' · {words["in_english"]}' if p.get('english') and lang != 'en' else '')
         links = ''.join(f'<a href="{escape(to)}">{words.get(name, name)}</a>' for name, to in p['links'])
@@ -456,20 +465,24 @@ def projects(lang, soon):
 
 def menu(lang, path):
     """The same page in the other languages."""
-    items = ''.join(f'<li><a href="{link(l, path)}" lang="{l}" hreflang="{l}"{" aria-current=" + chr(34) + "page" + chr(34) if l == lang else ""}>'
-                    f'{WORDS[l]["language"]}</a></li>' for l in LANGS)
-    name = WORDS[lang]['language']
-    return f'<details class="langs"><summary aria-label="{WORDS[lang]["choose"]}: {name}">{name}</summary><ul>{items}</ul></details>'
+    item = lambda l: (f'<li><a href="{link(l, path)}" lang="{l}" hreflang="{l}"{" aria-current=" + chr(34) + "page" + chr(34) if l == lang else ""}>'
+                      f'<bdi>{WORDS[l]["language"]}</bdi></a></li>')
+    items, name = ''.join(map(item, LANGS)), WORDS[lang]['language']
+    if not path:
+        items += '<li class="rule" aria-hidden="true"></li>' + ''.join(map(item, HOMES[len(LANGS):]))
+    return (f'<details class="langs"><summary aria-label="{WORDS[lang]["choose"]}: {name}">{name}</summary>'
+            f'<ul{"" if path else " class=" + chr(34) + "many" + chr(34)}>{items}</ul></details>')
 
 
 def alternates(path):
     return '\n  '.join(f'<link rel="alternate" hreflang="{code}" href="https://malina.page{link(l, path)}">'
-                       for code, l in [*((l, l) for l in LANGS), ('x-default', 'en')])
+                       for code, l in [*((l, l) for l in (LANGS if path else HOMES)), ('x-default', 'en')])
 
 
 def fill(template, lang, path, **more):
     """Put {name} from `more` and {words[name]} from words/ into a template."""
-    values = {'lang': lang, 'home': link(lang), 'blog': link(lang, 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
+    values = {'lang': lang, 'script': (' dir="rtl"' if lang in RTL else '') + (' class="upright"' if lang in UPRIGHT else ''),
+              'home': link(lang), 'blog': link(lang if lang in LANGS else 'en', 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
     return re.sub(r'\{words\[(\w+)\]\}|\{([\w./]+)\}', lambda m: WORDS[lang][m[1]] if m[1] else values[m[2]], template)
 
 
@@ -504,10 +517,13 @@ def build(root=ROOT):
         folder.mkdir(parents=True, exist_ok=True)
         (folder / 'index.html').write_text(html)
 
+    for lang in HOMES:
+        words = WORDS[lang]
+        description = words['description'].format(names=names) if 'description' in words else f'Denis Malin. {words["intro"]}'
+        write(lang, '', fill(home, lang, '', **files, description=description, posts=preview(posts, lang),
+                             released=projects(lang, False), soon=projects(lang, True)))
     for lang in LANGS:
         words = WORDS[lang]
-        write(lang, '', fill(home, lang, '', **files, description=words['description'].format(names=names), posts=preview(posts, lang),
-                             released=projects(lang, False), soon=projects(lang, True)))
         for years in [front, *([y] for y in older)]:
             path = '' if years == front else f'{years[0]}/'
             write(lang, 'posts/' + path, fill(
@@ -519,12 +535,12 @@ def build(root=ROOT):
                 old.unlink()
     # GitHub Pages has one 404 page for the whole site; it takes the language from the address.
     keys = 'lost_title', 'lost', 'lost_why', 'home', 'projects', 'posts', 'connect', 'photo'
-    data = json.dumps({l: {k: WORDS[l][k] for k in keys} for l in LANGS if l != 'en'}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    data = json.dumps({l: {**{k: WORDS[l][k] for k in keys}, 'rtl': l in RTL, 'upright': l in UPRIGHT, 'blog': l in LANGS} for l in HOMES if l != 'en'}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     (root / '404.html').write_text(fill(lost, 'en', '', **files, data=data))
     sitemap = root / 'sitemap.xml'
-    pages = [link(l) for l in LANGS if l != 'en'] + [link(l, f'posts/{y}') for l in LANGS for y in ['', *(y + '/' for y in older)]]
+    pages = [link(l) for l in HOMES if l != 'en'] + [link(l, f'posts/{y}') for l in LANGS for y in ['', *(y + '/' for y in older)]]
     sitemap.write_text(between(sitemap.read_text(), 'posts', ''.join(f'\n  <url><loc>https://malina.page{p}</loc></url>' for p in pages) + '\n  '))
-    print(f'{len(posts)} posts, {len(LANGS)} languages: homepages, 404.html, posts/' + ''.join(f', posts/{y}/' for y in older))
+    print(f'{len(posts)} posts, {len(HOMES)} homepages, 404.html, {len(LANGS)} blogs: posts/' + ''.join(f', posts/{y}/' for y in older))
 
 
 # Import from the channel's public page

@@ -1,0 +1,52 @@
+{
+ "language": "Filipino",
+ "skip": "Lumaktaw sa nilalaman",
+ "menu": "Pangunahing nabigasyon",
+ "choose": "Wika",
+ "projects": "Proyekto",
+ "posts": "Post",
+ "connect": "Kontak",
+ "intro": "Software engineer. Gumagawa ako ng maliliit na tool na may sariling karakter, umaakyat sa bato, at kumukuha ng litrato.",
+ "photo": "Nakabitin nang patiwarik si Denis Malin sa lubid ng pag-akyat sa pagitan ng mga batong pader.",
+ "soon": "Ginagawa pa",
+ "in_english": "Sa Ingles",
+ "support": "Suporta",
+ "updates": "Balita sa proyekto",
+ "email": "Email",
+ "channel": "Channel",
+ "all_posts": "Lahat ng post",
+ "lost_title": "Hindi nahanap ang page",
+ "lost": "Napabitaw sa <em>kapit</em> ang page na ito",
+ "lost_why": "Walang laman ang address na ito. Maaaring luma na ang link o may mali sa pagkaka-type.",
+ "home": "Home",
+ "apps": {
+  "slowth": [
+   "Pang-block ng maiikling video",
+   "Bina-block ang mga app kapag lumabas ang Reels o Shorts sa iPhone at iPad. Sa Mac, itinatago ang maiikling video habang nasa Safari."
+  ],
+  "arrivals": [
+   "Mga araw ng biyahe",
+   "Piliin ang pasaporte mo at tingnan kung humigit-kumulang ilang araw ka pa puwedeng manatili. Pinupuno ng mga litrato mo ang kalendaryo, at nasa iPhone lang ang data mo."
+  ],
+  "raylio": [
+   "UV Index",
+   "Tingnan ang UV Index sa maaliwalas na langit, kahit walang signal. Makita ang daan ng araw sa 3D map, mag-save ng mga lugar para sa biyahe, at magdagdag ng widget."
+  ],
+  "zorro": [
+   "Ibinabalik ang dislikes",
+   "Tingnan ang tinatayang bilang ng dislike sa Safari, o suriin ang video mula sa share sheet ng iPhone at iPad."
+  ],
+  "camera": [
+   "Film at digicam",
+   "Kumuha sa iPhone gamit ang mga estilo ng film, hitsura ng lumang digicam, at live na glitch effect."
+  ],
+  "photolab": [
+   "Pinakamagandang kuha at linis",
+   "Pumipili ng pinakamaganda at pinakaiba-ibang kuha mula sa biyahe, at nag-aalis ng mga duplicate at burst. Pribadong sinusuri ang bawat litrato sa iPhone."
+  ],
+  "tablo": [
+   "Pag-book ng klase",
+   "Magpadala ng isang link sa chat: sila na mismo ang magbu-book, at makikita mo ang listahan at mga bakanteng puwesto."
+  ]
+ }
+}

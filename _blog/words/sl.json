@@ -1,0 +1,52 @@
+{
+ "language": "Slovenščina",
+ "skip": "Skoči na vsebino",
+ "menu": "Glavna navigacija",
+ "choose": "Jezik",
+ "projects": "Projekti",
+ "posts": "Objave",
+ "connect": "Stik",
+ "intro": "Razvoj programske opreme. Izdelujem majhna orodja z značajem, plezam po skalah in fotografiram.",
+ "photo": "Denis Malin visi z glavo navzdol na plezalni vrvi med skalnimi stenami.",
+ "soon": "V razvoju",
+ "in_english": "V angleščini",
+ "support": "Podpora",
+ "updates": "Novice o projektu",
+ "email": "E-pošta",
+ "channel": "Kanal",
+ "all_posts": "Vse objave",
+ "lost_title": "Strani ni mogoče najti",
+ "lost": "Tej strani je popustil <em>oprimek</em>",
+ "lost_why": "Na tem naslovu ni ničesar. Povezava je morda stara ali pa je v njej tipkarska napaka.",
+ "home": "Domov",
+ "apps": {
+  "slowth": [
+   "Blokiranje kratkih videov",
+   "Blokira aplikacije, ko se na iPhonu in iPadu pojavijo Reels ali Shorts. Na Macu skrije kratke videe med brskanjem v Safariju."
+  ],
+  "arrivals": [
+   "Dnevi na poti",
+   "Izberite potni list in poglejte, koliko dni približno še lahko ostanete. Koledar zapolnijo vaše fotografije, podatki pa ostanejo v iPhonu."
+  ],
+  "raylio": [
+   "UV-indeks",
+   "UV-indeks ob jasnem nebu, tudi brez signala. Spremljajte pot sonca na 3D-zemljevidu, shranite kraje za potovanje in dodajte pripomočke."
+  ],
+  "zorro": [
+   "Vrnitev nevšečkov",
+   "V Safariju si oglejte ocenjeno število nevšečkov ali preverite video iz menija za deljenje v iPhonu in iPadu."
+  ],
+  "camera": [
+   "Film in digitalec",
+   "Fotografirajte z iPhonom s slogi filma, videzom starih digitalcev in učinki glitch v živo."
+  ],
+  "photolab": [
+   "Najboljši posnetki in čiščenje",
+   "Izbere najboljše in najbolj raznolike posnetke s potovanja ter odstrani dvojnike in rafale. Vsaka fotografija se analizira zasebno v iPhonu."
+  ],
+  "tablo": [
+   "Prijava na vadbe",
+   "V klepet pošljite eno povezavo: ljudje se prijavijo sami, vi pa vidite seznam in prosta mesta."
+  ]
+ }
+}

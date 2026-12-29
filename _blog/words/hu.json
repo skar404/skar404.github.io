@@ -1,0 +1,52 @@
+{
+ "language": "Magyar",
+ "skip": "Ugrás a tartalomhoz",
+ "menu": "Fő navigáció",
+ "choose": "Nyelv",
+ "projects": "Projektek",
+ "posts": "Bejegyzések",
+ "connect": "Kapcsolat",
+ "intro": "Szoftverfejlesztés. Kis, karakteres eszközöket készítek, sziklát mászom és fotózok.",
+ "photo": "Denis Malin fejjel lefelé lóg egy mászókötélen a sziklafalak között.",
+ "soon": "Fejlesztés alatt",
+ "in_english": "Angolul",
+ "support": "Támogatás",
+ "updates": "Hírek a projektről",
+ "email": "E-mail",
+ "channel": "Csatorna",
+ "all_posts": "Minden bejegyzés",
+ "lost_title": "Az oldal nem található",
+ "lost": "Ez az oldal elvesztette a <em>fogást</em>",
+ "lost_why": "Ezen a címen nincs semmi. Lehet, hogy a link régi, vagy elírás van benne.",
+ "home": "Kezdőlap",
+ "apps": {
+  "slowth": [
+   "Rövidvideó-blokkoló",
+   "Letiltja az appokat, amikor Reels vagy Shorts jelenik meg iPhone-on és iPaden. Macen elrejti a rövid videókat böngészés közben a Safariban."
+  ],
+  "arrivals": [
+   "Utazási napok",
+   "Válaszd ki az útleveled, és nézd meg, körülbelül hány napot maradhatsz még. A naptárat a fotóid töltik ki, az adataid az iPhone-on maradnak."
+  ],
+  "raylio": [
+   "UV-index",
+   "Tiszta égbolthoz tartozó UV-index, térerő nélkül is. Kövesd a nap útját 3D-térképen, ments helyeket az utazáshoz, és adj hozzá widgeteket."
+  ],
+  "zorro": [
+   "Visszatérnek a dislike-ok",
+   "Nézd meg a dislike-ok becsült számát a Safariban, vagy ellenőrizz egy videót az iPhone és az iPad megosztási menüjéből."
+  ],
+  "camera": [
+   "Film és digitális kompakt",
+   "Fotózz iPhone-nal filmstílusokkal, régi digitális gépek hangulatával és élő glitch-effektekkel."
+  ],
+  "photolab": [
+   "Legjobb képek és rendrakás",
+   "Kiválasztja az utazás legjobb és legváltozatosabb képeit, és eltünteti a duplikátumokat és a sorozatokat. Minden fotót helyben, az iPhone-on elemez."
+  ],
+  "tablo": [
+   "Órafoglalás",
+   "Küldj egyetlen linket a csoportba: mindenki maga jelentkezik, te pedig látod a listát és a szabad helyeket."
+  ]
+ }
+}

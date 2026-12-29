@@ -135,13 +135,17 @@ class Blog(unittest.TestCase):
 
 
 class Languages(unittest.TestCase):
+    BLOG = set('date months description machine original read photos about blog_description years jump top older reply close previous next all_photos'.split())
+
     def test_every_language_has_every_word_and_project(self):
         en = blog.WORDS['en']
         projects = {p['id'] for p in json.loads((blog.HERE / 'projects.json').read_text())}
         for lang, words in blog.WORDS.items():
-            self.assertEqual(set(words), set(en), lang)
+            missing = set(en) - set(words)
+            self.assertLessEqual(set(words), set(en), lang)
+            self.assertEqual(missing, set() if lang in blog.LANGS else self.BLOG, lang)
             self.assertEqual(set(words['apps']), projects, lang)
-            self.assertEqual([k for k in en if '{' in en[k] and k != 'date' and sorted(re.findall('{.*?}', en[k])) != sorted(re.findall('{.*?}', words[k]))], [], lang)
+            self.assertEqual([k for k in words if '{' in en[k] and k != 'date' and sorted(re.findall('{.*?}', en[k])) != sorted(re.findall('{.*?}', words[k]))], [], lang)
 
     def test_translations_keep_links_code_and_paragraphs(self):
         of = lambda text: (len(blog.paragraphs(text)), blog.BLOCK.findall(text)[1:], sorted(re.findall(r'!\[[\d,-]+\]', text)),
@@ -157,6 +161,15 @@ class Languages(unittest.TestCase):
         html = blog.blog(POSTS, blog.recent(POSTS), 'pt-BR') + blog.more(POSTS, ['2025'], 'pt-BR') + blog.preview(POSTS, 'pt-BR')
         inner = set(re.findall(r'href="(/[^"#]*)', html))
         self.assertEqual({h for h in inner if not h.startswith('/pt-BR/')}, {'/ru/posts/'})   # the original
+
+    def test_a_language_without_a_blog_leads_to_the_english_one(self):
+        self.assertEqual(blog.fill('<html lang="{lang}"{script}>{blog}', 'ar', ''), '<html lang="ar" dir="rtl" class="upright">/posts/')
+        html = blog.preview(POSTS, 'ar')
+        self.assertIn(blog.WORDS['ar']['all_posts'], html)
+        self.assertIn('lang="en" dir="ltr"', html)
+        self.assertEqual({h.split('#')[0] for h in re.findall(r'href="([^"]*)', html)}, {'/posts/'})
+        self.assertEqual(blog.menu('ar', '').count('hreflang='), len(blog.HOMES))
+        self.assertEqual(blog.menu('de', 'posts/').count('hreflang='), len(blog.LANGS))
 
     def test_an_address_ends_at_chinese_punctuation(self):
         self.assertIn('<a href="https://a.b/">https://a.b/</a>（x）', blog.inline('https://a.b/（x）'))

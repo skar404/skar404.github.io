@@ -1,0 +1,52 @@
+{
+ "language": "Lietuvių",
+ "skip": "Pereiti prie turinio",
+ "menu": "Pagrindinis meniu",
+ "choose": "Kalba",
+ "projects": "Projektai",
+ "posts": "Įrašai",
+ "connect": "Kontaktai",
+ "intro": "Programinės įrangos kūrimas. Kuriu mažus, savito charakterio įrankius, laipioju uolomis ir fotografuoju.",
+ "photo": "Denis Malin kabo žemyn galva ant laipiojimo virvės tarp uolų.",
+ "soon": "Kuriama",
+ "in_english": "Anglų kalba",
+ "support": "Pagalba",
+ "updates": "Projekto naujienos",
+ "email": "El. paštas",
+ "channel": "Kanalas",
+ "all_posts": "Visi įrašai",
+ "lost_title": "Puslapis nerastas",
+ "lost": "Šis puslapis neišlaikė <em>sukibimo</em>",
+ "lost_why": "Šiuo adresu nieko nėra. Nuoroda gali būti sena arba joje yra klaida.",
+ "home": "Pradžia",
+ "apps": {
+  "slowth": [
+   "Trumpų vaizdo įrašų blokavimas",
+   "Užblokuoja programėles, kai „iPhone“ ir „iPad“ pasirodo „Reels“ ar „Shorts“. „Mac“ kompiuteryje slepia trumpus vaizdo įrašus naršant „Safari“."
+  ],
+  "arrivals": [
+   "Kelionių dienos",
+   "Pasirinkite pasą ir sužinokite, kiek maždaug dienų dar galite likti. Kalendorių užpildo jūsų nuotraukos, o duomenys lieka „iPhone“."
+  ],
+  "raylio": [
+   "UV indeksas",
+   "UV indeksas giedrą dieną, net ir be ryšio. Stebėkite saulės kelią 3D žemėlapyje, išsaugokite kelionės vietas ir pridėkite valdiklių."
+  ],
+  "zorro": [
+   "Grąžina „nepatinka“",
+   "Matykite apytikslį „nepatinka“ skaičių „Safari“ arba patikrinkite vaizdo įrašą per „iPhone“ ir „iPad“ bendrinimo meniu."
+  ],
+  "camera": [
+   "Juosta ir skaitmeninukas",
+   "Fotografuokite „iPhone“ su juostų stiliais, senų skaitmeninių fotoaparatų išvaizda ir gyvais „glitch“ efektais."
+  ],
+  "photolab": [
+   "Geriausi kadrai ir tvarka",
+   "Atrenka geriausius ir įvairiausius kelionės kadrus, pašalina dublikatus ir serijas. Kiekviena nuotrauka privačiai analizuojama „iPhone“."
+  ],
+  "tablo": [
+   "Registracija į užsiėmimus",
+   "Nusiųskite į pokalbį vieną nuorodą: žmonės užsiregistruos patys, o jūs matysite sąrašą ir laisvas vietas."
+  ]
+ }
+}

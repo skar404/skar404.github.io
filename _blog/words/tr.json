@@ -1,0 +1,52 @@
+{
+ "language": "Türkçe",
+ "skip": "İçeriğe geç",
+ "menu": "Ana gezinme",
+ "choose": "Dil",
+ "projects": "Projeler",
+ "posts": "Yazılar",
+ "connect": "İletişim",
+ "intro": "Yazılım geliştirme. Karakteri olan küçük araçlar yapıyorum, kayaya tırmanıyorum ve fotoğraf çekiyorum.",
+ "photo": "Denis Malin, kaya duvarları arasında bir tırmanış ipinde baş aşağı asılı.",
+ "soon": "Geliştiriliyor",
+ "in_english": "İngilizce",
+ "support": "Destek",
+ "updates": "Proje haberleri",
+ "email": "E-posta",
+ "channel": "Kanal",
+ "all_posts": "Tüm yazılar",
+ "lost_title": "Sayfa bulunamadı",
+ "lost": "Bu sayfanın <em>eli kaydı</em>",
+ "lost_why": "Bu adreste hiçbir şey yok. Bağlantı eski olabilir ya da yazım hatası içeriyor.",
+ "home": "Ana sayfa",
+ "apps": {
+  "slowth": [
+   "Kısa video engelleyici",
+   "iPhone ve iPad’de Reels veya Shorts göründüğünde uygulamaları engeller. Mac’te Safari’de gezinirken kısa videoları gizler."
+  ],
+  "arrivals": [
+   "Seyahat günleri",
+   "Pasaportunuzu seçin, yaklaşık kaç gün daha kalabileceğinizi görün. Takvimi fotoğraflarınız doldurur, verileriniz iPhone’da kalır."
+  ],
+  "raylio": [
+   "UV indeksi",
+   "Açık gökyüzü UV indeksine sinyal yokken bile bakın. Güneşin yolunu 3D haritada görün, gezi için yerler kaydedin ve araç takımları ekleyin."
+  ],
+  "zorro": [
+   "Beğenmemeler geri döndü",
+   "Safari’de tahmini beğenmeme sayısını görün ya da iPhone ve iPad’in paylaşım menüsünden bir videoyu kontrol edin."
+  ],
+  "camera": [
+   "Film ve dijital kamera",
+   "iPhone’da film stilleri, eski dijital kamera havası ve canlı glitch efektleriyle çekin."
+  ],
+  "photolab": [
+   "En iyi kareler ve temizlik",
+   "Bir geziden en iyi ve en çeşitli kareleri seçer, kopyaları ve seri çekimleri temizler. Her fotoğraf iPhone’da özel olarak analiz edilir."
+  ],
+  "tablo": [
+   "Ders kaydı",
+   "Sohbete tek bir bağlantı gönderin: insanlar kendileri kaydolur, siz de listeyi ve boş yerleri görürsünüz."
+  ]
+ }
+}

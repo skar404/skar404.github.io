@@ -1,0 +1,52 @@
+{
+ "language": "Naijá",
+ "skip": "Go straight to di main tin",
+ "menu": "Main menu",
+ "choose": "Language",
+ "projects": "Projects",
+ "posts": "Posts",
+ "connect": "Contact",
+ "intro": "Software engineer. I dey build small tools wey get mind of dia own, I dey climb rock, and I dey snap picture.",
+ "photo": "Denis Malin dey hang upside down for climbing rope between rock wall dem.",
+ "soon": "We still dey build am",
+ "in_english": "E dey for English",
+ "support": "Help",
+ "updates": "Project news",
+ "email": "Email",
+ "channel": "Channel",
+ "all_posts": "All posts",
+ "lost_title": "We no see dis page",
+ "lost": "Dis page don lose im <em>grip</em>",
+ "lost_why": "Nothing dey for dis address. E fit be say di link don old, or dem type am wrong.",
+ "home": "Home",
+ "apps": {
+  "slowth": [
+   "Short video blocker",
+   "E dey block apps when Reels or Shorts show for iPhone and iPad. For Mac, e dey hide short videos as you dey use Safari."
+  ],
+  "arrivals": [
+   "Travel days",
+   "Choose your passport make you see about how many days you still fit stay. Your photos go full di calendar, and your data go stay for iPhone."
+  ],
+  "raylio": [
+   "UV Index",
+   "Check UV Index for clear sky, even if network no dey. See how sun dey waka for 3D map, save places for trip, and add widgets."
+  ],
+  "zorro": [
+   "Dislikes don come back",
+   "See about how many dislikes video get for Safari, or check video from share menu for iPhone and iPad."
+  ],
+  "camera": [
+   "Film and digicam",
+   "Snap for iPhone with film style, old digicam look and live glitch effects."
+  ],
+  "photolab": [
+   "Best shots and cleaning",
+   "E dey pick di best and most different shots from your trip, and e dey clear duplicates and bursts. Na inside iPhone e dey check every photo, private."
+  ],
+  "tablo": [
+   "Class booking",
+   "Send one link to your chat: people go book by demsef, and you go see di list and di space wey remain."
+  ]
+ }
+}

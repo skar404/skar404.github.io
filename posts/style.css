@@ -353,4 +353,4 @@
   .report figcaption a { padding-block: 4px; margin-block: -4px; min-height: 0; }
   .report .prose .aside { padding-left: 16px; border-left: 2px solid var(--studio-rule); color: var(--studio-muted); }
   /* Chinese and Japanese are not set tight, and have no italics. */
-  :is(:lang(ja), :lang(zh)) :is(.journal, .journal *) { letter-spacing: 0; }
+  .upright :is(.journal, .journal *) { letter-spacing: 0; }

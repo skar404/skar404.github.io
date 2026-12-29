@@ -1,0 +1,52 @@
+{
+ "language": "Polski",
+ "skip": "Przejdź do treści",
+ "menu": "Główna nawigacja",
+ "choose": "Język",
+ "projects": "Projekty",
+ "posts": "Wpisy",
+ "connect": "Kontakt",
+ "intro": "Tworzenie oprogramowania. Buduję małe narzędzia z charakterem, wspinam się w skałach i robię zdjęcia.",
+ "photo": "Denis Malin wisi głową w dół na linie wspinaczkowej między ścianami skał.",
+ "soon": "W przygotowaniu",
+ "in_english": "Po angielsku",
+ "support": "Wsparcie",
+ "updates": "Nowości o projekcie",
+ "email": "E-mail",
+ "channel": "Kanał",
+ "all_posts": "Wszystkie wpisy",
+ "lost_title": "Nie znaleziono strony",
+ "lost": "Ta strona straciła <em>chwyt</em>",
+ "lost_why": "Pod tym adresem nic nie ma. Link może być stary albo zawiera literówkę.",
+ "home": "Strona główna",
+ "apps": {
+  "slowth": [
+   "Blokada krótkich filmów",
+   "Blokuje aplikacje, gdy na iPhonie i iPadzie pojawiają się Reels lub Shorts. Na Macu ukrywa krótkie filmy podczas przeglądania w Safari."
+  ],
+  "arrivals": [
+   "Dni w podróży",
+   "Wybierz paszport i zobacz, ile mniej więcej dni możesz jeszcze zostać. Kalendarz wypełnią twoje zdjęcia, a dane zostaną na iPhonie."
+  ],
+  "raylio": [
+   "Indeks UV",
+   "Indeks UV przy czystym niebie, nawet bez zasięgu. Zobacz drogę słońca na mapie 3D, zapisz miejsca na podróż i dodaj widżety."
+  ],
+  "zorro": [
+   "Łapki w dół wracają",
+   "Zobacz w Safari szacunkową liczbę łapek w dół albo sprawdź film z menu udostępniania na iPhonie i iPadzie."
+  ],
+  "camera": [
+   "Film i cyfrówka",
+   "Rób zdjęcia iPhone’em w stylu klisz i starych cyfrówek, z efektami glitch na żywo."
+  ],
+  "photolab": [
+   "Najlepsze ujęcia i porządki",
+   "Wybiera najlepsze i najbardziej różnorodne ujęcia z podróży, usuwa duplikaty i serie. Każde zdjęcie jest analizowane prywatnie na iPhonie."
+  ],
+  "tablo": [
+   "Zapisy na zajęcia",
+   "Wyślij na czat jeden link: ludzie zapiszą się sami, a ty zobaczysz listę i wolne miejsca."
+  ]
+ }
+}
