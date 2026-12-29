@@ -57,12 +57,13 @@
       document.title = words.lost_title + ' — Denis Malin';
       for (const el of document.querySelectorAll('[data-word]')) el.innerHTML = words[el.dataset.word];
       for (const a of document.querySelectorAll('.shell a')) {
-        if (words.blog || a.pathname !== '/posts/') a.href = '/' + code + a.getAttribute('href');
+        const lang = a.pathname === '/posts/' ? words.blog : code;
+        if (lang !== 'en') a.href = '/' + lang + a.getAttribute('href');
       }
       document.querySelector('.lost img').alt = words.photo;
-      // The way back from the English blog, as on the homepage.
+      // The way back from the blog of another language, as on the homepage.
       try {
-        if (!words.blog) sessionStorage.home = '/' + code + '/';
+        if (words.blog !== code) sessionStorage.home = words.blog + ' /' + code + '/';
         else delete sessionStorage.home;
       } catch {}
     })();

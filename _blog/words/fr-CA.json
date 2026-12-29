@@ -1,0 +1,16 @@
+{
+ "like": "fr",
+ "language": "Français (Canada)",
+ "support": "Soutien",
+ "email": "Courriel",
+ "apps": {
+  "slowth": [
+   "Bloqueur de vidéos courtes",
+   "Bloque les applications dès que des Reels ou des Shorts apparaissent sur iPhone et iPad. Sur Mac, masque les vidéos courtes dans Safari."
+  ],
+  "tablo": [
+   "Réservation de cours",
+   "Envoyez un lien dans votre clavardage : chacun s’inscrit, et vous voyez la liste et les places libres."
+  ]
+ }
+}

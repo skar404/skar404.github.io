@@ -1,0 +1,28 @@
+{
+ "like": "es",
+ "language": "Español (México)",
+ "intro": "Ingeniería de software. Creo herramientas pequeñas y con carácter, escalo en roca y tomo fotos.",
+ "lost_why": "No hay nada en esta dirección. Puede que el enlace sea antiguo o tenga un error de escritura.",
+ "apps": {
+  "slowth": [
+   "Bloqueador de videos cortos",
+   "Bloquea apps cuando aparecen Reels o Shorts en el iPhone y el iPad. En el Mac, oculta los videos cortos al navegar en Safari."
+  ],
+  "raylio": [
+   "Índice UV",
+   "Consulta el índice UV con cielo despejado, incluso sin señal. Mira el recorrido del sol en un mapa 3D, guarda lugares para un viaje y agrega widgets."
+  ],
+  "zorro": [
+   "Los «no me gusta» de vuelta",
+   "Mira en Safari cuántos «no me gusta» tiene un video, según estimaciones, o compruébalo desde el menú Compartir del iPhone y el iPad."
+  ],
+  "camera": [
+   "Película y cámara digital",
+   "Toma fotos con el iPhone con estilos de película, estética de cámara digital y efectos glitch en vivo."
+  ],
+  "tablo": [
+   "Reservas de clases",
+   "Envía un enlace a tu chat: la gente se inscribe sola y tú ves la lista y los lugares disponibles."
+  ]
+ }
+}

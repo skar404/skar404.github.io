@@ -144,7 +144,7 @@ class Languages(unittest.TestCase):
         for lang, words in blog.WORDS.items():
             missing = set(en) - set(words)
             self.assertLessEqual(set(words), set(en), lang)
-            self.assertEqual(missing, set() if lang in blog.LANGS else self.BLOG, lang)
+            self.assertEqual(missing, set() if blog.LIKE.get(lang, lang) in blog.LANGS else self.BLOG, lang)
             self.assertEqual(set(words['apps']), projects, lang)
             self.assertEqual([k for k in words if '{' in en[k] and k != 'date' and sorted(re.findall('{.*?}', en[k])) != sorted(re.findall('{.*?}', words[k]))], [], lang)
 
@@ -165,13 +165,15 @@ class Languages(unittest.TestCase):
 
     def test_the_list_of_languages_in_the_docs_is_the_one_of_the_site(self):
         text = (Path(__file__).parent.parent / '_docs/languages.md').read_text()
-        core, rest = text.split('## Core level')[1].split('## Adding')[0].split('## The rest')
+        core, rest = text.split('## The first group')[1].split('## Adding')[0].split('## The second group')
         rows = [re.findall(r'^\| `([^`]+)` \| ([^|]+) \|.*\|(.*)\|$', part, re.M) for part in (core, rest)]
-        for langs, part in zip((blog.LANGS, blog.HOMES[len(blog.LANGS):]), rows):
-            self.assertEqual([(l, blog.WORDS[l]['language'], l in blog.RTL) for l in langs], [(l, name, 'right to left' in note) for l, name, note in part])
+        for langs, part in zip((blog.MAIN, blog.REST), rows):
+            self.assertEqual([(l, blog.WORDS[l]['language'], l in blog.RTL, l in blog.LANGS) for l in langs], [(l, name, 'right to left' in note, 'blog' in note) for l, name, note in part])
 
     def test_a_language_without_a_blog_leads_to_the_english_one(self):
         self.assertEqual(blog.fill('<html lang="{lang}"{script}>{blog}', 'ar', ''), '<html lang="ar" dir="rtl" class="upright">/posts/')
+        self.assertIn('href="/es/posts/"', blog.preview(POSTS, 'es-MX'))
+        self.assertNotIn(blog.WORDS['en-GB']['in_english'], blog.projects('en-GB', False))
         html = blog.preview(POSTS, 'ar')
         self.assertIn(blog.WORDS['ar']['all_posts'], html)
         self.assertIn('lang="en" dir="ltr"', html)

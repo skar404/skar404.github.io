@@ -59,10 +59,10 @@
     <footer><bdi dir="ltr">© 2026 Denis Malin</bdi></footer>
   </div>
   <script>
-    // A language without a blog leads to the English one; posts/posts.js needs to know the way back.
+    // A language without a blog leads to that of another one; posts/posts.js needs to know the way back.
     (() => {
       try {
-        if ({no_blog}) sessionStorage.home = location.pathname;
+        if ({no_blog}) sessionStorage.home = '{blog_lang} ' + location.pathname;
         else delete sessionStorage.home;
       } catch {}
     })();

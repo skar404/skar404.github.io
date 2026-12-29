@@ -1,16 +1,11 @@
 # Languages of the products
 
-One list of languages for every product on malina.page: apps, sites, browser extensions and store pages. It has three levels.
+One list of languages for every product on malina.page: apps, sites, browser extensions and store pages. The pool is 64 languages, six of them regional variants.
 
-## Levels
+## What is translated
 
-| Level | Languages | What is translated |
-|---|---|---|
-| Core | 10 | Everything, including long texts that keep changing: a blog, help, support answers |
-| Full | 58, the core included | The interface of an app, its homepage, its error page |
-| Regional | 6, on top of the full level | Only apps and their own sites, when the wording really differs: `ar-EG`, `en-AU`, `en-CA`, `en-GB`, `es-MX`, `fr-CA` |
-
-A product takes a whole level. Until it reaches the core level it stays in English, plus the languages it already has.
+- The interface of an app, its store page, its site and the error page: into the whole pool.
+- The posts of the blog on malina.page: into ten languages, marked "blog" in the tables. From a homepage in another language the links lead to the English blog, from a regional variant to the blog in its language. The way back leads to the homepage the reader came from.
 
 ## Rules
 
@@ -28,7 +23,7 @@ On a site:
 
 - The switch is the last item of the header, on every page that has a translation, on a phone too. It is a `<details>` with links, so it works without scripts.
 - The button is the name of the current language and a chevron: no flag, no icon, no fill. Its label for screen readers is "Language: Deutsch" in the language of the page.
-- The menu shows a language by its own name, as in the tables. The core languages come first, in the order of the table, Russian the last of them; the others follow after a line, sorted by name. Regional variants stand next to their language. A menu of up to ten languages has no line, and Russian closes it.
+- The menu shows a language by its own name, in the order of the tables below. The first group is the ten languages of the blog, Russian the last of them; the others follow after a line, sorted by name. A regional variant stands next to its language. A menu of up to ten languages has no line, and Russian closes it.
 - The current language is bold and has `aria-current="page"`.
 - A link leads to the same page in the other language, not to the homepage.
 - The menu closes on Escape and on a click outside.
@@ -37,77 +32,83 @@ On a site:
 
 In an app the language is changed in the system settings of the app. A picker of its own is only for a product without them, such as a Telegram app, and follows the same names and order.
 
-## Core level
+## The first group of the menu
 
 | Code | Name in menus | English name | App Store | Browser extension | Note |
 |---|---|---|---|---|---|
-| `en` | English | English | `en-US` | `en` | |
-| `be` | Беларуская | Belarusian | – | `be` | |
-| `uk` | Українська | Ukrainian | `uk` | `uk` | |
-| `es` | Español | Spanish | `es-ES` | `es` | |
-| `de` | Deutsch | German | `de-DE` | `de` | |
-| `fr` | Français | French | `fr-FR` | `fr` | |
-| `pt-BR` | Português (Brasil) | Portuguese (Brazil) | `pt-BR` | `pt_BR` | |
-| `ja` | 日本語 | Japanese | `ja` | `ja` | |
-| `zh-Hans` | 简体中文 | Chinese (Simplified) | `zh-Hans` | `zh_CN` | |
-| `ru` | Русский | Russian | `ru` | `ru` | |
+| `en` | English | English | `en-US` | `en` | blog |
+| `en-AU` | English (Australia) | English (Australia) | `en-AU` | `en_AU` | variant of `en` |
+| `en-CA` | English (Canada) | English (Canada) | `en-CA` | `en_CA` | variant of `en` |
+| `en-GB` | English (UK) | English (UK) | `en-GB` | `en_GB` | variant of `en` |
+| `be` | Беларуская | Belarusian | – | `be` | blog |
+| `uk` | Українська | Ukrainian | `uk` | `uk` | blog |
+| `es` | Español | Spanish | `es-ES` | `es` | blog |
+| `es-MX` | Español (México) | Spanish (Mexico) | `es-MX` | `es_MX` | variant of `es` |
+| `de` | Deutsch | German | `de-DE` | `de` | blog |
+| `fr` | Français | French | `fr-FR` | `fr` | blog |
+| `fr-CA` | Français (Canada) | French (Canada) | `fr-CA` | `fr_CA` | variant of `fr` |
+| `pt-BR` | Português (Brasil) | Portuguese (Brazil) | `pt-BR` | `pt_BR` | blog |
+| `ja` | 日本語 | Japanese | `ja` | `ja` | blog |
+| `zh-Hans` | 简体中文 | Chinese (Simplified) | `zh-Hans` | `zh_CN` | blog |
+| `ru` | Русский | Russian | `ru` | `ru` | blog |
 
-## The rest of the full level
+## The second group
 
 | Code | Name in menus | English name | App Store | Browser extension | Note |
 |---|---|---|---|---|---|
-| `id` | Bahasa Indonesia | Indonesian | `id` | `id` | |
-| `ms` | Bahasa Melayu | Malay | `ms` | `ms` | |
-| `ca` | Català | Catalan | `ca` | `ca` | |
-| `da` | Dansk | Danish | `da` | `da` | |
-| `fil` | Filipino | Filipino | – | `fil` | |
-| `ha` | Hausa | Hausa | – | `ha` | |
-| `hr` | Hrvatski | Croatian | `hr` | `hr` | |
-| `it` | Italiano | Italian | `it` | `it` | |
-| `sw` | Kiswahili | Swahili | – | `sw` | |
-| `lt` | Lietuvių | Lithuanian | – | `lt` | |
-| `hu` | Magyar | Hungarian | `hu` | `hu` | |
-| `pcm` | Naijá | Nigerian Pidgin | – | `pcm` | |
-| `nl` | Nederlands | Dutch | `nl-NL` | `nl` | |
-| `nb` | Norsk bokmål | Norwegian Bokmål | `no` | `nb` | |
-| `pl` | Polski | Polish | `pl` | `pl` | |
-| `pt-PT` | Português (Portugal) | Portuguese (Portugal) | `pt-PT` | `pt_PT` | |
-| `ro` | Română | Romanian | `ro` | `ro` | |
-| `sk` | Slovenčina | Slovak | `sk` | `sk` | |
-| `sl` | Slovenščina | Slovenian | `sl-SI` | `sl` | |
-| `fi` | Suomi | Finnish | `fi` | `fi` | |
-| `sv` | Svenska | Swedish | `sv` | `sv` | |
-| `vi` | Tiếng Việt | Vietnamese | `vi` | `vi` | |
-| `tr` | Türkçe | Turkish | `tr` | `tr` | |
-| `cs` | Čeština | Czech | `cs` | `cs` | |
-| `el` | Ελληνικά | Greek | `el` | `el` | |
-| `ky` | Кыргызча | Kyrgyz | – | `ky` | |
-| `kk` | Қазақша | Kazakh | – | `kk` | |
-| `hy` | Հայերեն | Armenian | – | `hy` | |
+| `id` | Bahasa Indonesia | Indonesian | `id` | `id` |  |
+| `ms` | Bahasa Melayu | Malay | `ms` | `ms` |  |
+| `ca` | Català | Catalan | `ca` | `ca` |  |
+| `da` | Dansk | Danish | `da` | `da` |  |
+| `fil` | Filipino | Filipino | – | `fil` |  |
+| `ha` | Hausa | Hausa | – | `ha` |  |
+| `hr` | Hrvatski | Croatian | `hr` | `hr` |  |
+| `it` | Italiano | Italian | `it` | `it` |  |
+| `sw` | Kiswahili | Swahili | – | `sw` |  |
+| `lt` | Lietuvių | Lithuanian | – | `lt` |  |
+| `hu` | Magyar | Hungarian | `hu` | `hu` |  |
+| `pcm` | Naijá | Nigerian Pidgin | – | `pcm` |  |
+| `nl` | Nederlands | Dutch | `nl-NL` | `nl` |  |
+| `nb` | Norsk bokmål | Norwegian Bokmål | `no` | `nb` |  |
+| `pl` | Polski | Polish | `pl` | `pl` |  |
+| `pt-PT` | Português (Portugal) | Portuguese (Portugal) | `pt-PT` | `pt_PT` |  |
+| `ro` | Română | Romanian | `ro` | `ro` |  |
+| `sk` | Slovenčina | Slovak | `sk` | `sk` |  |
+| `sl` | Slovenščina | Slovenian | `sl-SI` | `sl` |  |
+| `fi` | Suomi | Finnish | `fi` | `fi` |  |
+| `sv` | Svenska | Swedish | `sv` | `sv` |  |
+| `vi` | Tiếng Việt | Vietnamese | `vi` | `vi` |  |
+| `tr` | Türkçe | Turkish | `tr` | `tr` |  |
+| `cs` | Čeština | Czech | `cs` | `cs` |  |
+| `el` | Ελληνικά | Greek | `el` | `el` |  |
+| `ky` | Кыргызча | Kyrgyz | – | `ky` |  |
+| `kk` | Қазақша | Kazakh | – | `kk` |  |
+| `hy` | Հայերեն | Armenian | – | `hy` |  |
 | `he` | עברית | Hebrew | `he` | `he` | right to left |
 | `ur` | اردو | Urdu | `ur-PK` | `ur` | right to left |
 | `ar` | العربية | Arabic | `ar-SA` | `ar` | right to left |
+| `ar-EG` | العربية (مصر) | Arabic (Egypt) | – | `ar_EG` | variant of `ar`, right to left |
 | `pa-Arab` | پنجابی (شاہ مکھی) | Punjabi (Shahmukhi) | – | `pa_Arab` | right to left |
-| `ne` | नेपाली | Nepali | – | `ne` | |
-| `mr` | मराठी | Marathi | `mr-IN` | `mr` | |
-| `hi` | हिन्दी | Hindi | `hi` | `hi` | |
-| `bn` | বাংলা | Bangla | `bn-BD` | `bn` | |
-| `pa` | ਪੰਜਾਬੀ | Punjabi (Gurmukhi) | `pa-IN` | `pa` | |
-| `gu` | ગુજરાતી | Gujarati | `gu-IN` | `gu` | |
-| `or` | ଓଡ଼ିଆ | Odia | `or-IN` | `or` | |
-| `ta` | தமிழ் | Tamil | `ta-IN` | `ta` | |
-| `te` | తెలుగు | Telugu | `te-IN` | `te` | |
-| `kn` | ಕನ್ನಡ | Kannada | `kn-IN` | `kn` | |
-| `ml` | മലയാളം | Malayalam | `ml-IN` | `ml` | |
-| `th` | ไทย | Thai | `th` | `th` | |
-| `ka` | ქართული | Georgian | – | `ka` | |
-| `yue` | 粵語 | Cantonese | – | `yue` | |
-| `zh-Hant` | 繁體中文 | Chinese (Traditional) | `zh-Hant` | `zh_TW` | |
-| `ko` | 한국어 | Korean | `ko` | `ko` | |
+| `ne` | नेपाली | Nepali | – | `ne` |  |
+| `mr` | मराठी | Marathi | `mr-IN` | `mr` |  |
+| `hi` | हिन्दी | Hindi | `hi` | `hi` |  |
+| `bn` | বাংলা | Bangla | `bn-BD` | `bn` |  |
+| `pa` | ਪੰਜਾਬੀ | Punjabi (Gurmukhi) | `pa-IN` | `pa` |  |
+| `gu` | ગુજરાતી | Gujarati | `gu-IN` | `gu` |  |
+| `or` | ଓଡ଼ିଆ | Odia | `or-IN` | `or` |  |
+| `ta` | தமிழ் | Tamil | `ta-IN` | `ta` |  |
+| `te` | తెలుగు | Telugu | `te-IN` | `te` |  |
+| `kn` | ಕನ್ನಡ | Kannada | `kn-IN` | `kn` |  |
+| `ml` | മലയാളം | Malayalam | `ml-IN` | `ml` |  |
+| `th` | ไทย | Thai | `th` | `th` |  |
+| `ka` | ქართული | Georgian | – | `ka` |  |
+| `yue` | 粵語 | Cantonese | – | `yue` |  |
+| `zh-Hant` | 繁體中文 | Chinese (Traditional) | `zh-Hant` | `zh_TW` |  |
+| `ko` | 한국어 | Korean | `ko` | `ko` |  |
 
 A dash means that App Store Connect has no such language for a product page; the app itself can still be translated.
 
 ## Adding or changing a language
 
-1. Add `_blog/words/<code>.json` here and the row in this document, then run `python3 _blog/blog.py build`.
-2. Run `python3 _blog/test_blog.py`: it fails if this document and the site disagree on the codes, the names or the levels.
+1. Add `_blog/words/<code>.json` here and the row in this document, then run `python3 _blog/blog.py build`. A regional variant names its language in `like` and holds only the words that differ.
+2. Run `python3 _blog/test_blog.py`: it fails if this document and the site disagree on the codes, the names or the order.

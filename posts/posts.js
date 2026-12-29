@@ -1,12 +1,12 @@
 (() => {
   const journal = document.querySelector('.journal');
 
-  // A reader who came from a homepage without a blog of its own, such as /ar/, goes back there and not to the English one.
+  // A reader who came from a homepage without a blog of its own, such as /ar/ or /es-MX/, goes back there.
   try {
-    const home = sessionStorage.home;
-    if (home && document.documentElement.lang === 'en') {
+    const [lang, home] = (sessionStorage.home || '').split(' ');
+    if (home && document.documentElement.lang === lang) {
       for (const link of document.querySelectorAll('.site-header a')) {
-        if (link.pathname === '/' && !link.hreflang) link.href = home + link.hash;
+        if (!link.hreflang && !link.pathname.includes('/posts/')) link.href = home + link.hash;
       }
     }
     document.addEventListener('click', event => { if (event.target.closest('a[hreflang]')) delete sessionStorage.home; }, true);

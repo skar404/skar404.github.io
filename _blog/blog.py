@@ -39,9 +39,17 @@ ROOT = HERE.parent
 CHANNEL = 'cod_percolator'
 FIRST = 'en', 'be', 'uk', 'es', 'de', 'fr', 'pt-BR', 'ja', 'zh-Hans', 'ru'   # the order of the menu, see _docs/languages.md
 WORDS = {f.stem: json.loads(f.read_text()) for f in (HERE / 'words').glob('*.json')}
+LIKE = {l: words.pop('like') for l, words in WORDS.items() if 'like' in words}   # a regional variant: only the words that differ
 LANGS = tuple(sorted((l for l in WORDS if 'months' in WORDS[l]), key=lambda l: (FIRST.index(l) if l in FIRST else len(FIRST), WORDS[l]['language'])))
-HOMES = LANGS + tuple(sorted(set(WORDS) - set(LANGS), key=lambda l: WORDS[l]['language']))   # only the homepage and the 404 page
-RTL = 'ar', 'he', 'ur', 'pa-Arab'
+LANGS = tuple(l for l in LANGS if l not in LIKE)
+for l, base in LIKE.items():
+    WORDS[l] = {**WORDS[base], **WORDS[l], 'apps': {**WORDS[base]['apps'], **WORDS[l].get('apps', {})}}
+near = lambda langs: tuple(v for l in langs for v in (l, *sorted((v for v in LIKE if LIKE[v] == l), key=lambda v: WORDS[v]['language'])))
+MAIN = near(LANGS)   # the first group of the menu; the second has only the homepage and the 404 page
+REST = near(sorted(set(WORDS) - set(LANGS) - set(LIKE), key=lambda l: WORDS[l]['language']))
+HOMES = MAIN + REST
+BLOG = {l: l if l in LANGS else LIKE[l] if LIKE.get(l) in LANGS else 'en' for l in HOMES}   # the language of the blog for a homepage
+RTL = 'ar', 'ar-EG', 'he', 'ur', 'pa-Arab'
 NO_HREFLANG = 'fil', 'pcm', 'yue'   # search engines take only two-letter codes there
 UPRIGHT = *RTL, *'ja zh-Hans zh-Hant yue ko hy ka bn hi mr ne gu pa or ta te kn ml th'.split()   # no italics, no tight setting
 LONG = 600     # characters of Russian text: a longer post is an essay
@@ -390,10 +398,11 @@ def more(posts, here, lang='en'):
 # Homepage preview: the newest translated text and the newest other album
 
 def preview(posts, lang='en'):
-    """Two posts. A language without a blog shows them in English."""
+    """Two posts. A language without a blog shows them in English, a regional variant in its language."""
     own, mark = WORDS[lang], ''
-    if lang not in LANGS:
+    if BLOG[lang] == 'en' and lang.split('-')[0] != 'en':
         mark, lang = f'<span lang="{lang}"{" dir=" + chr(34) + "rtl" + chr(34) if lang in RTL else ""}>{own["in_english"]}</span>', 'en'
+    lang = BLOG[lang]
     words = WORDS[lang]
     ready = [p for p in posts if p['text'].get(lang)]
     note = next((p for p in ready if kind(p) != 'album'), None)
@@ -449,7 +458,7 @@ def projects(lang, soon):
         known = p.get('languages', [])
         url = p['url'] + (lang + '/' if lang != 'en' and (known == 'all' or lang in known) else '')
         anchor, inner = (f' id="{a}"' if a else '' for a in [*p.get('anchors', []), '', ''][:2])
-        devices = p['devices'] + (f' · {words["in_english"]}' if p.get('english') and lang != 'en' else '')
+        devices = p['devices'] + (f' · {words["in_english"]}' if p.get('english') and lang.split('-')[0] != 'en' else '')
         links = ''.join(f'<a href="{escape(to)}">{words.get(name, name)}</a>' for name, to in p['links'])
         arrow = '' if soon else '<span class="visit-arrow" aria-hidden="true">↗</span>'
         out += f'''
@@ -468,9 +477,9 @@ def menu(lang, path):
     """The same page in the other languages."""
     item = lambda l: (f'<li><a href="{link(l, path)}" lang="{l}" hreflang="{l}"{" aria-current=" + chr(34) + "page" + chr(34) if l == lang else ""}>'
                       f'<bdi>{WORDS[l]["language"]}</bdi></a></li>')
-    items, name = ''.join(map(item, LANGS)), WORDS[lang]['language']
+    items, name = ''.join(map(item, LANGS if path else MAIN)), WORDS[lang]['language']
     if not path:
-        items += '<li class="rule" aria-hidden="true"></li>' + ''.join(map(item, HOMES[len(LANGS):]))
+        items += '<li class="rule" aria-hidden="true"></li>' + ''.join(map(item, REST))
     return (f'<details class="langs"><summary aria-label="{WORDS[lang]["choose"]}: {name}">{name}</summary>'
             f'<ul{"" if path else " class=" + chr(34) + "many" + chr(34)}>{items}</ul></details>')
 
@@ -483,7 +492,7 @@ def alternates(path):
 def fill(template, lang, path, **more):
     """Put {name} from `more` and {words[name]} from words/ into a template."""
     values = {'lang': lang, 'script': (' dir="rtl"' if lang in RTL else '') + (' class="upright"' if lang in UPRIGHT else ''),
-              'no_blog': str(lang not in LANGS).lower(), 'home': link(lang), 'blog': link(lang if lang in LANGS else 'en', 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
+              'no_blog': str(lang not in LANGS).lower(), 'home': link(lang), 'blog_lang': BLOG[lang], 'blog': link(BLOG[lang], 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
     return re.sub(r'\{words\[(\w+)\]\}|\{([\w./]+)\}', lambda m: WORDS[lang][m[1]] if m[1] else values[m[2]], template)
 
 
@@ -536,7 +545,7 @@ def build(root=ROOT):
                 old.unlink()
     # GitHub Pages has one 404 page for the whole site; it takes the language from the address.
     keys = 'lost_title', 'lost', 'lost_why', 'home', 'projects', 'posts', 'connect', 'photo'
-    data = json.dumps({l: {**{k: WORDS[l][k] for k in keys}, 'rtl': l in RTL, 'upright': l in UPRIGHT, 'blog': l in LANGS} for l in HOMES if l != 'en'}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    data = json.dumps({l: {**{k: WORDS[l][k] for k in keys}, 'rtl': l in RTL, 'upright': l in UPRIGHT, 'blog': BLOG[l]} for l in HOMES if l != 'en'}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     (root / '404.html').write_text(fill(lost, 'en', '', **files, data=data))
     sitemap = root / 'sitemap.xml'
     pages = [link(l) for l in HOMES if l != 'en'] + [link(l, f'posts/{y}') for l in LANGS for y in ['', *(y + '/' for y in older)]]
