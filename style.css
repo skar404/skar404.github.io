@@ -113,6 +113,13 @@ h2, h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 2.5vw, 34px);
 }
+.released { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.group {
+  margin: clamp(44px, 5vw, 64px) 0 18px;
+  font-size: clamp(24px, 2.2vw, 31px);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
 .project { min-width: 0; display: flex; flex-direction: column; }
 .project-link {
   position: relative;
@@ -204,6 +211,15 @@ h2, h3 {
   inset: 0;
   background: repeating-radial-gradient(circle at 20% 4%, transparent 0 17px, #2f6b6b24 18px 19px, transparent 20px 28px);
 }
+/* No app icon yet: the top of a real screen, in a phone. */
+.tablo .art { --tilt: 0deg; background: #ecd6ce; }
+.tablo .art img {
+  align-self: end;
+  width: 56%;
+  border: 4px solid var(--studio-ink);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+}
 .project h3 {
   position: relative;
   margin-top: 15px;
@@ -278,8 +294,13 @@ h2, h3 {
 .contact-list a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-block: 19px 32px; }
 
+@media (min-width: 941px) {
+  .released .project h3 { font-size: clamp(30px, 2.7vw, 36px); }
+  .released .art { aspect-ratio: 1.35; }
+  .released .art img { width: 38%; }
+}
 @media (max-width: 940px) {
-  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .projects, .released { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
 }
 @media (max-width: 850px) {
   .project-footer { align-content: start; min-height: 62px; flex-direction: column; }
@@ -288,12 +309,13 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 @media (max-width: 680px) {
   .site-header { min-height: 62px; }
   .section-title { padding-block: 14px 18px; }
-  .projects { grid-template-columns: 1fr; gap: 38px; }
+  .projects, .released { grid-template-columns: 1fr; gap: 38px; }
   .project-footer { min-height: 0; flex-direction: row; }
   .project p { margin-block: 10px 15px; }
   .project h3 { font-size: 38px; }
   .art { aspect-ratio: 1.85; }
   .art img { width: min(32%, 155px); }
+  .tablo .art img { width: min(56%, 270px); }
   .contact { margin-top: 52px; }
 }
 @media (max-width: 600px) {
@@ -305,6 +327,7 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 @media (prefers-reduced-motion: no-preference) {
   .art img { transition: transform .2s ease-out; }
   .project-link:hover .art img { transform: rotate(0) scale(1.025); }
+  .tablo .project-link:hover .art img { transform: translateY(4px); }
 }
 
 /* Posts preview; the markup comes from _blog/blog.py. */
@@ -325,7 +348,7 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
   --gap: clamp(10px, 1vw, 14px);
   overflow-wrap: anywhere;
 }
-.latest + section { margin-top: clamp(64px, 8vw, 104px); }
+#projects + .latest { margin-top: clamp(64px, 8vw, 104px); }
 .latest a {
   display: inline-flex;
   align-items: center;
@@ -435,7 +458,7 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 }
 @media (max-width: 680px) {
   .latest { --label: 12px/1.5 var(--studio-mono); }
-  .latest + section { margin-top: 52px; }
+  #projects + .latest { margin-top: 52px; }
   .latest .mast { padding-block: 9px 14px; }
   .latest .all { font-size: 15px; gap: 8px; }
   .latest .byline { font-size: 12px; gap: 4px 12px; }
