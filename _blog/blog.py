@@ -4,13 +4,15 @@
   python3 _blog/blog.py add 1350   take one post from the Telegram channel, then build
   python3 _blog/blog.py show 1336 8   show 8 frames of that post in the feed, then build
   python3 _blog/blog.py build      rebuild the pages after editing posts.json
+  python3 _blog/edit.py            choose the frames of every post in the browser
 
 Posts live in posts.json, newest first. Text is plain: a blank line starts a paragraph,
 **bold**, ~~struck~~, `code`, ``` on its own line around a block of code
 and [name](https://…) are the only markup. A post without a translation
 is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post;
 `name` is only the caption of its photos in the viewer. `cover` lists the frames to show first; without it, frames go in order.
-The feed shows as many frames of an album as fit without turning into thumbnails, `show` sets the number by hand; the whole series opens on click.
+The feed shows as many frames of an album as fit without turning into thumbnails, `show` sets the number by hand,
+`rows` such as [2, 3] also sets how they stand; settings.json holds the rules for all the other albums; the whole series opens on click.
 The newest two years are at /posts/, every older year has its own page, /posts/2024/.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
@@ -23,7 +25,7 @@ import sys
 import urllib.request
 from html import escape
 from html.parser import HTMLParser
-from itertools import combinations
+from itertools import accumulate, combinations
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -38,7 +40,10 @@ MONTHS = {
 LONG = 600     # characters of Russian text: a longer post is an essay
 LEAD = 170     # a first paragraph up to this length opens the post in large type
 CAPTION = 90   # an album with text up to this length is captioned, not narrated
-FRAMES = 6     # at most so many frames of an album in the feed, unless the post has its own `show`
+# For albums without their own `show` or `rows`: the most frames in the feed, how large they are (more is larger).
+# `phone` is how many frames may stand side by side on a phone, in every album.
+DEFAULTS = {'frames': 6, 'size': 1, 'phone': 2}
+SETTINGS = dict(DEFAULTS)
 HOME = 5       # frames of the album on the homepage
 STACK = ('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
          '<rect x="5.5" y="2.5" width="12" height="12" rx="2"/><path d="M2 6v9.5A2.5 2.5 0 0 0 4.5 18H14"/></svg>')
@@ -202,7 +207,9 @@ LARGE = {'essay': (3, .28, 3.05, 1.5), 'brief': (2, .28, 3.05, .98), 'story': (2
 def large(photos, place):
     """The most frames, in order, that stay large in this place, broken into even rows."""
     count, share, widest, height = LARGE[place]
-    for n in range(min(len(photos), FRAMES), 1, -1):
+    size = SETTINGS['size']
+    share, widest, height = share * size, widest / size, height * max(1, size)
+    for n in range(min(len(photos), SETTINGS['frames']), 1, -1):
         good = []
         for cuts in (c for k in range(count) for c in combinations(range(1, n), k)):
             layout = [photos[a:b] for a, b in zip((0, *cuts), (*cuts, n))]
@@ -212,13 +219,17 @@ def large(photos, place):
                 good.append((max(sums) - min(sums), cuts, layout))
         if good:
             return min(good, key=lambda g: g[:2])[2]
-    return split(photos[:3], *PLACES[place])
+    return split(photos[:min(3, SETTINGS['frames'])], *PLACES[place])
 
 
 def gallery(post, place):
     """The first frames in rows; the rest wait in a template for the viewer."""
     ph = covered(post)
-    layout = split(ph[:post['show']], *PLACES[place]) if post.get('show') else large(ph, place)
+    if post.get('rows'):
+        ends = list(accumulate(post['rows']))
+        layout = [ph[a:b] for a, b in zip([0, *ends], ends)]
+    else:
+        layout = split(ph[:post['show']], *PLACES[place]) if post.get('show') else large(ph, place)
     shown = sum(layout, [])
 
     def frame(p):
@@ -396,7 +407,8 @@ def version(path):
 def build(root=ROOT):
     posts = json.loads((HERE / 'posts.json').read_text())
     posts.sort(key=lambda p: (p['date'], p['id']), reverse=True)
-    page = (HERE / 'page.html').read_text()
+    SETTINGS.update(DEFAULTS, **json.loads((HERE / 'settings.json').read_text()))
+    page = (HERE / 'page.html').read_text().replace('{phone}', str(SETTINGS['phone']))
     ids = {p['id'] for p in posts}
     for p in posts:
         if p.get('reply') not in ids:
@@ -549,6 +561,7 @@ def show(number, count):
     if not 1 <= count <= total:
         sys.exit(f'post {number}: choose from 1 to {total}')
     post['show'] = count
+    post.pop('rows', None)
     source.write_text(json.dumps(posts, ensure_ascii=False, indent=1) + '\n')
     build()
 

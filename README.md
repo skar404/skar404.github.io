@@ -54,3 +54,9 @@ An album shows up to six frames in the feed, as many as stay large, and the whol
 ```sh
 python3 _blog/blog.py show 1336 8
 ```
+
+To choose the frames, their order and rows in the browser, and the rules for all albums (`_blog/settings.json`), run the editor and open the address it prints. It works only on this computer and is not part of the site:
+
+```sh
+python3 _blog/edit.py
+```

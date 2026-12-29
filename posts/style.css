@@ -257,8 +257,8 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     .caption { align-items: start; margin-top: 6px; gap: 7px; }
     .caption > div { padding-top: 13px; }
     .count { gap: 5px; }
-    /* Two frames across at most: a third would be a thumbnail. */
-    .part > :nth-child(n+3) { display: none; }
+    /* So many frames across at most: one more would be a thumbnail. */
+    [data-phone="1"] .part > :nth-child(n+2), [data-phone="2"] .part > :nth-child(n+3) { display: none; }
     .journal .series { --h: 205px; }
     .journal .series::after { content: none; }
     .gallery { max-width: none; }

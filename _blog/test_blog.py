@@ -5,11 +5,15 @@ import re
 import unittest
 
 import blog
+import edit
 
 POSTS = json.loads((blog.HERE / 'posts.json').read_text())
 
 
 class Blog(unittest.TestCase):
+    def setUp(self):
+        blog.SETTINGS.update(blog.DEFAULTS)
+
     def test_any_order_keeps_every_post_and_photo_once(self):
         for seed in range(40):
             posts = random.Random(seed).sample(POSTS, len(POSTS))
@@ -46,6 +50,7 @@ class Blog(unittest.TestCase):
 
     def test_any_number_of_frames(self):
         for album in (p for p in POSTS if len(p.get('photos', [])) > 1):
+            album = {k: v for k, v in album.items() if k != 'rows'}
             total = len(album['photos'])
             for place in blog.PLACES:
                 for n in range(1, total + 1):
@@ -61,6 +66,32 @@ class Blog(unittest.TestCase):
         for place, shape, want in (('story', (67,) * 5, [3]), ('story', (67, 150, 150, 67, 150, 67), [2, 2]), ('story', (133,) * 9, [2, 2]),
                                    ('full', (67,) * 10, [5]), ('full', (67, 150, 150, 67, 150, 67), [3, 3]), ('story', (67, 67), [2])):
             self.assertEqual([len(row) for row in blog.large(photos(*shape), place)], want, (place, shape))
+
+    def test_rows_and_settings(self):
+        photos = [{'file': f'{i}.webp', 'w': 67, 'h': 100} for i in range(8)]
+        post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': ''}, 'photos': photos}
+        html = blog.gallery({**post, 'rows': [1, 3], 'cover': [5]}, 'full')
+        self.assertEqual([row.count('class="frame"') for row in html.split('class="row"')[1:]], [1, 3])
+        self.assertEqual(re.findall(r'data-frame="(\d)', html), list('51234678'))
+        blog.SETTINGS.update(frames=3)
+        self.assertEqual(blog.gallery(post, 'full').count('class="frame"'), 3)
+        blog.SETTINGS.update(frames=8, size=.6)
+        self.assertGreater(blog.gallery(post, 'full').count('class="frame"'), 5)
+
+    def test_editor_accepts_only_frames_of_the_post(self):
+        posts = [{'id': 9, 'photos': [{}] * 5, 'show': 2}]
+        edit.change(posts, {'id': 9, 'cover': [3, 1], 'rows': [1, 1]})
+        self.assertEqual(posts[0], {'id': 9, 'photos': [{}] * 5, 'cover': [3, 1], 'rows': [1, 1]})
+        edit.change(posts, {'id': 9})
+        self.assertEqual(posts[0], {'id': 9, 'photos': [{}] * 5})
+        for bad in ({'id': 8}, {'id': 9, 'show': 6}, {'id': 9, 'show': 0}, {'id': 9, 'show': True}, {'id': 9, 'rows': [3, 3]}, {'id': 9, 'rows': []},
+                    {'id': 9, 'cover': [1, 1]}, {'id': 9, 'cover': [6]}, {'id': 9, 'cover': 'x'}, {'id': 9, 'text': 'x'}):
+            with self.assertRaises(ValueError, msg=bad):
+                edit.change(posts, bad)
+        self.assertEqual(edit.settings({'frames': 4, 'size': 1.2, 'phone': 1}), {'frames': 4, 'size': 1.2, 'phone': 1})
+        for bad in ({}, {'frames': 0, 'size': 1, 'phone': 1}, {'frames': 4, 'size': 9, 'phone': 1}, {'frames': 4, 'size': 1, 'phone': '1'}):
+            with self.assertRaises(ValueError, msg=bad):
+                edit.settings(bad)
 
     def test_title_heads_the_post_everywhere(self):
         post = {'id': 9, 'date': '2027-01-02', 'title': {'ru': 'Имя', 'en': 'A <b>'}, 'text': {'ru': 'Привет', 'en': 'Hello'}}
