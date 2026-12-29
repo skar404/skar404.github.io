@@ -1,12 +1,22 @@
 (() => {
   const journal = document.querySelector('.journal');
-  const entries = [...journal.querySelectorAll('article')];
-  const buttons = journal.querySelectorAll('[data-lang]');
   const translate = (en, es, ru) => ({en, es, ru})[journal.lang];
+
+  // Everything outside the stylesheet's reach that depends on the language.
+  function label(part) {
+    for (const button of part.querySelectorAll('[data-lang]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.lang === journal.lang));
+    }
+    for (const credit of part.querySelectorAll('.translation p')) {
+      credit.textContent = journal.lang === 'ru' ? 'Original in Russian' : 'Machine-translated from Russian';
+    }
+    for (const img of part.querySelectorAll('article img')) img.alt = img.dataset[journal.lang];
+  }
 
   // Preserve the current post even when the translations above it reflow.
   function setLanguage(language) {
     if (journal.lang === language) return;
+    const entries = [...journal.querySelectorAll('article')];
     const y = innerHeight * .32;
     const reading = entries.filter(entry => entry.getBoundingClientRect().top <= y);
     const entry = reading[reading.length - 1] || entries[0];
@@ -15,21 +25,12 @@
     const anchor = rect.top + fraction * rect.height;
     const atStart = scrollY === 0;
     journal.lang = language;
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.lang === language));
-    }
-    for (const credit of journal.querySelectorAll('.translation p')) {
-      credit.textContent = language === 'ru' ? 'Original in Russian' : 'Machine-translated from Russian';
-    }
-    for (const img of journal.querySelectorAll('img')) img.alt = img.dataset[language];
+    label(journal);
     if (!atStart) {
       const next = entry.getBoundingClientRect();
       window.scrollBy(0, next.top + fraction * next.height - anchor);
     }
   }
-  for (const group of journal.querySelectorAll('.languages')) group.hidden = false;
-  for (const button of buttons) button.onclick = () => setLanguage(button.dataset.lang);
-
   const dialog = journal.querySelector('dialog');
   const series = dialog.querySelector('.series');
   const stage = dialog.querySelector('.stage');
@@ -59,38 +60,45 @@
     series.children[number].focus({preventScroll: true});
     series.children[number].scrollIntoView({block: 'center'});
   }
-  for (const album of journal.querySelectorAll('[data-total]')) {
-    const photos = [...album.querySelectorAll('img'), ...album.querySelector('template').content.querySelectorAll('img')];
-    photos.sort((a,b) => a.dataset.frame - b.dataset.frame);
-    for (const button of album.querySelectorAll('button')) {
-      button.disabled = false;
-      button.onclick = () => {
-        trigger = button;
-        frames = photos;
-        dialog.querySelector('h3').textContent = album.dataset[journal.lang];
-        dialog.querySelector('form button').ariaLabel = translate('Close','Cerrar','Закрыть');
-        previous.ariaLabel = translate('Previous photo','Foto anterior','Предыдущее фото');
-        next.ariaLabel = translate('Next photo','Foto siguiente','Следующее фото');
-        back.lastElementChild.textContent = translate('All photos','Todas las fotos','Все фото');
-        series.replaceChildren(...photos.map((photo, i) => {
-          const frame = document.createElement('button');
-          const img = photo.cloneNode();
-          img.alt = img.dataset[journal.lang];
-          img.loading = 'eager';
-          frame.type = 'button';
-          frame.className = 'frame';
-          frame.style.setProperty('--r', photo.getAttribute('width') / photo.getAttribute('height'));
-          frame.append(img);
-          frame.onclick = () => { show(i); next.focus(); };
-          return frame;
-        }));
-        const number = Number(button.querySelector('img')?.dataset.frame || 1) - 1;
-        if (photos.length === 1) show(0);
-        dialog.showModal();
-        if (photos.length > 1) showSeries(number);
-      };
+  // Make a year work: at the start for the whole page, then for each year that is added.
+  function activate(part) {
+    for (const group of part.querySelectorAll('.languages')) group.hidden = false;
+    for (const button of part.querySelectorAll('[data-lang]')) button.onclick = () => setLanguage(button.dataset.lang);
+    for (const album of part.querySelectorAll('[data-total]')) {
+      const photos = [...album.querySelectorAll('img'), ...album.querySelector('template').content.querySelectorAll('img')];
+      photos.sort((a,b) => a.dataset.frame - b.dataset.frame);
+      for (const button of album.querySelectorAll('button')) {
+        button.disabled = false;
+        button.onclick = () => {
+          trigger = button;
+          frames = photos;
+          dialog.querySelector('h3').textContent = album.dataset[journal.lang];
+          dialog.querySelector('form button').ariaLabel = translate('Close','Cerrar','Закрыть');
+          previous.ariaLabel = translate('Previous photo','Foto anterior','Предыдущее фото');
+          next.ariaLabel = translate('Next photo','Foto siguiente','Следующее фото');
+          back.lastElementChild.textContent = translate('All photos','Todas las fotos','Все фото');
+          series.replaceChildren(...photos.map((photo, i) => {
+            const frame = document.createElement('button');
+            const img = photo.cloneNode();
+            img.alt = img.dataset[journal.lang];
+            img.loading = 'eager';
+            frame.type = 'button';
+            frame.className = 'frame';
+            frame.style.setProperty('--r', photo.getAttribute('width') / photo.getAttribute('height'));
+            frame.append(img);
+            frame.onclick = () => { show(i); next.focus(); };
+            return frame;
+          }));
+          const number = Number(button.querySelector('img')?.dataset.frame || 1) - 1;
+          if (photos.length === 1) show(0);
+          dialog.showModal();
+          if (photos.length > 1) showSeries(number);
+        };
+      }
     }
   }
+  activate(journal);
+
   back.onclick = () => showSeries(index);
   previous.onclick = () => show(index - 1);
   next.onclick = () => show(index + 1);
@@ -117,4 +125,33 @@
     series.replaceChildren();
     trigger.focus({preventScroll: true});
   };
+
+  // Older years join the page before the reader gets to its end. If one fails to load, its link stays.
+  const near = new IntersectionObserver(async ([link]) => {
+    if (!link.isIntersecting) return;
+    const more = link.target;
+    near.unobserve(more);
+    more.setAttribute('aria-busy', 'true');
+    try {
+      const answer = await fetch(more.href);
+      if (!answer.ok) throw new Error(answer.status);
+      const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
+      const next = page.querySelector('.more');
+      for (const year of page.querySelectorAll('.year')) {
+        more.before(year);
+        activate(year);
+        label(year);
+      }
+      if (next) {
+        more.replaceWith(next);
+        near.observe(next);
+      } else {
+        more.remove();
+      }
+    } catch {
+      more.removeAttribute('aria-busy');
+    }
+  }, {rootMargin: '0px 0px 1800px'});
+  const more = journal.querySelector('[data-next]');
+  if (more) near.observe(more);
 })();

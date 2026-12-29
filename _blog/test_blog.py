@@ -113,6 +113,12 @@ class Blog(unittest.TestCase):
         self.assertEqual([blog.address(p, posts) for p in posts], ['/posts/#post-2026', '/posts/#post-2025', '/posts/2024/#post-2024'])
         self.assertEqual(blog.years_nav(posts, ['2024']), '<a href="/posts/#year-2026">2026</a><a href="/posts/#year-2025">2025</a><a href="/posts/2024/" aria-current="true">2024</a>'.replace('/posts/2024/', '#year-2024'))
 
+    def test_each_page_leads_to_the_next_year(self):
+        posts = [{'id': y, 'date': f'{y}-01-01', 'text': {'ru': 'x'}} for y in (2026, 2025, 2023, 2020)]
+        self.assertIn('class="more" href="/posts/2023/" data-next>', blog.more(posts, ['2026', '2025']))
+        self.assertIn('href="/posts/2020/"', blog.more(posts, ['2023']))
+        self.assertEqual(blog.more(posts, ['2020']), '')
+
     def test_album_without_words(self):
         post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': ''}, 'photos': [{'file': 'a.webp', 'w': 3, 'h': 2}] * 2}
         self.assertIn('2 photos', blog.feed([post]))

@@ -13,7 +13,8 @@ is shown in Russian. `title`, in the same languages as `text`, puts a heading ab
 `name` is only the caption of its photos in the viewer. `cover` lists the frames to show first; without it, frames go in order.
 The feed shows as many frames of an album as fit without turning into thumbnails, `show` sets the number by hand,
 `rows` such as [2, 3] also sets how they stand; settings.json holds the rules for all the other albums; the whole series opens on click.
-The newest two years are at /posts/, every older year has its own page, /posts/2024/.
+The newest two years are at /posts/, every older year has its own page, /posts/2024/;
+posts.js adds the next year to the end of the page while the reader scrolls.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
 import hashlib
@@ -347,6 +348,15 @@ def years_nav(posts, here):
     return out
 
 
+def more(posts, here):
+    """The link to the next older year; posts.js follows it by itself."""
+    older = [y for y in sorted({p['date'][:4] for p in posts}, reverse=True) if y < min(here)]
+    if not older:
+        return ''
+    words = editions(lambda l: {'en': 'Older posts', 'es': 'Entradas anteriores', 'ru': 'Раньше'}[l])
+    return f'<a class="more" href="/posts/{older[0]}/" data-next><span>{words}, {older[0]}</span></a>'
+
+
 # Homepage preview: the newest translated text and the newest other album
 
 def preview(posts):
@@ -422,7 +432,7 @@ def build(root=ROOT):
         (root / 'posts' / path).mkdir(exist_ok=True)
         (root / 'posts' / path / 'index.html').write_text(
             page.replace('{stack}', STACK).replace('{path}', path).replace('{title}', f'Posts, {years[0]}' if path else 'Posts')
-            .replace('{years}', years_nav(posts, years)).replace('{posts}', blog(posts, years)))
+            .replace('{years}', years_nav(posts, years)).replace('{more}', more(posts, years)).replace('{posts}', blog(posts, years)))
     for old in (root / 'posts').glob('20[0-9][0-9]/index.html'):
         if old.parent.name not in older:
             old.unlink()

@@ -40,7 +40,7 @@ The blog at `malina.page/posts/` and its preview on the homepage are generated f
 python3 _blog/blog.py add 1350
 ```
 
-The two newest years are on `/posts/`, each older year has its own page such as `/posts/2024/`; the build also updates their links in `sitemap.xml`.
+The two newest years are on `/posts/`, each older year has its own page such as `/posts/2024/`, and scrolling to the end of a page adds the next year to it; the build also updates their links in `sitemap.xml`.
 
 The post appears in Russian. Add `en` and `es` next to `ru` in `_blog/posts.json`, a `title` in the same languages if the post needs a heading, and rebuild:
 

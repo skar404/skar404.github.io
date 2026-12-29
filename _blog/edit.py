@@ -89,6 +89,7 @@ class Handler(SimpleHTTPRequestHandler):
                          'posts': {p['id']: {k: p[k] for k in ('show', 'rows', 'cover') if k in p} for p in json.loads(POSTS.read_text())}}
                 html = page.read_text()
             data = json.dumps(state).replace('<', '\\u003c')
+            html = html.replace(' data-next>', '>')   # one year at a time: the page reloads after each change
             return self.reply(200, html.replace('</body>', f'<script type="application/json" id="edit-state">{data}</script><script src="/__edit.js" defer></script></body>'), 'text/html')
         super().do_GET()
 
