@@ -191,6 +191,13 @@
     <footer><bdi dir="ltr">© 2026 Denis Malin</bdi></footer>
   </div>
   <script>
+    // A language without a blog leads to the English one; posts/posts.js needs to know the way back.
+    (() => {
+      try {
+        if (true) sessionStorage.home = location.pathname;
+        else delete sessionStorage.home;
+      } catch {}
+    })();
     // The menu of languages closes on Escape and on a click outside, as in posts/posts.js.
     (() => {
       const menu = document.querySelector('.langs');

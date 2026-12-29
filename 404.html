@@ -60,6 +60,11 @@
         if (words.blog || a.pathname !== '/posts/') a.href = '/' + code + a.getAttribute('href');
       }
       document.querySelector('.lost img').alt = words.photo;
+      // The way back from the English blog, as on the homepage.
+      try {
+        if (!words.blog) sessionStorage.home = '/' + code + '/';
+        else delete sessionStorage.home;
+      } catch {}
     })();
   </script>
 </body>

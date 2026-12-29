@@ -1,6 +1,17 @@
 (() => {
   const journal = document.querySelector('.journal');
 
+  // A reader who came from a homepage without a blog of its own, such as /ar/, goes back there and not to the English one.
+  try {
+    const home = sessionStorage.home;
+    if (home && document.documentElement.lang === 'en') {
+      for (const link of document.querySelectorAll('.site-header a')) {
+        if (link.pathname === '/' && !link.hreflang) link.href = home + link.hash;
+      }
+    }
+    document.addEventListener('click', event => { if (event.target.closest('a[hreflang]')) delete sessionStorage.home; }, true);
+  } catch {}
+
   // Another language opens at the post being read, on the page of its year.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[hreflang]');

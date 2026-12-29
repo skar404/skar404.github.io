@@ -483,7 +483,7 @@ def alternates(path):
 def fill(template, lang, path, **more):
     """Put {name} from `more` and {words[name]} from words/ into a template."""
     values = {'lang': lang, 'script': (' dir="rtl"' if lang in RTL else '') + (' class="upright"' if lang in UPRIGHT else ''),
-              'home': link(lang), 'blog': link(lang if lang in LANGS else 'en', 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
+              'no_blog': str(lang not in LANGS).lower(), 'home': link(lang), 'blog': link(lang if lang in LANGS else 'en', 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
     return re.sub(r'\{words\[(\w+)\]\}|\{([\w./]+)\}', lambda m: WORDS[lang][m[1]] if m[1] else values[m[2]], template)
 
 
