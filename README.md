@@ -41,6 +41,8 @@ The homepage and `404.html` are generated in every language of `_blog/words/`, t
 - `words/de.json`: the words of the interface and the descriptions of the projects in one language; a new file adds a language, and without the words of the blog, such as `months`, only its homepage and 404 page
 - `posts.json`: the posts
 
+The languages, their codes, names and order are the same for all products: see [_docs/languages.md](_docs/languages.md).
+
 ```sh
 python3 _blog/blog.py build
 python3 _blog/test_blog.py

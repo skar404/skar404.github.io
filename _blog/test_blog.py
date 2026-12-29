@@ -3,6 +3,7 @@ import json
 import random
 import re
 import unittest
+from pathlib import Path
 
 import blog
 import edit
@@ -162,12 +163,20 @@ class Languages(unittest.TestCase):
         inner = set(re.findall(r'href="(/[^"#]*)', html))
         self.assertEqual({h for h in inner if not h.startswith('/pt-BR/')}, {'/ru/posts/'})   # the original
 
+    def test_the_list_of_languages_in_the_docs_is_the_one_of_the_site(self):
+        text = (Path(__file__).parent.parent / '_docs/languages.md').read_text()
+        core, rest = text.split('## Core level')[1].split('## Adding')[0].split('## The rest')
+        rows = [re.findall(r'^\| `([^`]+)` \| ([^|]+) \|.*\|(.*)\|$', part, re.M) for part in (core, rest)]
+        for langs, part in zip((blog.LANGS, blog.HOMES[len(blog.LANGS):]), rows):
+            self.assertEqual([(l, blog.WORDS[l]['language'], l in blog.RTL) for l in langs], [(l, name, 'right to left' in note) for l, name, note in part])
+
     def test_a_language_without_a_blog_leads_to_the_english_one(self):
         self.assertEqual(blog.fill('<html lang="{lang}"{script}>{blog}', 'ar', ''), '<html lang="ar" dir="rtl" class="upright">/posts/')
         html = blog.preview(POSTS, 'ar')
         self.assertIn(blog.WORDS['ar']['all_posts'], html)
         self.assertIn('lang="en" dir="ltr"', html)
         self.assertEqual({h.split('#')[0] for h in re.findall(r'href="([^"]*)', html)}, {'/posts/'})
+        self.assertNotIn('hreflang="yue"', blog.alternates(''))
         self.assertEqual(blog.menu('ar', '').count('hreflang='), len(blog.HOMES))
         self.assertEqual(blog.menu('de', 'posts/').count('hreflang='), len(blog.LANGS))
 

@@ -37,11 +37,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CHANNEL = 'cod_percolator'
-FIRST = 'en', 'be', 'uk', 'es', 'ru'   # the order of the language menu; the others follow by name
+FIRST = 'en', 'be', 'uk', 'es', 'de', 'fr', 'pt-BR', 'ja', 'zh-Hans', 'ru'   # the order of the menu, see _docs/languages.md
 WORDS = {f.stem: json.loads(f.read_text()) for f in (HERE / 'words').glob('*.json')}
 LANGS = tuple(sorted((l for l in WORDS if 'months' in WORDS[l]), key=lambda l: (FIRST.index(l) if l in FIRST else len(FIRST), WORDS[l]['language'])))
 HOMES = LANGS + tuple(sorted(set(WORDS) - set(LANGS), key=lambda l: WORDS[l]['language']))   # only the homepage and the 404 page
 RTL = 'ar', 'he', 'ur', 'pa-Arab'
+NO_HREFLANG = 'fil', 'pcm', 'yue'   # search engines take only two-letter codes there
 UPRIGHT = *RTL, *'ja zh-Hans zh-Hant yue ko hy ka bn hi mr ne gu pa or ta te kn ml th'.split()   # no italics, no tight setting
 LONG = 600     # characters of Russian text: a longer post is an essay
 LEAD = 170     # a first paragraph up to this length opens the post in large type
@@ -476,7 +477,7 @@ def menu(lang, path):
 
 def alternates(path):
     return '\n  '.join(f'<link rel="alternate" hreflang="{code}" href="https://malina.page{link(l, path)}">'
-                       for code, l in [*((l, l) for l in (LANGS if path else HOMES)), ('x-default', 'en')])
+                       for code, l in [*((l, l) for l in (LANGS if path else HOMES) if l not in NO_HREFLANG), ('x-default', 'en')])
 
 
 def fill(template, lang, path, **more):

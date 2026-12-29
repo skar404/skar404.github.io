@@ -58,5 +58,17 @@
     </main>
     <footer><bdi dir="ltr">© 2026 Denis Malin</bdi></footer>
   </div>
+  <script>
+    // The menu of languages closes on Escape and on a click outside, as in posts/posts.js.
+    (() => {
+      const menu = document.querySelector('.langs');
+      document.addEventListener('click', event => { if (!menu.contains(event.target)) menu.open = false; });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menu.firstElementChild.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
