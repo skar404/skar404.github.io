@@ -44,11 +44,13 @@
           <div class="reader">
             <div class="bar">
               <h3 id="album-title"></h3>
+              <button type="button" class="back" hidden>{stack}<span></span></button>
               <form method="dialog">
         <button aria-label="Close album"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></form>
             </div>
-            <div class="stage"></div>
-            <div class="bar controls">
+            <div class="series"></div>
+            <div class="stage" hidden></div>
+            <div class="bar controls" hidden>
               <button type="button" aria-label="Previous photo">←</button>
               <span role="status"></span>
               <button type="button" aria-label="Next photo">→</button>

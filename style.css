@@ -392,17 +392,15 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 }
 
 .latest .album { container-type: inline-size; display: block; align-self: start; font: var(--label); }
-.latest .prints {
-  display: flex;
-  align-items: center;
-  gap: var(--gap);
-}
-.latest .prints img {
-  display: block;
-  flex: var(--r) 1 0;
-  min-width: 0;
-  height: auto;
-  border-radius: 8px;
+/* Rows of frames, equal in height. --r is width / height, summed for a part; --n is the gaps inside it. */
+.rows { display: flex; flex-direction: column; gap: var(--gap); }
+.row, .part { display: flex; gap: var(--gap); min-width: 0; }
+.part { flex: var(--r) 1 calc(var(--n) * var(--gap)); }
+.part > * { flex: var(--r) 1 0; min-width: 0; }
+.rows img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); border-radius: 8px; }
+@media (max-width: 680px) {
+  .row { flex-direction: column; }
+  .part { flex: none; }
 }
 
 .latest .caption {
@@ -441,19 +439,6 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
   .latest .mast { padding-block: 9px 14px; }
   .latest .all { font-size: 15px; gap: 8px; }
   .latest .byline { font-size: 12px; gap: 4px 12px; }
-}
-/* A wide strip shows a pair. In narrow columns two landscapes stack beside the portrait. */
-@container (min-width: 531px) {
-  .latest .trio img:nth-child(3) { display: none; }
-}
-@container (width < 531px) {
-  .latest .trio {
-    display: grid;
-    align-items: start;
-    grid-template-columns: calc(((100% - var(--gap)) * var(--k) + var(--gap)) / var(--b)) minmax(0, 1fr);
-  }
-  .latest .trio img { width: 100%; }
-  .latest .trio img:nth-child(2) { grid-area: 1/1/3/2; }
 }
 @container (max-width: 390px) {
   .latest .caption { display: grid; grid-template-columns: 1fr auto; margin-top: 10px; }

@@ -46,3 +46,9 @@ The post appears in Russian. Add `en` and `es` next to `ru` in `_blog/posts.json
 python3 _blog/blog.py build
 python3 _blog/test_blog.py
 ```
+
+An album shows six frames in the feed, and the whole series opens on click. To show eight frames of post 1336 (stored as `show` in `_blog/posts.json`):
+
+```sh
+python3 _blog/blog.py show 1336 8
+```

@@ -2,15 +2,19 @@
 """The blog at malina.page/posts/ and its preview on the homepage.
 
   python3 _blog/blog.py add 1350   take one post from the Telegram channel, then build
+  python3 _blog/blog.py show 1336 8   show 8 frames of that post in the feed, then build
   python3 _blog/blog.py build      rebuild the pages after editing posts.json
 
 Posts live in posts.json, newest first. Text is plain: a blank line starts a paragraph,
 **bold** and [name](https://…) are the only markup. A post without a translation
-is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post. `cover` lists the frames to show first; without it, frames go in order.
+is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post;
+`name` is only the caption of its photos in the viewer. `cover` lists the frames to show first; without it, frames go in order.
+`show` is how many frames the feed shows, FRAMES by default; the whole series opens on click.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
 import hashlib
 import json
+import math
 import re
 import subprocess
 import sys
@@ -31,6 +35,8 @@ MONTHS = {
 LONG = 600     # characters of Russian text: a longer post is an essay
 LEAD = 170     # a first paragraph up to this length opens the post in large type
 CAPTION = 90   # an album with text up to this length is captioned, not narrated
+FRAMES = 6     # frames of an album in the feed, unless the post has its own `show`
+HOME = 5       # frames of the album on the homepage
 STACK = ('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
          '<rect x="5.5" y="2.5" width="12" height="12" rx="2"/><path d="M2 6v9.5A2.5 2.5 0 0 0 4.5 18H14"/></svg>')
 
@@ -139,60 +145,52 @@ def img(post, p):
             f'alt="{escape(alt(post, p, "en"))}" {alts}>')
 
 
+def split(photos, first, rest, share=0):
+    """Break photos into rows, in order. A row's height is its width over the sum of ratios,
+    so each sum should be near its target: `first` for the opening row, `rest` for the others.
+    A frame narrower than `share` of its row is avoided."""
+    def cost(row, target):
+        total = sum(map(ratio, row))
+        return math.log(total / target) ** 2 + (min(map(ratio, row)) < share * total)
+
+    best = [(0, [])]
+    for end in range(1, len(photos) + 1):
+        best.append(min((
+            (best[at][0] + cost(photos[at:end], rest if at else first),
+             best[at][1] + [photos[at:end]]) for at in range(end)), key=lambda b: b[0]))
+    return best[-1][1]
+
+
+def rows(photos, frame, first, rest):
+    """Rows of equal height at any number of frames. On a phone each part of a row becomes a row."""
+    out = ''
+    for row in split(photos, first, rest):
+        parts = ''.join(f'<span class="part" style="--r:{sum(map(ratio, part)):.4f};--n:{len(part) - 1}">{"".join(map(frame, part))}</span>'
+                        for part in split(row, 2.2, 2.2, .25))
+        out += f'<span class="row">{parts}</span>'
+    return f'<span class="rows">{out}</span>'
+
+
+# Row targets by the width of the place: a column beside an essay, beside a short text, the full page.
+PLACES = {'essay': (1.5, 2.4), 'brief': (3, 4.2), 'story': (2.3, 3.4), 'full': (3.4, 4.4)}
+
+
 def gallery(post, place):
-    """Visible frames as rows of equal height or one frame beside two; the rest wait in a template."""
-    ph, used = covered(post), set()
+    """The first frames in rows; the rest wait in a template for the viewer."""
+    ph = covered(post)
+    shown = ph[:post.get('show', FRAMES)]
 
-    def frame(p, extra=''):
-        used.add(p['n'])
-        return (f'<button type="button" class="frame{" wide" if wide(p) else ""}{extra}" style="--r:{ratio(p):.4f}" '
-                f'aria-haspopup="dialog" disabled>{img(post, p)}</button>')
+    def frame(p):
+        return f'<button type="button" class="frame" style="--r:{ratio(p):.4f}" aria-haspopup="dialog" disabled>{img(post, p)}</button>'
 
-    def duo(a, b, c, cls=''):
-        k = 1 / ratio(b) + 1 / ratio(c)
-        return (f'<div class="duo{cls}" style="--k:{k:.4f};--b:{1 / ratio(a) + k:.4f}">{frame(a)}'
-                f'<div class="stack">{frame(b)}{frame(c)}</div></div>')
-
-    def row(photos, cls=''):
-        out = ''.join(map(frame, photos))
-        # On a phone a wide frame takes the full width; two more must follow it, not one.
-        spare = [p for p in ph if p['n'] not in used]
-        if len(photos) == 2 and wide(photos[0]) and spare:
-            out += frame(spare[0], ' extra')
-        return f'<div class="row{cls}">{out}</div>'
-
-    def fill(target, most):
-        out = []
-        for p in ph:
-            if len(out) == most or sum(map(ratio, out)) >= target:
-                break
-            out.append(p)
-        return out
-
-    w, t, cls, cap = [p for p in ph if wide(p)], [p for p in ph if tall(p)], '', ''
-    if place == 'beside essay':
-        cls = ' high'
-        if len(w) > 2 and t:
-            grid = row(w[:1]) + duo(t[0], w[1], w[2])
-        elif len(t) > 3 and len(w) < 3:
-            grid = row(t[:2]) + row(t[2:4])
-        else:
-            top = 1 if wide(ph[0]) else 2
-            grid = row(ph[:top]) + (row(ph[top:top + 2]) if ph[top:] else '')
-    elif place == 'story':
-        grid = row(fill(2.1, 3))
-    elif len(w) > 2 and wide(ph[0]):
-        grid = duo(w[0], w[1], w[2], ' big')
-    else:
-        photos = fill(2.6, 4)
-        cap = f' style="--sum:{sum(map(ratio, photos)):.4f}"'
-        grid = row(photos, ' quad' if len(photos) == 4 and all(map(tall, photos)) else '')
-    rest = ''.join(img(post, p) for p in ph if p['n'] not in used)
+    # Few or narrow frames stop growing before they fill the screen in height.
+    least = min(sum(map(ratio, row)) for row in split(shown, *PLACES[place]))
+    rest = ''.join(img(post, p) for p in ph[len(shown):])
     place_name = f'<div class="place">{editions(lambda l: inline(post["text"].get(l) or post["text"]["ru"]), post)}</div>' if kind(post) == 'album' else ''
     n = len(ph)
     count = (f'<button type="button" class="count" aria-haspopup="dialog" disabled>{STACK}'
              f'{editions(lambda l: f"{n} " + photos_word(n, l))}</button>') if n > 1 else ''
-    return (f'<div class="gallery"{cap}><div class="prints{cls}">{grid}</div>'
+    return (f'<div class="gallery {place}-album" style="--sum:{least:.4f}">{rows(shown, frame, *PLACES[place])}'
             f'<div class="caption">{place_name}{count}</div><template>{rest}</template></div>')
 
 
@@ -203,8 +201,9 @@ def photos_word(n, lang):
 
 
 def title(post, lang):
-    if post.get('title'):
-        return post['title'].get(lang) or post['title']['ru']
+    words = post.get('title') or post.get('name')
+    if words:
+        return words.get(lang) or words['ru']
     if kind(post) == 'album':
         return plain((post['text'].get(lang) or post['text']['ru']).split('\n')[0])
     return day(post['date'], lang)
@@ -225,7 +224,7 @@ def article(post, posts, before, after, flip):
     text = '' if k == 'album' else editions(lambda l: prose(post, l), post, 'div', 'edition prose')
     ref = reference(post, posts)
     if k == 'album':
-        body = date + gallery(post, 'beside essay' if before == 'essay' else 'low')
+        body = date + gallery(post, before if before in ('essay', 'brief') else 'full')
     elif k == 'story':
         body = f'<div class="copy">{date}{ref}{text}</div>{gallery(post, "story")}'
     elif k == 'single':
@@ -290,7 +289,7 @@ def preview(posts):
             opening, body = title(note, 'en'), [first, *more]
         else:
             opening, body = (first, more) if has_lead(note) else (excerpt(note, 'en'), [first])
-        body = body[:2] if body and len(body[0]) < 160 else body[:1]
+        body = body[:3] if body and len(body[0]) < 160 else body[:1]
         words = ''.join(f'\n            <p>{escape(plain(p))}</p>' for p in body)
         out += f'''
           <article class="note" aria-labelledby="opening-{note["id"]}">
@@ -300,16 +299,12 @@ def preview(posts):
           </article>'''
     if album:
         ph = covered(album)
-        w, t = [p for p in ph if wide(p)], [p for p in ph if tall(p)]
-        trio = len(w) > 1 and t
-        shown = [w[0], t[0], w[1]] if trio else ph[:2]
-        k = sum(1 / ratio(p) for p in w[:2]) if trio else 0
-        style = f' style="--k:{k:.4f};--b:{1 / ratio(t[0]) + k:.4f}"' if trio else ''
-        images = ''.join(f'<img src="posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
-                         f'{"loading=" + chr(34) + "lazy" + chr(34) + " " if i > 1 else ""}alt="{escape(alt(album, p, "en"))}">' for i, p in enumerate(shown))
+        images = rows(ph[:HOME], lambda p: (
+            f'<img src="posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
+            f'alt="{escape(alt(album, p, "en"))}">'), 2.2, 4)
         out += f'''
           <a class="album" href="posts/#post-{album["id"]}" aria-labelledby="caption-{album["id"]}">
-            <span class="prints{" trio" if trio else ""}"{style}>{images}</span>
+            {images}
             <span class="caption" id="caption-{album["id"]}"><span>{escape(title(album, "en"))}</span> <time datetime="{album["date"]}">{day(album["date"], "en")}</time> <span class="count">{STACK}{len(ph)} photos</span></span>
           </a>'''
     return f'''
@@ -342,7 +337,7 @@ def build(root=ROOT):
     page = (HERE / 'page.html').read_text()
     for name in ('studio.css', 'style.css', 'posts/style.css', 'posts/posts.js'):
         page = page.replace(f'{{{name}}}', version(root / name))
-    (root / 'posts/index.html').write_text(page.replace('{posts}', blog(posts)))
+    (root / 'posts/index.html').write_text(page.replace('{stack}', STACK).replace('{posts}', blog(posts)))
     home = (root / 'index.html').read_text()
     block = preview(posts)
     home = between(home, 'posts', block)
@@ -453,11 +448,27 @@ def add(number):
     print(f'Post {number} added in Russian. To translate it, add "en" and "es" next to "ru" in _blog/posts.json and run build.')
 
 
+def show(number, count):
+    source = HERE / 'posts.json'
+    posts = json.loads(source.read_text())
+    post = next((p for p in posts if p['id'] == number), None)
+    total = len(post.get('photos', [])) if post else 0
+    if total < 2:
+        sys.exit(f'post {number}: no album with this number')
+    if not 1 <= count <= total:
+        sys.exit(f'post {number}: choose from 1 to {total}')
+    post['show'] = count
+    source.write_text(json.dumps(posts, ensure_ascii=False, indent=1) + '\n')
+    build()
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]
     if args == ['build']:
         build()
     elif len(args) == 2 and args[0] == 'add' and args[1].isdigit():
         add(int(args[1]))
+    elif len(args) == 3 and args[0] == 'show' and args[1].isdigit() and args[2].isdigit():
+        show(int(args[1]), int(args[2]))
     else:
         sys.exit(__doc__)

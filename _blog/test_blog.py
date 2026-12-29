@@ -44,12 +44,25 @@ class Blog(unittest.TestCase):
         self.assertIn('lang="en"><div lang="ru"><p class="lead">Привет</p></div>', blog.feed([post]))
         self.assertNotIn('Привет', blog.preview([post, *POSTS]))
 
+    def test_any_number_of_frames(self):
+        for album in (p for p in POSTS if len(p.get('photos', [])) > 1):
+            total = len(album['photos'])
+            for place in blog.PLACES:
+                for n in range(1, total + 1):
+                    html = blog.gallery({**album, 'show': n}, place)
+                    self.assertEqual(html.count('class="frame"'), n)
+                    self.assertEqual(html.count('<img'), total)
+                    if n > 3:   # no row is a thin strip or a lone portrait
+                        for part in re.findall(r'class="part" style="--r:([\d.]+)', html):
+                            self.assertTrue(.6 < float(part) < 4.6, (album['id'], place, n, part))
+
     def test_title_heads_the_post_everywhere(self):
         post = {'id': 9, 'date': '2027-01-02', 'title': {'ru': 'Имя', 'en': 'A <b>'}, 'text': {'ru': 'Привет', 'en': 'Hello'}}
         html = blog.feed([post, {'id': 10, 'date': '2027-01-03', 'reply': 9, 'text': {'ru': 'Да'}}])
         self.assertIn('<h3 class="lead">A &lt;b&gt;</h3>\n<p>Hello</p>', html)
         self.assertIn('<h3 class="lead">Имя</h3>\n<p>Привет</p>', html)
         self.assertIn('excerpt" lang="en">A &lt;b&gt;<', html)
+        self.assertNotIn('<h3', blog.feed([{**POSTS[-1], 'name': {'ru': 'Имя'}}]))
         self.assertRegex(blog.preview([post]), r'<h3 [^>]*>A &lt;b&gt;</h3>\s*<p>Hello</p>')
 
     def test_message_from_the_channel(self):

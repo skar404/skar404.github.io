@@ -128,7 +128,8 @@
      "es": "Estudiantes conversando en una sala de ordenadores"
     }
    }
-  ]
+  ],
+  "show": 7
  },
  {
   "id": 1335,
@@ -253,7 +254,8 @@
      "es": "Un pequeño restaurante con un letrero de neón rojo"
     }
    }
-  ]
+  ],
+  "show": 5
  },
  {
   "id": 1315,
@@ -263,7 +265,7 @@
    "en": "At last I’ve picked 10 shots from a hike in the Fann Mountains, my first 10‑day hike with a tent. Actually, no: it was my first hike ever.\n\nIt was very beautiful, and getting away from civilization felt incredibly good",
    "es": "Por fin he elegido 10 fotos de la travesía por los montes Fann, la primera que hago de 10 días con tienda de campaña. Bueno, en realidad fue mi primera travesía.\n\nFue muy bonito, y sentó increíblemente bien alejarse de la civilización"
   },
-  "title": {
+  "name": {
    "ru": "Фанские горы",
    "en": "Fann Mountains",
    "es": "Montes Fann"
@@ -394,7 +396,7 @@
    "en": "I noticed that short content has crept in absolutely everywhere. You open YouTube, and Shorts creep into the recommendations. You open Instagram to write a message: Reels. Facebook, X: the same thing. TikTok... I simply banned it.\n\nSo I vibe-coded an app, Slowth (iOS, macOS): a Safari extension that switches off, hides and blocks all of that.\n\nhttps://apps.apple.com/app/slowth-block-reels/id6764140763\n\nP.S. Not available in the EU yet: they require extra verification from developers\n\nP.S.S. boop https://slowth.app",
    "es": "Me di cuenta de que el contenido corto se ha colado en absolutamente todas partes. Entras en YouTube y en las recomendaciones se cuelan los Shorts. Abres Instagram para escribir un mensaje: Reels. Facebook, X: lo mismo. TikTok... simplemente lo bloqueé.\n\nAsí que hice con vibe coding una aplicación, Slowth (iOS, macOS): una extensión para Safari que apaga, oculta y bloquea todo eso.\n\nhttps://apps.apple.com/app/slowth-block-reels/id6764140763\n\nP.D. En la UE todavía no está disponible: exigen una verificación adicional a los desarrolladores\n\nP.D.D. pum https://slowth.app"
   },
-  "title": {
+  "name": {
    "ru": "Slowth",
    "en": "Slowth",
    "es": "Slowth"
