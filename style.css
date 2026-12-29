@@ -115,10 +115,11 @@ h2, h3 {
 }
 .released { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .group {
-  margin: clamp(44px, 5vw, 64px) 0 18px;
-  font-size: clamp(24px, 2.2vw, 31px);
-  line-height: 1.1;
-  letter-spacing: -.04em;
+  margin: clamp(38px, 4vw, 52px) 0 18px;
+  color: var(--studio-muted);
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -.03em;
 }
 .project { min-width: 0; display: flex; flex-direction: column; }
 .project-link {
@@ -211,15 +212,7 @@ h2, h3 {
   inset: 0;
   background: repeating-radial-gradient(circle at 20% 4%, transparent 0 17px, #2f6b6b24 18px 19px, transparent 20px 28px);
 }
-/* No app icon yet: the top of a real screen, in a phone. */
-.tablo .art { --tilt: 0deg; background: #ecd6ce; }
-.tablo .art img {
-  align-self: end;
-  width: 56%;
-  border: 4px solid var(--studio-ink);
-  border-bottom: 0;
-  border-radius: 18px 18px 0 0;
-}
+.tablo .art { --tilt: -5deg; background: #ecd6ce; }
 .project h3 {
   position: relative;
   margin-top: 15px;
@@ -315,7 +308,6 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
   .project h3 { font-size: 38px; }
   .art { aspect-ratio: 1.85; }
   .art img { width: min(32%, 155px); }
-  .tablo .art img { width: min(56%, 270px); }
   .contact { margin-top: 52px; }
 }
 @media (max-width: 600px) {
@@ -327,7 +319,19 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 @media (prefers-reduced-motion: no-preference) {
   .art img { transition: transform .2s ease-out; }
   .project-link:hover .art img { transform: rotate(0) scale(1.025); }
-  .tablo .project-link:hover .art img { transform: translateY(4px); }
+}
+
+/* Projects in development: a small picture beside the text, quieter than the released ones. */
+.soon .project { position: relative; min-height: 84px; padding-left: 102px; }
+.soon .project-link { position: static; }
+.soon .art { position: absolute; inset: 0 auto auto 0; width: 84px; aspect-ratio: 1; }
+.soon .art img { width: 62%; }
+.soon .project h3 { margin-top: 0; padding-right: 0; font-size: 25px; letter-spacing: -.04em; }
+.soon .subtitle { margin-top: 3px; font-size: 12px; }
+.soon .project p { margin-block: 8px 0; font-size: 14px; line-height: 1.5; }
+.soon .project-footer { min-height: 0; flex-direction: row; justify-content: flex-start; margin-top: 0; padding-top: 8px; border-top: 0; }
+@media (max-width: 940px) {
+  .soon { grid-template-columns: 1fr; row-gap: 28px; }
 }
 
 /* Posts preview; the markup comes from _blog/blog.py. */
