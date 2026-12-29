@@ -6,7 +6,7 @@
 
 Posts live in posts.json, newest first. Text is plain: a blank line starts a paragraph,
 **bold** and [name](https://…) are the only markup. A post without a translation
-is shown in Russian. `cover` lists the frames to show first; without it, frames go in order.
+is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post. `cover` lists the frames to show first; without it, frames go in order.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
 import hashlib
@@ -64,11 +64,11 @@ def paragraphs(text):
 
 
 def has_lead(post):
-    return len(plain(paragraphs(post['text']['ru'])[0])) <= LEAD
+    return not post.get('title') and len(plain(paragraphs(post['text']['ru'])[0])) <= LEAD
 
 
 def prose(post, lang):
-    out = []
+    out = [f'<h3 class="lead">{escape(title(post, lang))}</h3>'] if post.get('title') else []
     for i, p in enumerate(paragraphs(post['text'].get(lang) or post['text']['ru'])):
         kind = ('lead' if i == 0 and has_lead(post) else 'foot' if p.startswith('*') and not p.startswith('**')
                 else 'aside' if re.match(r'p\.\s?[sd]\.', p, re.I) else '')
@@ -97,6 +97,8 @@ def stamp(date):
 
 
 def excerpt(post, lang):
+    if post.get('title'):
+        return title(post, lang)
     text = plain(paragraphs(post['text'].get(lang) or post['text']['ru'])[0])
     return re.split(r'(?<=[.!?])\s', text)[0]
 
@@ -202,7 +204,7 @@ def photos_word(n, lang):
 
 def title(post, lang):
     if post.get('title'):
-        return post['title'][lang]
+        return post['title'].get(lang) or post['title']['ru']
     if kind(post) == 'album':
         return plain((post['text'].get(lang) or post['text']['ru']).split('\n')[0])
     return day(post['date'], lang)
@@ -284,7 +286,10 @@ def preview(posts):
     out = ''
     if note:
         first, *more = paragraphs(note['text']['en'])
-        opening, body = (first, more) if has_lead(note) else (excerpt(note, 'en'), [first])
+        if note.get('title'):
+            opening, body = title(note, 'en'), [first, *more]
+        else:
+            opening, body = (first, more) if has_lead(note) else (excerpt(note, 'en'), [first])
         body = body[:2] if body and len(body[0]) < 160 else body[:1]
         words = ''.join(f'\n            <p>{escape(plain(p))}</p>' for p in body)
         out += f'''
@@ -301,7 +306,7 @@ def preview(posts):
         k = sum(1 / ratio(p) for p in w[:2]) if trio else 0
         style = f' style="--k:{k:.4f};--b:{1 / ratio(t[0]) + k:.4f}"' if trio else ''
         images = ''.join(f'<img src="posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
-                         f'loading="lazy" alt="{escape(alt(album, p, "en"))}">' for p in shown)
+                         f'{"loading=" + chr(34) + "lazy" + chr(34) + " " if i > 1 else ""}alt="{escape(alt(album, p, "en"))}">' for i, p in enumerate(shown))
         out += f'''
           <a class="album" href="posts/#post-{album["id"]}" aria-labelledby="caption-{album["id"]}">
             <span class="prints{" trio" if trio else ""}"{style}>{images}</span>

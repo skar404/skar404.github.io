@@ -40,7 +40,7 @@ The blog at `malina.page/posts/` and its preview on the homepage are generated f
 python3 _blog/blog.py add 1350
 ```
 
-The post appears in Russian. Add `en` and `es` next to `ru` in `_blog/posts.json` and rebuild:
+The post appears in Russian. Add `en` and `es` next to `ru` in `_blog/posts.json`, a `title` in the same languages if the post needs a heading, and rebuild:
 
 ```sh
 python3 _blog/blog.py build

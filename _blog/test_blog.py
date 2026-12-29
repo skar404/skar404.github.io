@@ -44,6 +44,14 @@ class Blog(unittest.TestCase):
         self.assertIn('lang="en"><div lang="ru"><p class="lead">Привет</p></div>', blog.feed([post]))
         self.assertNotIn('Привет', blog.preview([post, *POSTS]))
 
+    def test_title_heads_the_post_everywhere(self):
+        post = {'id': 9, 'date': '2027-01-02', 'title': {'ru': 'Имя', 'en': 'A <b>'}, 'text': {'ru': 'Привет', 'en': 'Hello'}}
+        html = blog.feed([post, {'id': 10, 'date': '2027-01-03', 'reply': 9, 'text': {'ru': 'Да'}}])
+        self.assertIn('<h3 class="lead">A &lt;b&gt;</h3>\n<p>Hello</p>', html)
+        self.assertIn('<h3 class="lead">Имя</h3>\n<p>Привет</p>', html)
+        self.assertIn('excerpt" lang="en">A &lt;b&gt;<', html)
+        self.assertRegex(blog.preview([post]), r'<h3 [^>]*>A &lt;b&gt;</h3>\s*<p>Hello</p>')
+
     def test_message_from_the_channel(self):
         m = blog.Message()
         m.feed('''<a class="tgme_widget_message_reply" href="https://t.me/c/7"><div class="js-message_reply_text">old</div></a>

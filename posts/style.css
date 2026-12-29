@@ -129,6 +129,7 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
   .journal .prose a:hover { color: var(--studio-ink); }
   .prose .lead {
     display: block;
+    font-family: var(--studio-sans);
     font-size: clamp(27px, 2.25vw, 33px);
     line-height: 1.18;
     letter-spacing: -.041em;

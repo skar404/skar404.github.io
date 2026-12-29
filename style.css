@@ -323,9 +323,9 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
 .latest {
   --label: 13px/1.5 var(--studio-mono);
   --gap: clamp(10px, 1vw, 14px);
-  margin-top: clamp(64px, 8vw, 104px);
   overflow-wrap: anywhere;
 }
+.latest + section { margin-top: clamp(64px, 8vw, 104px); }
 .latest a {
   display: inline-flex;
   align-items: center;
@@ -436,7 +436,8 @@ footer { margin-top: 54px; border-top: 1px solid var(--studio-rule); padding-blo
   .latest .opening { margin-block: 16px 12px; }
 }
 @media (max-width: 680px) {
-  .latest { margin-top: 52px; --label: 12px/1.5 var(--studio-mono); }
+  .latest { --label: 12px/1.5 var(--studio-mono); }
+  .latest + section { margin-top: 52px; }
   .latest .mast { padding-block: 9px 14px; }
   .latest .all { font-size: 15px; gap: 8px; }
   .latest .byline { font-size: 12px; gap: 4px 12px; }
