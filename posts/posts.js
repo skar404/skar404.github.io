@@ -64,6 +64,7 @@
   function activate(part) {
     for (const group of part.querySelectorAll('.languages')) group.hidden = false;
     for (const button of part.querySelectorAll('[data-lang]')) button.onclick = () => setLanguage(button.dataset.lang);
+    for (const link of part.querySelectorAll('.years a, .jump a')) link.onclick = jump;
     for (const album of part.querySelectorAll('[data-total]')) {
       const photos = [...album.querySelectorAll('img'), ...album.querySelector('template').content.querySelectorAll('img')];
       photos.sort((a,b) => a.dataset.frame - b.dataset.frame);
@@ -127,9 +128,11 @@
   };
 
   // Older years join the page before the reader gets to its end. If one fails to load, its link stays.
-  const near = new IntersectionObserver(async ([link]) => {
-    if (!link.isIntersecting) return;
-    const more = link.target;
+  let loading;
+  const load = () => loading ||= add().finally(() => { loading = null; });
+  async function add() {
+    const more = journal.querySelector('[data-next]');
+    if (!more) return false;
     near.unobserve(more);
     more.setAttribute('aria-busy', 'true');
     try {
@@ -148,10 +151,47 @@
       } else {
         more.remove();
       }
+      return true;
     } catch {
       more.removeAttribute('aria-busy');
+      return false;
     }
-  }, {rootMargin: '0px 0px 1800px'});
+  }
+  const near = new IntersectionObserver(([link]) => { if (link.isIntersecting) load(); }, {rootMargin: '0px 0px 1800px'});
   const more = journal.querySelector('[data-next]');
   if (more) near.observe(more);
+
+  // A year in a list: go to it on this page, adding the years on the way. A newer one opens its own page.
+  async function jump(event) {
+    const link = event.currentTarget;
+    const menu = link.closest('details');
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (link.hash === '#top') {
+      event.preventDefault();
+      menu.open = false;
+      scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      return;
+    }
+    const year = link.textContent;
+    if (year > journal.querySelector('.year h2').textContent) return;
+    event.preventDefault();
+    const find = () => document.getElementById('year-' + year);
+    while (!find()) {
+      if (!await load()) {
+        location.href = link.href;
+        return;
+      }
+    }
+    if (menu) menu.open = false;
+    scrollTo({top: scrollY + find().closest('.year').getBoundingClientRect().top, behavior: 'instant'});
+  }
+  document.addEventListener('click', event => {
+    for (const menu of journal.querySelectorAll('.jump[open]')) if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    const menu = event.key === 'Escape' && journal.querySelector('.jump[open]');
+    if (!menu) return;
+    menu.open = false;
+    menu.firstElementChild.focus();
+  });
 })();

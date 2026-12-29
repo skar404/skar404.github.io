@@ -74,6 +74,28 @@ body { --studio-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
     font: 400 32px/1.1 var(--studio-display);
     letter-spacing: -.04em;
   }
+  .jump { position: relative; }
+  .jump summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+  .jump summary::-webkit-details-marker { display: none; }
+  .jump summary:hover { color: var(--studio-accent); }
+  .jump[open] svg { transform: rotate(180deg); }
+  .jump nav {
+    position: absolute;
+    top: 100%;
+    left: -14px;
+    z-index: 2;
+    display: grid;
+    min-width: 132px;
+    padding: 6px 0;
+    background: var(--studio-paper);
+    border: 1px solid var(--studio-rule);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgb(32 40 32 / .14);
+    font: 15px/1 var(--studio-mono);
+    letter-spacing: 0;
+  }
+  .jump nav a { display: flex; align-items: center; gap: 7px; padding-inline: 14px; }
+  .jump [aria-current] { font-weight: 700; }
   .translation {
     gap: 16px;
     color: var(--studio-muted);

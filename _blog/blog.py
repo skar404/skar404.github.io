@@ -319,7 +319,10 @@ def feed(posts, everything=None):
 
 STRIP = '''<section class="year" aria-labelledby="year-{year}">
 <div class="strip">
-  <h2 id="year-{year}">{year}</h2>
+  <details class="jump">
+    <summary><h2 id="year-{year}">{year}</h2><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>
+    <nav aria-label="Jump to a year">{jump}</nav>
+  </details>
   <div class="translation" lang="en">
     <p aria-live="polite">Machine-translated from Russian</p>
     <div class="languages" role="group" aria-label="Post language" hidden>
@@ -336,7 +339,8 @@ STRIP = '''<section class="year" aria-labelledby="year-{year}">
 
 
 def blog(posts, years):
-    return '\n'.join(STRIP.format(year=y, feed=feed([p for p in posts if p['date'][:4] == y], posts)) for y in years)
+    top = f'<a href="#top">{editions(lambda l: {"en": "Top", "es": "Arriba", "ru": "Наверх"}[l])} ↑</a>'
+    return '\n'.join(STRIP.format(year=y, jump=top + years_nav(posts, [y]), feed=feed([p for p in posts if p['date'][:4] == y], posts)) for y in years)
 
 
 def years_nav(posts, here):
