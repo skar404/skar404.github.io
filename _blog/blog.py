@@ -445,7 +445,7 @@ def build(root=ROOT):
     home = (root / 'index.html').read_text()
     block = preview(posts)
     home = between(home, 'posts', block)
-    home = between(home, 'posts-nav', '<a class="posts-link" href="#posts">Posts</a>' if block else '')
+    home = between(home, 'posts-nav', '<a class="posts-link" href="/posts/">Posts</a>' if block else '')
     (root / 'index.html').write_text(home)
     print(f'{len(posts)} posts: index.html, posts/index.html' + ''.join(f', posts/{y}/index.html' for y in older))
 
