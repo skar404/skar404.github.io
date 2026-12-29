@@ -61,11 +61,8 @@
         if (lang !== 'en') a.href = '/' + lang + a.getAttribute('href');
       }
       document.querySelector('.lost img').alt = words.photo;
-      // The way back from the blog of another language, as on the homepage.
-      try {
-        if (words.blog !== code) sessionStorage.home = words.blog + ' /' + code + '/';
-        else delete sessionStorage.home;
-      } catch {}
+      // The way back, as on the homepage.
+      try { sessionStorage.home = words.blog + ' /' + code + '/'; } catch {}
     })();
   </script>
 </body>

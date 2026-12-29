@@ -148,6 +148,12 @@ class Languages(unittest.TestCase):
             self.assertEqual(set(words['apps']), projects, lang)
             self.assertEqual([k for k in words if '{' in en[k] and k != 'date' and sorted(re.findall('{.*?}', en[k])) != sorted(re.findall('{.*?}', words[k]))], [], lang)
 
+    def test_links_to_our_sites_lead_to_the_language_of_the_page(self):
+        for url, to in (('https://slowth.app', 'https://slowth.app/de/'), ('https://arrivals.day/support.html', 'https://arrivals.day/de/support.html'),
+                        ('https://malina.page/', 'https://malina.page/de/'), ('https://slowth.app.example/', None), ('https://slowth.app/de/', None)):
+            self.assertEqual(blog.same_language(f'<a href="{url}">', 'de'), f'<a href="{to or url}">')
+            self.assertEqual(blog.same_language(f'<a href="{url}">', 'en'), f'<a href="{url}">')
+
     def test_translations_keep_links_code_and_paragraphs(self):
         of = lambda text: (len(blog.paragraphs(text)), blog.BLOCK.findall(text)[1:], sorted(re.findall(r'!\[[\d,-]+\]', text)),
                            sorted({u.rstrip('.,') for u in re.findall(r'https?://[^\s()<>"`\u3000-\u303f\uff00-\uff60]+', text) if 'wikipedia.org' not in u}))

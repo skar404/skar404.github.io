@@ -492,7 +492,7 @@ def alternates(path):
 def fill(template, lang, path, **more):
     """Put {name} from `more` and {words[name]} from words/ into a template."""
     values = {'lang': lang, 'script': (' dir="rtl"' if lang in RTL else '') + (' class="upright"' if lang in UPRIGHT else ''),
-              'no_blog': str(lang not in LANGS).lower(), 'home': link(lang), 'blog_lang': BLOG[lang], 'blog': link(BLOG[lang], 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
+              'home': link(lang), 'blog_lang': BLOG[lang], 'blog': link(BLOG[lang], 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
     return re.sub(r'\{words\[(\w+)\]\}|\{([\w./]+)\}', lambda m: WORDS[lang][m[1]] if m[1] else values[m[2]], template)
 
 
@@ -502,6 +502,14 @@ def between(text, name, value):
     if n != 1:
         sys.exit(f'expected one pair of {name} markers, found {n}')
     return new
+
+
+OURS = re.compile(r'(<a href="https://(?:slowth\.app|arrivals\.day|raylio\.app|malina\.page))/?((?:support\.html)?")')
+
+
+def same_language(html, lang):
+    """Lead the links to our other sites, which are in the same languages, to the language of the page."""
+    return html if lang == 'en' else OURS.sub(lambda m: f'{m[1]}/{lang}/{m[2]}', html)
 
 
 def version(path):
@@ -525,7 +533,7 @@ def build(root=ROOT):
     def write(lang, path, html):
         folder = root / link(lang, path).strip('/')
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / 'index.html').write_text(html)
+        (folder / 'index.html').write_text(same_language(html, lang))
 
     for lang in HOMES:
         words = WORDS[lang]

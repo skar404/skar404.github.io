@@ -114,7 +114,7 @@
               <h3>Arrivals<span class="subtitle"><span class="sr-only">: </span>यात्रा के दिन</span><span class="visit-arrow" aria-hidden="true">↗</span></h3>
             </a>
             <p>अपना पासपोर्ट चुनें और देखें कि लगभग कितने दिन और रुक सकते हैं। कैलेंडर आपकी तस्वीरों से भरता है और डेटा iPhone पर ही रहता है।</p>
-            <div class="project-footer"><span>iPhone · अंग्रेज़ी में</span><div><a href="https://apps.apple.com/app/id6848464232">App Store</a><a href="https://arrivals.day/support.html">सहायता</a></div></div>
+            <div class="project-footer"><span>iPhone · अंग्रेज़ी में</span><div><a href="https://apps.apple.com/app/id6848464232">App Store</a><a href="https://arrivals.day/hi/support.html">सहायता</a></div></div>
           </article>
           <article class="project raylio">
             <a class="project-link" href="https://raylio.app/hi/">
@@ -197,12 +197,11 @@
     <footer><bdi dir="ltr">© 2026 Denis Malin</bdi></footer>
   </div>
   <script>
-    // A language without a blog leads to that of another one; posts/posts.js needs to know the way back.
+    // The way back for the blog of another language (posts/posts.js) and the pages in English only (back.js), until the tab is closed.
     (() => {
-      try {
-        if (true) sessionStorage.home = 'en ' + location.pathname;
-        else delete sessionStorage.home;
-      } catch {}
+      const save = () => { try { sessionStorage.home = 'en /hi/'; } catch {} };
+      save();
+      addEventListener('pageshow', save);
     })();
     // The menu of languages closes on Escape and on a click outside, as in posts/posts.js.
     (() => {

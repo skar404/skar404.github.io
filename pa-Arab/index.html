@@ -114,7 +114,7 @@
               <h3>Arrivals<span class="subtitle"><span class="sr-only">: </span>سفر دے دن</span><span class="visit-arrow" aria-hidden="true">↗</span></h3>
             </a>
             <p>اپنا پاسپورٹ چنو تے ویکھو کہ لگ بھگ کنے دن ہور رہ سکدے او۔ تہاڈیاں تصویراں کیلنڈر بھردیاں نیں تے ڈیٹا iPhone اُتے ای رہندا اے۔</p>
-            <div class="project-footer"><span>iPhone · انگریزی وچ</span><div><a href="https://apps.apple.com/app/id6848464232">App Store</a><a href="https://arrivals.day/support.html">مدد</a></div></div>
+            <div class="project-footer"><span>iPhone · انگریزی وچ</span><div><a href="https://apps.apple.com/app/id6848464232">App Store</a><a href="https://arrivals.day/pa-Arab/support.html">مدد</a></div></div>
           </article>
           <article class="project raylio">
             <a class="project-link" href="https://raylio.app/pa-Arab/">
@@ -197,12 +197,11 @@
     <footer><bdi dir="ltr">© 2026 Denis Malin</bdi></footer>
   </div>
   <script>
-    // A language without a blog leads to that of another one; posts/posts.js needs to know the way back.
+    // The way back for the blog of another language (posts/posts.js) and the pages in English only (back.js), until the tab is closed.
     (() => {
-      try {
-        if (true) sessionStorage.home = 'en ' + location.pathname;
-        else delete sessionStorage.home;
-      } catch {}
+      const save = () => { try { sessionStorage.home = 'en /pa-Arab/'; } catch {} };
+      save();
+      addEventListener('pageshow', save);
     })();
     // The menu of languages closes on Escape and on a click outside, as in posts/posts.js.
     (() => {

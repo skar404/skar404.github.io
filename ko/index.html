@@ -114,7 +114,7 @@
               <h3>Arrivals<span class="subtitle"><span class="sr-only">: </span>여행 일수</span><span class="visit-arrow" aria-hidden="true">↗</span></h3>
             </a>
             <p>여권을 선택하면 앞으로 며칠쯤 더 머물 수 있는지 보여 줍니다. 달력은 내 사진으로 채워지고 데이터는 iPhone에만 남습니다.</p>
-            <div class="project-footer"><span>iPhone · 영어</span><div><a href="https://apps.apple.com/app/id6848464232">App Store</a><a href="https://arrivals.day/support.html">지원</a></div></div>
+            <div class="project-footer"><span>iPhone · 영어</span><div><a href="https://apps.apple.com/app/id6848464232">App Store</a><a href="https://arrivals.day/ko/support.html">지원</a></div></div>
           </article>
           <article class="project raylio">
             <a class="project-link" href="https://raylio.app/ko/">
@@ -197,12 +197,11 @@
     <footer><bdi dir="ltr">© 2026 Denis Malin</bdi></footer>
   </div>
   <script>
-    // A language without a blog leads to that of another one; posts/posts.js needs to know the way back.
+    // The way back for the blog of another language (posts/posts.js) and the pages in English only (back.js), until the tab is closed.
     (() => {
-      try {
-        if (true) sessionStorage.home = 'en ' + location.pathname;
-        else delete sessionStorage.home;
-      } catch {}
+      const save = () => { try { sessionStorage.home = 'en /ko/'; } catch {} };
+      save();
+      addEventListener('pageshow', save);
     })();
     // The menu of languages closes on Escape and on a click outside, as in posts/posts.js.
     (() => {
