@@ -64,6 +64,8 @@ INDEXED_LOCALES = 'en', 'ru'   # the languages for search engines, see above; fi
 PAGE_LOCALES = 'en', 'ru'      # the languages in which a long post has a page of its own
 ENGLISH_ONLY = 'zorro/', 'zorro/support.html', 'photo-lab/', 'photo-lab/support.html'   # other pages in the sitemap; no policies
 SITE = 'https://malina.page'
+PERSON = SITE + '/#person'     # one @id for the homepage and the posts
+PROFILES = ['https://github.com/skar404', 'https://mastodon.social/@den_malin', 'https://t.me/denis_malin']
 SHARE = '/img/og.jpg'          # the picture of a link to a page without photos
 FEED = 30                      # posts in feed.xml
 PAGE_WORDS = {
@@ -548,7 +550,7 @@ def preview(posts, lang='en'):
     if album:
         ph = covered(album)
         images = rows(split(ph[:HOME], 2.2, 4), lambda p: (
-            f'<img src="/posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
+            f'<img src="/posts/photos/{escape(p["file"])}" loading="lazy" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
             f'alt="{escape(alt(album, p, lang))}">'))
         out += f'''
           <a class="album" href="{permalink(album, posts, lang)}" aria-labelledby="caption-{album["id"]}">
@@ -585,7 +587,7 @@ def projects(lang, soon):
         out += f'''
           <article class="project {p["id"]}"{anchor}>
             <a class="project-link"{inner} href="{escape(url)}">
-              <div class="art" aria-hidden="true"><img src="{escape(p["icon"])}" alt="" width="{p["size"]}" height="{p["size"]}"></div>
+              <div class="art" aria-hidden="true"><img src="{escape(p["icon"])}"{" loading=" + chr(34) + "lazy" + chr(34) if p.get("soon") else ""} alt="" width="{p["size"]}" height="{p["size"]}"></div>
               <h3>{escape(p["name"])}<span class="subtitle"><span class="sr-only">: </span>{escape(subtitle)}</span>{arrow}</h3>
             </a>
             <p>{escape(text)}</p>
@@ -657,8 +659,19 @@ def share_photos(posts, root):
 def schema(post, lang):
     url = SITE + permalink(post, [], lang)
     data = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title(post, lang), 'datePublished': post['date'], 'inLanguage': lang,
-            'url': url, 'mainEntityOfPage': url, 'image': picture(post), 'author': {'@type': 'Person', 'name': 'Denis Malin', 'url': SITE + '/'}}
+            'url': url, 'mainEntityOfPage': url, 'image': picture(post), 'author': {'@type': 'Person', '@id': PERSON, 'name': 'Denis Malin', 'url': SITE + '/'}}
+    return json_ld(data)
+
+
+def json_ld(data):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+
+def about_site(lang):
+    """Who makes the site, for search engines; the profiles are those in the contacts of home.html."""
+    return json_ld({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Person', '@id': PERSON, 'name': 'Denis Malin', 'alternateName': 'skar404', 'url': SITE + '/', 'image': SITE + '/img/denis-climbing.jpg', 'sameAs': PROFILES},
+        {'@type': 'WebSite', '@id': SITE + '/#website', 'name': 'malina.page', 'url': SITE + '/', 'inLanguage': lang, 'author': {'@id': PERSON}}]})
 
 
 def beside(post, posts, lang):
@@ -751,7 +764,7 @@ def build(root=ROOT):
     for lang in HOMES:
         words = WORDS[lang]
         description = words['description'].format(names=names) if 'description' in words else f'Denis Malin. {words["intro"]}'
-        write(lang, '', fill(home, lang, '', **files, description=description, posts=preview(posts, lang),
+        write(lang, '', fill(home, lang, '', **files, person=about_site(lang), description=description, posts=preview(posts, lang),
                              released=projects(lang, False), soon=projects(lang, True)))
     for lang in LANGS:
         words = WORDS[lang]

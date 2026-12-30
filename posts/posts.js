@@ -61,7 +61,7 @@
         button.onclick = () => {
           trigger = button;
           frames = photos;
-          dialog.querySelector('h3').textContent = album.dataset.title;
+          dialog.querySelector('#album-title').textContent = album.dataset.title;
           series.replaceChildren(...photos.map((photo, i) => {
             const frame = document.createElement('button');
             const img = photo.cloneNode();

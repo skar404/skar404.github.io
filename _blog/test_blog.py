@@ -256,7 +256,8 @@ class Languages(unittest.TestCase):
 
     def test_the_check_of_the_site_finds_each_fault(self):
         page = lambda lang, url, more='': (f'<html lang="{lang}"><head><link rel="canonical" href="https://a.b{url}">'
-                                          + ''.join(f'<link rel="alternate" hreflang="{l}" href="https://a.b{u}">' for l, u in (('en', '/'), ('ru', '/ru/'), ('x-default', '/'))) + more)
+                                          + ''.join(f'<link rel="alternate" hreflang="{l}" href="https://a.b{u}">' for l, u in (('en', '/'), ('ru', '/ru/'), ('x-default', '/')))
+                                          + '<title>T</title><meta name="description" content="D">' + more + '<h1 id="top">H</h1><a href="/ru/#top">x</a>')
         xml = lambda tag, item, urls: f'<{tag} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<{item}><loc>https://a.b{u}</loc></{item}>' for u in urls) + f'</{tag}>'
         good = {'index.html': page('en', '/'), 'ru/index.html': page('ru', '/ru/'), 'robots.txt': 'Sitemap: https://a.b/sitemap.xml\n',
                 'sitemap.xml': xml('sitemapindex', 'sitemap', ['/sitemap-en.xml']), 'sitemap-en.xml': xml('urlset', 'url', ['/', '/ru/'])}
@@ -264,20 +265,37 @@ class Languages(unittest.TestCase):
                   'canonical is': {'ru/index.html': page('ru', '/')}, 'not mutual': {'ru/index.html': page('ru', '/ru/').replace('hreflang="en"', 'hreflang="x"')},
                   'there is no page': {'sitemap-en.xml': xml('urlset', 'url', ['/', '/ru/', '/de/'])}, 'mismatched tag|not well-formed': {'sitemap-en.xml': '<a><b></a>'},
                   'twice': {'sitemap-en.xml': xml('urlset', 'url', ['/', '/ru/', '/'])}, 'not an index': {'sitemap.xml': xml('urlset', 'url', ['/'])},
-                  'robots.txt': {'robots.txt': 'User-agent: *\n'}}
+                  'robots.txt': {'robots.txt': 'User-agent: *\n'},
+                  'without one h1': {'ru/index.html': page('ru', '/ru/', '<h1>Second</h1>')}, 'without a title': {'ru/index.html': page('ru', '/ru/').replace('<title>T', '<title> ')},
+                  'without one description': {'ru/index.html': page('ru', '/ru/').replace('content="D"', 'content=""')},
+                  'without a canonical': {'about.html': '<html lang="en"><title>T</title><meta name="description" content="D"><h1>H</h1>'},
+                  'JSON-LD': {'ru/index.html': page('ru', '/ru/', '<script type="application/ld+json">{"a": }</script>')},
+                  '/ru/: /gone.png is missing|/ru/index.html: /gone.png is missing': {'ru/index.html': page('ru', '/ru/', '<img src="/gone.png">')},
+                  'gone.html is missing': {'ru/index.html': page('ru', '/ru/', '<a href="gone.html">x</a>')},
+                  'og.jpg is missing': {'ru/index.html': page('ru', '/ru/', '<meta property="og:image" content="https://a.b/og.jpg">')},
+                  'no such anchor': {'ru/index.html': page('ru', '/ru/', '<a href="/#gone">x</a>')},
+                  'leads to index.html': {'ru/index.html': page('ru', '/ru/', '<a href="../index.html">x</a>')}}
         for expected, change in {None: {}, **faults}.items():
             with tempfile.TemporaryDirectory() as folder:
                 for name, text in {**good, **change}.items():
                     (Path(folder) / name).parent.mkdir(exist_ok=True)
                     (Path(folder) / name).write_text(text)
-                errors = check_seo.check(folder, 'https://a.b', ['en', 'ru'])[0]
+                errors = check_seo.check(folder, 'https://a.b', ['en', 'ru'], no_index_links=True)[0]
                 self.assertRegex('\n'.join(errors), expected) if expected else self.assertEqual(errors, [])
+
+    def test_the_homepage_and_the_posts_name_one_person(self):
+        data = lambda html: json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html)[1])
+        person, site = data(blog.about_site('ru'))['@graph']
+        self.assertEqual(site['author']['@id'], person['@id'])
+        self.assertEqual(data(blog.schema(next(p for p in POSTS if p.get('page')), 'en'))['author']['@id'], person['@id'])
+        home = (blog.HERE / 'home.html').read_text()
+        self.assertTrue(all(f'href="{url}"' in home for url in person['sameAs']))
 
     def test_the_check_skips_files_behind_redirects(self):
         with tempfile.TemporaryDirectory() as folder:
             root, xml = Path(folder), '<{0} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><{1}><loc>https://a.b{2}</loc></{1}></{0}>'
             (root / 'en').mkdir()
-            (root / 'en/index.html').write_text('<html lang="en"><link rel="canonical" href="https://a.b/en/">')
+            (root / 'en/index.html').write_text('<html lang="en"><title>T</title><meta name="description" content="D"><link rel="canonical" href="https://a.b/en/"><h1>H</h1>')
             (root / 'privacy.html').write_text('<html lang="en"><link rel="canonical" href="https://a.b/gone/">')
             (root / 'robots.txt').write_text('Sitemap: https://a.b/sitemap.xml\n')
             (root / 'sitemap.xml').write_text(xml.format('sitemapindex', 'sitemap', '/sitemap-en.xml'))

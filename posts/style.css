@@ -350,7 +350,7 @@
     .journal .series::after { content: ""; flex: 100000 1 0; }
     .journal .bar .back { display: flex; align-items: center; gap: 7px; margin-left: auto; padding-inline: 12px; font: var(--mono); }
     .journal .bar { justify-content: space-between; }
-    .journal .bar h3, .journal .controls span { font: var(--label); }
+    .journal .bar p, .journal .controls span { font: var(--label); }
     .journal .bar :is(form, .controls) button, .journal .controls button { display: grid; place-items: center; font-size: 24px; }
     html:has(.journal dialog[open]) { overflow: hidden; }
     .journal .stage {
@@ -370,7 +370,7 @@
     }
     .journal .controls { width: min(100%, 310px); margin: auto; }
 
-  .journal .bar h3, .journal .controls span { font: var(--mono); }
+  .journal .bar p, .journal .controls span { font: var(--mono); }
   .journal .bar { display: flex; align-items: center; }
 
   /* A long story with its photos between the paragraphs. */
