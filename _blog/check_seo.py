@@ -37,7 +37,7 @@ class Head(HTMLParser):
         a = {k: v or '' for k, v in attrs}
         rel = a.get('rel', '').lower().split()
         self.ids.add(a.get('id'))
-        self.links |= {a[k] for k in ('href', 'src', 'poster') if a.get(k)} | {part.split()[0] for part in a.get('srcset', '').split(',') if part.strip()}
+        self.links |= {a[k] for k in ('href', 'src', 'poster') if a.get(k)} | {part.split()[0] for k in ('srcset', 'data-srcset') for part in a.get(k, '').split(',') if part.strip()}
         if tag == 'h1' or tag == 'script' and a.get('type') == 'application/ld+json':
             self.inside = tag
             (self.h1 if tag == 'h1' else self.data).append('')

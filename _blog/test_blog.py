@@ -72,6 +72,16 @@ class Blog(unittest.TestCase):
                                    ('full', (67,) * 10, [5]), ('full', (67, 150, 150, 67, 150, 67), [3, 3]), ('story', (67, 67), [2])):
             self.assertEqual([len(row) for row in blog.large(photos(*shape), place)], want, (place, shape))
 
+    def test_larger_copies_are_offered_only_where_they_are(self):
+        photo = {'file': 'a.webp', 'w': 533, 'h': 800, 'n': 1}
+        self.assertNotIn('srcset', blog.img(POSTS[0], photo, 'en'))
+        html = blog.img(POSTS[0], {**photo, 'large': [1200, 2000]}, 'en')
+        self.assertIn(' data-srcset="/posts/photos/a.webp 533w, /posts/photos/a-1200.webp 800w, /posts/photos/a-2000.webp 1332w"', html)
+        self.assertIn(' src="/posts/photos/a.webp"', html)
+        folder = blog.ROOT / 'posts/photos'
+        named = {name for p in POSTS for f in p.get('photos', []) for name in [f['file'], *(f['file'].replace('.webp', f'-{side}.webp') for side in f.get('large', []))]}
+        self.assertEqual({f.name for f in folder.glob('*.webp')}, named)
+
     def test_rows_and_settings(self):
         photos = [{'file': f'{i}.webp', 'w': 67, 'h': 100} for i in range(8)]
         post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': ''}, 'photos': photos}

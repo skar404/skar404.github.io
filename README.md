@@ -56,6 +56,8 @@ python3 _blog/blog.py add 1350
 
 The post appears in Russian. Add the other languages next to `ru` in `_blog/posts.json`, a `title` in the same languages if the post needs a heading, and rebuild.
 
+The photos are WebP, 800 pixels on the long side. An album can also have larger copies, such as `1347-01-1200.webp` and `1347-01-2000.webp`: put `"large": [1200, 2000]` in the photo in `_blog/posts.json`. They load only when a reader opens a frame.
+
 The two newest years are on `/posts/`, each older year has its own page such as `/posts/2024/`, and scrolling to the end of a page adds the next year to it.
 
 A post of 100 words or more in Russian (`page_words` in `_blog/settings.json`) also has a page of its own in English and Russian, such as `/posts/coffee-ritual/`, and the archive in these languages shows only its beginning. The build gives a new long post its address and title from the first line and prints them: check them in `_blog/posts.json` (`page`) or in the editor before publishing, and do not change the address later. In `page`, `"open": true` shows the whole post in the archive as well, and `"preview": [1, 6]` puts these photos beside the beginning. `"page": false` keeps a post in the archive only.

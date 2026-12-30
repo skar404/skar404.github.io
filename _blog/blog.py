@@ -18,7 +18,8 @@ Posts live in posts.json, newest first. Text is plain: a blank line starts a par
 **bold**, ~~struck~~, `code`, ``` on its own line around a block of code, ### before a heading
 and [name](https://…) are the only markup. `![3-5,8] caption` as a paragraph of its own puts these frames
 between the paragraphs; the others open with the series. A post without a translation is shown in Russian. `title`, in the same languages as `text`, puts a heading above the post;
-`name` is only the caption of its photos in the viewer. `cover` lists the frames to show first; without it, frames go in order.
+`name` is only the caption of its photos in the viewer. `large` in a photo lists the long sides of its larger copies, [1200, 2000] for 1347-01-1200.webp and
+1347-01-2000.webp: the pages stay light, and an opened frame fills the screen. `cover` lists the frames to show first; without it, frames go in order.
 The feed shows as many frames of an album as fit without turning into thumbnails, `show` sets the number by hand,
 `rows` such as [2, 3] also sets how they stand; settings.json holds the rules for all the other albums; the whole series opens on click.
 The newest two years are at /posts/, every older year has its own page, /posts/2024/;
@@ -316,8 +317,16 @@ def alt(post, p, lang):
     return words.get(lang) or words.get('ru') or f'{title(post, lang)} · {p["n"]}'
 
 
+def larger(p):
+    """The larger copies of a frame, `large` in posts.json; posts.js takes one of them when the frame is opened."""
+    if not p.get('large'):
+        return ''
+    copies = [(p['file'].replace('.webp', f'-{side}.webp'), round(p['w'] * side / max(p['w'], p['h']))) for side in p['large']]
+    return ' data-srcset="' + ', '.join(f'/posts/photos/{escape(name)} {width}w' for name, width in [(p['file'], p['w']), *copies]) + '"'
+
+
 def img(post, p, lang):
-    return (f'<img data-frame="{p["n"]}" loading="lazy" width="{p["w"]}" height="{p["h"]}" src="/posts/photos/{escape(p["file"])}" '
+    return (f'<img data-frame="{p["n"]}"{larger(p)} loading="lazy" width="{p["w"]}" height="{p["h"]}" src="/posts/photos/{escape(p["file"])}" '
             f'alt="{escape(alt(post, p, lang))}">')
 
 

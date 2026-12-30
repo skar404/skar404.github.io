@@ -34,6 +34,7 @@
     series.hidden = single;
     stage.hidden = !single;
     back.hidden = controls.hidden = !single || frames.length === 1;
+    if (!single) forget();
   }
   // One frame, large.
   function show(number) {
@@ -43,7 +44,46 @@
     stage.replaceChildren(img);
     counter.textContent = (index + 1) + ' / ' + frames.length;
     view(true);
+    enlarge(img);
   }
+  // A frame with larger copies fills the stage: the small one is there at once, the copy for this screen takes its place
+  // when it is ready, and only then the next one starts to load. If it fails, the small one stays.
+  let larger;
+  function fit(img) {
+    if (!img?.dataset.srcset || !stage.clientHeight) return;
+    const ratio = img.getAttribute('width') / img.getAttribute('height');
+    const width = Math.floor(Math.min(stage.clientWidth, stage.clientHeight * ratio));
+    img.style.width = img.sizes = width + 'px';
+    img.style.height = width / ratio + 'px';
+  }
+  function copy(img) {
+    const big = document.importNode(img);   // an image of a template does not load
+    big.loading = 'eager';
+    fit(big);
+    big.srcset = big.dataset.srcset;
+    return big;
+  }
+  function forget() {
+    larger?.removeAttribute('srcset');
+    larger?.removeAttribute('src');
+    larger = null;
+  }
+  async function enlarge(img) {
+    if (larger?.dataset.srcset !== img.dataset.srcset) forget();
+    if (!img.dataset.srcset) return;
+    fit(img);
+    const big = larger ||= copy(img), next = frames[(index + 1) % frames.length];
+    try {
+      await big.decode();
+      if (img.isConnected) {
+        fit(big);
+        img.replaceWith(big);
+      }
+    } catch {}
+    if (larger !== big || !stage.contains(img) && !stage.contains(big)) return;
+    larger = next.dataset.srcset ? copy(next) : null;
+  }
+  new ResizeObserver(() => fit(stage.firstElementChild)).observe(stage);
   // The whole series at once, at the frame the reader came from.
   function showSeries(number) {
     view(false);
@@ -105,6 +145,7 @@
     start = null;
   };
   dialog.onclose = () => {
+    forget();
     stage.replaceChildren();
     series.replaceChildren();
     trigger.focus({preventScroll: true});

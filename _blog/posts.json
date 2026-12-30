@@ -1,5 +1,212 @@
 [
  {
+  "id": 1347,
+  "date": "2026-12-30",
+  "text": {
+   "ru": "Гейикбайыры, Турция",
+   "en": "Geyikbayırı, Turkey",
+   "es": "Geyikbayırı, Turquía",
+   "de": "Geyikbayırı, Türkei",
+   "fr": "Geyikbayırı, Turquie",
+   "pt-BR": "Geyikbayırı, Turquia",
+   "ja": "Geyikbayırı、トルコ",
+   "zh-Hans": "Geyikbayırı，土耳其",
+   "uk": "Геїкбайири, Туреччина",
+   "be": "Геікбайыры, Турцыя"
+  },
+  "photos": [
+   {
+    "file": "1347-01.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Дорога среди кустарника, за ней скальная стена и лес на склоне",
+     "en": "A road through scrubland, with a rock wall and a wooded slope behind it",
+     "es": "Una carretera entre matorrales; detrás, una pared de roca y una ladera boscosa",
+     "de": "Eine Straße durch Buschland, dahinter eine Felswand und ein bewaldeter Hang",
+     "fr": "Une route entre les buissons, avec une paroi rocheuse et un versant boisé derrière",
+     "pt-BR": "Uma estrada entre arbustos, com um paredão de rocha e uma encosta com floresta ao fundo",
+     "ja": "低木の間を通る道と、その奥の岩壁と森の斜面",
+     "zh-Hans": "灌木丛中的公路，后面是岩壁和长满树木的山坡",
+     "uk": "Дорога серед чагарнику, за нею скельна стіна й ліс на схилі",
+     "be": "Дарога сярод хмызняку, за ёй скальная сцяна і лес на схіле"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   },
+   {
+    "file": "1347-02.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Скалолаз на стене, внизу стоит страхующий в жёлтом шлеме",
+     "en": "A climber on the wall, with a belayer in a yellow helmet below",
+     "es": "Una persona escala la pared; abajo asegura otra con casco amarillo",
+     "de": "Eine kletternde Person in der Wand, unten sichert jemand mit gelbem Helm",
+     "fr": "Une personne grimpe sur la paroi, une autre l’assure en bas, casque jaune sur la tête",
+     "pt-BR": "Uma pessoa escala a parede; embaixo, outra faz a segurança de capacete amarelo",
+     "ja": "岩壁を登るクライマーと、下で確保する黄色いヘルメットの人",
+     "zh-Hans": "攀登者在岩壁上，下方是戴黄色头盔的保护者",
+     "uk": "Скелелаз на стіні, унизу стоїть страхувальник у жовтому шоломі",
+     "be": "Скалалаз на сцяне, унізе стаіць страхоўшчык у жоўтым шлеме"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   },
+   {
+    "file": "1347-03.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Скалолаз в чёрном шлеме упирается ногами в рельефную скалу",
+     "en": "A climber in a black helmet braces both feet against the rugged rock",
+     "es": "Una persona con casco negro escala apoyando los pies en la roca rugosa",
+     "de": "Eine kletternde Person mit schwarzem Helm stemmt die Füße gegen den zerklüfteten Fels",
+     "fr": "Une personne au casque noir grimpe, les pieds calés contre la roche accidentée",
+     "pt-BR": "Uma pessoa de capacete preto escala com os pés apoiados na rocha irregular",
+     "ja": "黒いヘルメットのクライマーが、起伏のある岩に両足を突っ張っている",
+     "zh-Hans": "戴黑色头盔的攀登者双脚蹬在凹凸的岩壁上",
+     "uk": "Скелелаз у чорному шоломі впирається ногами в рельєфну скелю",
+     "be": "Скалалаз у чорным шлеме ўпіраецца нагамі ў рэльефную скалу"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   },
+   {
+    "file": "1347-04.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Человек на верёвке на скале у моря, внизу стоит страхующий",
+     "en": "A climber on a rope on a rock by the sea, with a belayer below",
+     "es": "Una persona con cuerda en una roca junto al mar; abajo, quien la asegura",
+     "de": "Eine Person am Seil an einem Felsen am Meer, unten steht die sichernde Person",
+     "fr": "Une personne encordée sur un rocher au bord de la mer, une autre l’assure en bas",
+     "pt-BR": "Uma pessoa na corda em uma rocha à beira-mar; embaixo, quem faz a segurança",
+     "ja": "海辺の岩でロープにつながった人と、下で確保する人",
+     "zh-Hans": "海边岩壁上系着绳子的人，下方站着保护者",
+     "uk": "Людина на мотузці на скелі біля моря, унизу стоїть страхувальник",
+     "be": "Чалавек на вяроўцы на скале ля мора, унізе стаіць страхоўшчык"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   },
+   {
+    "file": "1347-05.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Скалолаз с оттяжками на поясе, вниз свисают верёвки",
+     "en": "A climber with quickdraws on the harness and ropes hanging down",
+     "es": "Una persona escalando con cintas exprés en el arnés y cuerdas que cuelgan",
+     "de": "Eine kletternde Person mit Expressschlingen am Gurt, Seile hängen herab",
+     "fr": "Une personne qui grimpe, des dégaines au baudrier et des cordes qui pendent",
+     "pt-BR": "Uma pessoa escalando com costuras na cadeirinha e cordas penduradas",
+     "ja": "ハーネスにクイックドローを付けたクライマーと、垂れ下がるロープ",
+     "zh-Hans": "安全带上挂着快挂的攀登者，绳索垂下",
+     "uk": "Скелелаз із відтяжками на поясі, униз звисають мотузки",
+     "be": "Скалалаз з адцяжкамі на поясе, уніз звісаюць вяроўкі"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   },
+   {
+    "file": "1347-06.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Четыре скалолаза на высокой рыжей стене",
+     "en": "Four climbers on a tall orange rock wall",
+     "es": "Cuatro personas escalando una alta pared de roca anaranjada",
+     "de": "Vier Kletternde an einer hohen, orangefarbenen Felswand",
+     "fr": "Quatre personnes grimpent sur une haute paroi orangée",
+     "pt-BR": "Quatro pessoas escalando um paredão alto e alaranjado",
+     "ja": "高いオレンジ色の岩壁にいる4人のクライマー",
+     "zh-Hans": "高大的橙色岩壁上的四名攀登者",
+     "uk": "Чотири скелелази на високій рудій стіні",
+     "be": "Чатыры скалалазы на высокай рудой сцяне"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   },
+   {
+    "file": "1347-08.webp",
+    "w": 800,
+    "h": 533,
+    "alt": {
+     "ru": "Старая каменная кладка с жёлтым лишайником и плющом",
+     "en": "Old stonework with yellow lichen and ivy",
+     "es": "Un viejo muro de piedra con liquen amarillo y hiedra",
+     "de": "Altes Mauerwerk mit gelben Flechten und Efeu",
+     "fr": "Un vieux mur de pierre couvert de lichen jaune et de lierre",
+     "pt-BR": "Um velho muro de pedra com líquen amarelo e hera",
+     "ja": "黄色い地衣類とツタに覆われた古い石積み",
+     "zh-Hans": "长着黄色地衣和常春藤的旧石墙",
+     "uk": "Стара кам’яна кладка з жовтим лишайником і плющем",
+     "be": "Старая каменная муроўка з жоўтым лішайнікам і плюшчом"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   },
+   {
+    "file": "1347-09.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Силуэт человека, который висит на верёвке у скалы",
+     "en": "The silhouette of a person hanging on a rope by the rock",
+     "es": "La silueta de una persona colgada de una cuerda junto a la roca",
+     "de": "Die Silhouette einer Person, die am Seil neben dem Fels hängt",
+     "fr": "La silhouette d’une personne suspendue à une corde près de la paroi",
+     "pt-BR": "A silhueta de uma pessoa pendurada em uma corda junto à rocha",
+     "ja": "岩のそばでロープにぶら下がる人のシルエット",
+     "zh-Hans": "悬在岩壁旁绳索上的人影",
+     "uk": "Силует людини, яка висить на мотузці біля скелі",
+     "be": "Сілуэт чалавека, які вісіць на вяроўцы ля скалы"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   },
+   {
+    "file": "1347-10.webp",
+    "w": 533,
+    "h": 800,
+    "alt": {
+     "ru": "Человек с налобным фонарём висит на верёвке в темноте",
+     "en": "A person with a headlamp hanging on a rope in the dark",
+     "es": "Una persona con una linterna frontal colgada de una cuerda en la oscuridad",
+     "de": "Eine Person mit Stirnlampe hängt im Dunkeln am Seil",
+     "fr": "Une personne avec une lampe frontale, suspendue à une corde dans le noir",
+     "pt-BR": "Uma pessoa com lanterna de cabeça pendurada em uma corda no escuro",
+     "ja": "暗闇の中、ヘッドランプをつけてロープにぶら下がる人",
+     "zh-Hans": "黑暗中戴着头灯悬在绳索上的人",
+     "uk": "Людина з налобним ліхтарем висить на мотузці в темряві",
+     "be": "Чалавек з налобным ліхтаром вісіць на вяроўцы ў цемры"
+    },
+    "large": [
+     1200,
+     2000
+    ]
+   }
+  ]
+ },
+ {
   "id": 1346,
   "date": "2026-12-27",
   "title": {
