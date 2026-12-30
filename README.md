@@ -58,7 +58,7 @@ The post appears in Russian. Add the other languages next to `ru` in `_blog/post
 
 The two newest years are on `/posts/`, each older year has its own page such as `/posts/2024/`, and scrolling to the end of a page adds the next year to it.
 
-A post of 100 words or more in Russian (`page_words` in `_blog/settings.json`) also has a page of its own in English and Russian, such as `/posts/coffee-ritual/`, and the archive in these languages shows only its beginning. The build gives a new long post its address and title from the first line and prints them: check them in `_blog/posts.json` (`page`) or in the editor before publishing, and do not change the address later. `"page": false` keeps a post in the archive only.
+A post of 100 words or more in Russian (`page_words` in `_blog/settings.json`) also has a page of its own in English and Russian, such as `/posts/coffee-ritual/`, and the archive in these languages shows only its beginning. The build gives a new long post its address and title from the first line and prints them: check them in `_blog/posts.json` (`page`) or in the editor before publishing, and do not change the address later. In `page`, `"open": true` shows the whole post in the archive as well, and `"preview": [1, 6]` puts these photos beside the beginning. `"page": false` keeps a post in the archive only.
 
 The build also writes `/posts/feed.xml` and `/ru/posts/feed.xml`, `sitemap.xml` and the sitemaps it lists. Search engines get only `INDEXED_LOCALES` in `_blog/blog.py`; the other languages stay on the site as `noindex`. Check the result:
 

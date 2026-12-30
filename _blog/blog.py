@@ -26,6 +26,7 @@ posts.js adds the next year to the end of the page while the reader scrolls.
 A post of page_words words or more in Russian (settings.json) also has a page of its own in PAGE_LOCALES, /posts/<slug>/, and the
 archive there shows only its beginning. `page` holds the slug and the title, {"slug": "coffee-ritual", "title": {"ru": …, "en": …}}:
 build fills it in for a new post from its first line, so check it before publishing; later the slug stays, as links lead to it.
+`"open": true` in `page` shows the whole post in the archive too; `"preview": [1, 6]` puts these frames beside the beginning of a folded one.
 `"page": false` keeps a long post in the archive only, a `page` written by hand gives one to a short post.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
@@ -152,6 +153,17 @@ def page_of(post, lang):
     return (post.get('page') or None) if lang in PAGE_LOCALES else None
 
 
+def folded(post, lang):
+    """The feed shows only the beginning of a post with a page, unless its page says "open": true."""
+    page = page_of(post, lang)
+    return bool(page) and not page.get('open')
+
+
+def face(post, lang):
+    """The kind of a post in the feed. A folded one is short; "preview": [1, 9, 6] puts these frames beside it."""
+    return kind(post) if not folded(post, lang) else 'story' if post['page'].get('preview') else 'brief'
+
+
 def slug_of(text):
     text = re.sub("['’]", '', unicodedata.normalize('NFKD', text)).encode('ascii', 'ignore').decode()
     out = ''
@@ -193,7 +205,8 @@ def check_pages(posts):
         page = p.get('page')
         if page is None or page is False:
             continue
-        if (not isinstance(page, dict) or set(page) != {'slug', 'title'} or not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', str(page['slug'])) or page['slug'].isdigit() or page['slug'] in ('photos', 'share')
+        if (not isinstance(page, dict) or set(page) - {'open', 'preview'} != {'slug', 'title'} or page.get('open', True) is not True
+                or 'preview' in page and not (isinstance(page['preview'], list) and page['preview'] and all(type(n) is int and 1 <= n <= len(p.get('photos', [])) for n in page['preview'])) or not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', str(page['slug'])) or page['slug'].isdigit() or page['slug'] in ('photos', 'share')
                 or not isinstance(page['title'], dict) or set(page['title']) != set(PAGE_LOCALES) or not all(isinstance(t, str) and t.strip() for t in page['title'].values())
                 or not all(p['text'].get(l) for l in PAGE_LOCALES)):
             raise ValueError(f'post {p["id"]}: page needs a slug such as coffee-ritual and a title in {", ".join(PAGE_LOCALES)}')
@@ -228,6 +241,7 @@ def prose(post, lang, full=False):
     parts = body(post, lang) if page else paragraphs(text_of(post, lang))
     if page and not full:
         out = [f'<h3 class="lead"><a href="{permalink(post, [], lang)}">{escape(title(post, lang))}</a></h3>']
+    if folded(post, lang) and not full:
         parts = [next(p for p in parts if not FRAMES.fullmatch(p) and not p.startswith('### '))]
     heading = 'h2' if full else 'h4'
     for i, p in enumerate(parts):
@@ -245,7 +259,7 @@ def prose(post, lang, full=False):
                 else 'aside' if re.match(r'p\.\s?[sd]\.|> ', p, re.I) else '')
         p = p[2:] if p.startswith('> ') and kind == 'aside' else p
         out.append(f'<p{f" class={chr(34)}{kind}{chr(34)}" if kind else ""}>{inline(p)}</p>')
-    if page and not full:
+    if folded(post, lang) and not full:
         out.append(f'<p><a class="full" href="{permalink(post, [], lang)}" aria-label="{PAGE_WORDS[lang]["full"]}: {escape(title(post, lang))}">{PAGE_WORDS[lang]["full"]}</a></p>')
     return '\n'.join(out)
 
@@ -439,14 +453,17 @@ def reference(post, posts, lang):
 
 def article(post, posts, before, after, flip, lang, full=False):
     k, i, photos = kind(post), post['id'], post.get('photos', [])
-    if page_of(post, lang) and not full:   # only the beginning: the photos are on the page of the post
+    preview = not full and folded(post, lang) and post['page'].get('preview')
+    if preview:
+        k, post = 'story', {**post, 'cover': preview, 'show': len(preview)}
+    elif folded(post, lang) and not full:   # only the beginning: the photos are on the page of the post
         k, photos = 'brief', []
     elif full and k == 'album':
         k = 'story'
     date = f'<a class="source" id="date-{i}" href="#post-{i}">{stamp(post["date"], lang)}</a>'
     text = '' if k == 'album' else f'<div class="prose"{original(post, lang)}>{prose(post, lang, full)}</div>'
     ref = reference(post, posts, lang)
-    long = len(post['text']['ru']) > LONG
+    long = len(post['text']['ru']) > LONG and not preview
     if k == 'album':
         body = date + gallery(post, before if before in ('essay', 'brief') else 'full', lang)
     elif k == 'report':
@@ -471,7 +488,7 @@ def article(post, posts, before, after, flip, lang, full=False):
 
 
 def feed(posts, everything=None, lang='en'):
-    kinds = ['brief' if page_of(p, lang) else kind(p) for p in posts]
+    kinds = [face(p, lang) for p in posts]
     around = [None, *kinds, None]
     return '\n'.join(
         article(p, everything or posts, around[j], around[j + 2], kinds[j] == 'story' and kinds[:j].count('story') % 2 == 1, lang)

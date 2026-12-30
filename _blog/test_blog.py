@@ -143,6 +143,25 @@ class Blog(unittest.TestCase):
         post['text']['en'] = 'You need:\n- a visa\n- a ticket'
         self.assertEqual(blog.summary(post, 'en'), 'You need: a visa, a ticket.')
 
+    def test_a_post_with_a_page_can_be_whole_or_have_frames_in_the_archive(self):
+        page = {'slug': 'x-y', 'title': {'ru': 'Имя', 'en': 'A name'}}
+        post = {'id': 9, 'date': '2027-01-02', 'photos': [{'file': f'{n}.webp', 'w': 3, 'h': 2} for n in range(1, 5)], 'text': {l: '**Name**\n\nOne\n\nTwo' + ' word' * 100 for l in ('ru', 'en')}}
+        whole = blog.feed([{**post, 'page': {**page, 'open': True}}])
+        self.assertRegex(whole, r'(?s)<a href="/posts/x-y/">A name</a></h3>\n<p>One</p>\n<p>Two word.*1\.webp')
+        self.assertNotIn('class="full"', whole)
+        some = blog.feed([{**post, 'page': {**page, 'preview': [1, 3]}}])
+        self.assertIn('class="full"', some)
+        self.assertNotIn('Two', some)
+        shown, rest = some.split('<template>')
+        self.assertEqual([re.findall(r'data-frame="(\d)"', part) for part in (shown, rest)], [['1', '3'], ['2', '4']])
+        self.assertIn('4 photos', some)
+        for bad in ({'open': False}, {'open': 1}, {'preview': []}, {'preview': [5]}, {'preview': True}, {'other': 1}):
+            with self.assertRaises(ValueError, msg=bad):
+                blog.check_pages([{**post, 'page': {**page, **bad}}])
+        posts = [{**post, 'page': {**page, 'open': True, 'preview': [1]}}]
+        edit.change_page(posts, {'id': 9, 'page': {**page, 'slug': 'new'}})
+        self.assertEqual(posts[0]['page'], {**page, 'slug': 'new', 'open': True, 'preview': [1]})
+
     def test_every_post_page_differs(self):
         own = [p for p in POSTS if p.get('page')]
         for lang in blog.PAGE_LOCALES:

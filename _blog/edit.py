@@ -54,6 +54,8 @@ def change_page(posts, new):
     if page and isinstance(page, dict) and page.get('slug') == '' and isinstance(page.get('title'), dict):
         page['slug'] = blog.slug_of(str(page['title'].get('en')))
     before = post.get('page')
+    if before and isinstance(page, dict):   # the panel does not show these two
+        page = {**{k: before[k] for k in ('open', 'preview') if k in before}, **page}
     post['page'] = page
     try:
         if page is not False and not isinstance(page, dict):

@@ -31,7 +31,8 @@
    "title": {
     "ru": "Не собирайте данные, без которых сервис и так работает",
     "en": "Don’t collect data your service works fine without"
-   }
+   },
+   "open": true
   }
  },
  {
@@ -1087,7 +1088,8 @@
    "title": {
     "ru": "Кофе как ритуал",
     "en": "Coffee as a ritual"
-   }
+   },
+   "open": true
   }
  },
  {
@@ -1394,7 +1396,8 @@
    "title": {
     "ru": "Сабатикл как попытка выйти из IT",
     "en": "A sabbatical as an attempt to get out of IT"
-   }
+   },
+   "open": true
   }
  },
  {
@@ -1982,7 +1985,8 @@
    "title": {
     "ru": "Скалы Краби: мой второй выезд",
     "en": "Climbing in Krabi: my second trip to the rocks"
-   }
+   },
+   "open": true
   }
  },
  {
@@ -2005,7 +2009,8 @@
    "title": {
     "ru": "Виза DTV в Таиланд: что нужно и что она даёт",
     "en": "Thailand’s DTV visa: what you need and what you get"
-   }
+   },
+   "open": true
   }
  },
  {
@@ -2796,7 +2801,8 @@
    "title": {
     "ru": "Впечатления после Марокко",
     "en": "Impressions after Morocco"
-   }
+   },
+   "open": true
   }
  },
  {
@@ -5540,7 +5546,11 @@
    "title": {
     "ru": "Израиль, или что делать, если ты проспал самолет",
     "en": "Israel, or what to do if you overslept your flight"
-   }
+   },
+   "preview": [
+    1,
+    6
+   ]
   }
  }
 ]
