@@ -5,6 +5,7 @@
 
 Each album gets a panel: how many frames, which ones, in what order and rows. Changes go to posts.json,
 the rules for all albums to settings.json, and the pages are rebuilt at once.
+A post with text also has a line about its own page: on or off, its address and titles.
 Without ?edit the pages look exactly as on the site.
 """
 import json
@@ -18,7 +19,7 @@ import blog
 
 POSTS, SETTINGS = blog.HERE / 'posts.json', blog.HERE / 'settings.json'
 LOCK = threading.Lock()
-LIMITS = {'frames': (1, 12), 'size': (.6, 1.6), 'phone': (1, 3)}
+LIMITS = {'frames': (1, 12), 'size': (.6, 1.6), 'phone': (1, 3), 'page_words': (20, 2000)}
 
 
 def whole(n, low, high):
@@ -42,6 +43,25 @@ def change(posts, new):
         post.pop(key, None)
         if value:
             post[key] = value
+
+
+def change_page(posts, new):
+    """Give the post a page of its own, or keep it in the archive only. An empty slug is made from the title."""
+    post = next((p for p in posts if p['id'] == new.get('id')), None)
+    if not post or set(new) != {'id', 'page'}:
+        raise ValueError('no such post or field')
+    page = new['page']
+    if page and isinstance(page, dict) and page.get('slug') == '' and isinstance(page.get('title'), dict):
+        page['slug'] = blog.slug_of(str(page['title'].get('en')))
+    before = post.get('page')
+    post['page'] = page
+    try:
+        if page is not False and not isinstance(page, dict):
+            raise ValueError('page')
+        blog.check_pages(posts)
+    except ValueError:
+        post['page'] = before
+        raise
 
 
 def settings(new):
@@ -86,7 +106,7 @@ class Handler(SimpleHTTPRequestHandler):
         if 'edit' in parse_qs(url.query, keep_blank_values=True) and '/posts/' in url.path and '..' not in url.path and page.is_file():
             with LOCK:
                 state = {'settings': {**blog.DEFAULTS, **json.loads(SETTINGS.read_text())}, 'defaults': blog.DEFAULTS,
-                         'posts': {p['id']: {k: p[k] for k in ('show', 'rows', 'cover') if k in p} for p in json.loads(POSTS.read_text())}}
+                         'posts': {p['id']: {k: p[k] for k in ('show', 'rows', 'cover', 'page') if k in p} for p in json.loads(POSTS.read_text())}}
                 html = page.read_text()
             data = json.dumps(state).replace('<', '\\u003c')
             html = html.replace(' data-next>', '>')   # one year at a time: the page reloads after each change
@@ -104,6 +124,10 @@ class Handler(SimpleHTTPRequestHandler):
                 if self.path == '/__edit/post':
                     posts = json.loads(POSTS.read_text())
                     change(posts, new)
+                    save(POSTS, posts)
+                elif self.path == '/__edit/page':
+                    posts = json.loads(POSTS.read_text())
+                    change_page(posts, new)
                     save(POSTS, posts)
                 elif self.path == '/__edit/settings':
                     save(SETTINGS, settings(new))

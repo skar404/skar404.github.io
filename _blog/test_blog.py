@@ -2,10 +2,13 @@
 import json
 import random
 import re
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import blog
+import check_seo
 import edit
 
 POSTS = json.loads((blog.HERE / 'posts.json').read_text())
@@ -18,7 +21,7 @@ class Blog(unittest.TestCase):
     def test_any_order_keeps_every_post_and_photo_once(self):
         for seed in range(40):
             posts = random.Random(seed).sample(POSTS, len(POSTS))
-            html = blog.feed(posts)
+            html = blog.feed(posts, lang='de')   # the English archive shows only the beginning of a long post
             self.assertEqual(re.findall(r'<article [^>]*id="post-(\d+)"', html), [str(p['id']) for p in posts])
             shown = re.findall(r'src="/posts/photos/([^"]+)"', html)
             self.assertEqual(sorted(shown), sorted(f['file'] for p in POSTS for f in p.get('photos', [])))
@@ -90,8 +93,8 @@ class Blog(unittest.TestCase):
                     {'id': 9, 'cover': [1, 1]}, {'id': 9, 'cover': [6]}, {'id': 9, 'cover': 'x'}, {'id': 9, 'text': 'x'}):
             with self.assertRaises(ValueError, msg=bad):
                 edit.change(posts, bad)
-        self.assertEqual(edit.settings({'frames': 4, 'size': 1.2, 'phone': 1}), {'frames': 4, 'size': 1.2, 'phone': 1})
-        for bad in ({}, {'frames': 0, 'size': 1, 'phone': 1}, {'frames': 4, 'size': 9, 'phone': 1}, {'frames': 4, 'size': 1, 'phone': '1'}):
+        self.assertEqual(edit.settings({'frames': 4, 'size': 1.2, 'phone': 1, 'page_words': 100}), {'frames': 4, 'size': 1.2, 'phone': 1, 'page_words': 100})
+        for bad in ({}, {'frames': 0, 'size': 1, 'phone': 1, 'page_words': 100}, {'frames': 4, 'size': 9, 'phone': 1, 'page_words': 100}, {'frames': 4, 'size': 1, 'phone': '1', 'page_words': 100}):
             with self.assertRaises(ValueError, msg=bad):
                 edit.settings(bad)
 
@@ -103,6 +106,64 @@ class Blog(unittest.TestCase):
         self.assertIn('excerpt">A &lt;b&gt;<', html)
         self.assertNotIn('<h3', blog.feed([{**next(p for p in POSTS if not p.get('title')), 'name': {'ru': 'Имя'}}]))
         self.assertRegex(blog.preview([post]), r'<h3 [^>]*>A &lt;b&gt;</h3>\s*<p>Hello</p>')
+
+    def test_a_long_post_gets_a_page_by_itself(self):
+        long = {'id': 9, 'date': '2027-01-02', 'text': {'ru': 'Привет, мир. ' + 'слово ' * 99, 'en': 'Hello, Nausicaä’s world. ' + 'word ' * 99}}
+        posts = [long, {'id': 8, 'date': '2027-01-01', 'text': {'ru': 'слово ' * 99, 'en': 'x'}}, {**long, 'id': 7, 'page': False}, {**long, 'id': 6},
+                 {'id': 5, 'date': '2027-01-01', 'text': {'ru': 'слово ' * 200}}]
+        self.assertEqual([p['id'] for p in blog.settle(posts)], [9, 6])
+        self.assertEqual(long['page'], {'slug': 'hello-nausicaas-world', 'title': {'en': 'Hello, Nausicaä’s world', 'ru': 'Привет, мир'}})
+        self.assertEqual(posts[3]['page']['slug'], 'hello-nausicaas-world-2')
+        self.assertEqual(blog.settle(posts), [])
+        blog.check_pages(posts)
+        for bad in ({'slug': '2024', 'title': long['page']['title']}, {'slug': 'A b', 'title': long['page']['title']}, {'slug': 'photos', 'title': long['page']['title']}, {'slug': 'x', 'title': {'en': 'x'}}, True):
+            with self.assertRaises(ValueError, msg=bad):
+                blog.check_pages([{**long, 'page': bad}])
+        with self.assertRaises(ValueError):
+            blog.check_pages([long, {**long, 'id': 1}])
+
+    def test_the_archive_shows_the_beginning_and_the_page_everything(self):
+        post = {'id': 9, 'date': '2027-01-02', 'page': {'slug': 'x-y', 'title': {'ru': 'Имя', 'en': 'A <b>'}}, 'photos': [{'file': 'a.webp', 'w': 3, 'h': 2}] * 2,
+                'text': {l: '**Name**\n\nOne\n\nTwo' for l in ('ru', 'en', 'de')}}
+        html = blog.feed([post])
+        self.assertIn('id="post-9"', html)
+        self.assertEqual(blog.picture(post), 'https://malina.page/posts/share/a.jpg')
+        self.assertIn('width" content="3"', blog.picture_tags(post))
+        self.assertIn('https://malina.page/img/og.jpg"', blog.picture_tags({'id': 1}))
+        self.assertIn('<h3 class="lead"><a href="/posts/x-y/">A &lt;b&gt;</a></h3>\n<p>One</p>\n<p><a class="full" href="/posts/x-y/"', html)
+        self.assertNotIn('Two', html)
+        self.assertNotIn('a.webp', html)
+        whole = blog.article(post, [post], None, None, False, 'ru', True)
+        self.assertRegex(whole, r'(?s)<p>One</p>\n<p>Two</p>.*a\.webp')
+        self.assertNotIn('Name', whole)
+        self.assertRegex(blog.feed([post], lang='de'), r'(?s)a\.webp.*Name.*Two')
+        self.assertIn('/posts/x-y/', blog.preview([post]))
+        self.assertIn('/de/posts/#post-9', blog.preview([post], 'de'))
+        self.assertEqual(blog.summary(post, 'en'), 'One. Two.')
+        post['text']['en'] = 'You need:\n- a visa\n- a ticket'
+        self.assertEqual(blog.summary(post, 'en'), 'You need: a visa, a ticket.')
+
+    def test_every_post_page_differs(self):
+        own = [p for p in POSTS if p.get('page')]
+        for lang in blog.PAGE_LOCALES:
+            for of in (blog.title, blog.summary, lambda p, l: blog.permalink(p, POSTS, l)):
+                self.assertEqual(len({of(p, lang) for p in own}), len(own))
+            years = sorted({p['date'][:4] for p in POSTS})
+            self.assertEqual(len({blog.about_years(POSTS, [y], ['x'], lang) for y in years}), len(years))
+            items = ET.fromstring(blog.rss(POSTS, lang)).findall('channel/item')
+            self.assertEqual(len(items), blog.FEED)
+            self.assertTrue(all(i.find('title').text and i.find('link').text.startswith('https://malina.page' + blog.link(lang, 'posts/')) for i in items))
+
+    def test_editor_of_pages(self):
+        posts = [{'id': 9, 'text': {'ru': 'a', 'en': 'b'}}]
+        edit.change_page(posts, {'id': 9, 'page': {'slug': '', 'title': {'ru': 'Имя', 'en': 'A name'}}})
+        self.assertEqual(posts[0]['page']['slug'], 'a-name')
+        for bad in ({'id': 9, 'page': {'slug': '2024', 'title': {'ru': 'x', 'en': 'x'}}}, {'id': 9, 'page': True}, {'id': 9, 'page': None}, {'id': 9}, {'id': 8, 'page': False}):
+            with self.assertRaises(ValueError, msg=bad):
+                edit.change_page(posts, bad)
+        self.assertEqual(posts[0]['page']['slug'], 'a-name')
+        edit.change_page(posts, {'id': 9, 'page': False})
+        self.assertIs(posts[0]['page'], False)
 
     def test_code_is_kept_as_written(self):
         post = {'id': 9, 'date': '2027-01-02', 'text': {'ru': 'Вот\n\n```\nif a < b:\n\n  **x**\n```\n\n`y` ~~z~~'}}
@@ -183,10 +244,49 @@ class Languages(unittest.TestCase):
         html = blog.preview(POSTS, 'ar')
         self.assertIn(blog.WORDS['ar']['all_posts'], html)
         self.assertIn('lang="en" dir="ltr"', html)
-        self.assertEqual({h.split('#')[0] for h in re.findall(r'href="([^"]*)', html)}, {'/posts/'})
-        self.assertNotIn('hreflang="yue"', blog.alternates(''))
+        self.assertEqual({h.split('#')[0] for h in re.findall(r'href="([^"]*)', html)} - {blog.permalink(p, POSTS) for p in POSTS if p.get('page')}, {'/posts/'})
         self.assertEqual(blog.menu('ar', '').count('hreflang='), len(blog.HOMES))
         self.assertEqual(blog.menu('de', 'posts/').count('hreflang='), len(blog.LANGS))
+
+    def test_search_engines_get_only_the_languages_of_the_list(self):
+        self.assertIn('hreflang="x-default"', blog.search('ru', '', blog.HOMES))
+        self.assertNotIn('hreflang="de"', blog.search('ru', '', blog.HOMES))
+        self.assertTrue(blog.search('de', '', blog.HOMES).startswith('<meta name="robots" content="noindex">'))
+        self.assertEqual(blog.search('en-GB', '', blog.HOMES), '<link rel="canonical" href="https://malina.page/">')
+
+    def test_the_check_of_the_site_finds_each_fault(self):
+        page = lambda lang, url, more='': (f'<html lang="{lang}"><head><link rel="canonical" href="https://a.b{url}">'
+                                          + ''.join(f'<link rel="alternate" hreflang="{l}" href="https://a.b{u}">' for l, u in (('en', '/'), ('ru', '/ru/'), ('x-default', '/'))) + more)
+        xml = lambda tag, item, urls: f'<{tag} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<{item}><loc>https://a.b{u}</loc></{item}>' for u in urls) + f'</{tag}>'
+        good = {'index.html': page('en', '/'), 'ru/index.html': page('ru', '/ru/'), 'robots.txt': 'Sitemap: https://a.b/sitemap.xml\n',
+                'sitemap.xml': xml('sitemapindex', 'sitemap', ['/sitemap-en.xml']), 'sitemap-en.xml': xml('urlset', 'url', ['/', '/ru/'])}
+        faults = {'is noindex|but noindex': {'ru/index.html': page('ru', '/ru/', '<meta name="robots" content="NOINDEX, follow">')},
+                  'canonical is': {'ru/index.html': page('ru', '/')}, 'not mutual': {'ru/index.html': page('ru', '/ru/').replace('hreflang="en"', 'hreflang="x"')},
+                  'there is no page': {'sitemap-en.xml': xml('urlset', 'url', ['/', '/ru/', '/de/'])}, 'mismatched tag|not well-formed': {'sitemap-en.xml': '<a><b></a>'},
+                  'twice': {'sitemap-en.xml': xml('urlset', 'url', ['/', '/ru/', '/'])}, 'not an index': {'sitemap.xml': xml('urlset', 'url', ['/'])},
+                  'robots.txt': {'robots.txt': 'User-agent: *\n'}}
+        for expected, change in {None: {}, **faults}.items():
+            with tempfile.TemporaryDirectory() as folder:
+                for name, text in {**good, **change}.items():
+                    (Path(folder) / name).parent.mkdir(exist_ok=True)
+                    (Path(folder) / name).write_text(text)
+                errors = check_seo.check(folder, 'https://a.b', ['en', 'ru'])[0]
+                self.assertRegex('\n'.join(errors), expected) if expected else self.assertEqual(errors, [])
+
+    def test_the_check_skips_files_behind_redirects(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root, xml = Path(folder), '<{0} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><{1}><loc>https://a.b{2}</loc></{1}></{0}>'
+            (root / 'en').mkdir()
+            (root / 'en/index.html').write_text('<html lang="en"><link rel="canonical" href="https://a.b/en/">')
+            (root / 'privacy.html').write_text('<html lang="en"><link rel="canonical" href="https://a.b/gone/">')
+            (root / 'robots.txt').write_text('Sitemap: https://a.b/sitemap.xml\n')
+            (root / 'sitemap.xml').write_text(xml.format('sitemapindex', 'sitemap', '/sitemap-en.xml'))
+            (root / 'sitemap-en.xml').write_text(xml.format('urlset', 'url', '/en/'))
+            check = lambda *moving: '\n'.join(check_seo.check(root, 'https://a.b', ['en'], moving=moving)[0])
+            self.assertIn('/gone/ is missing', check())
+            self.assertEqual(check('/', '/privacy'), '')
+            (root / 'sitemap-en.xml').write_text(xml.format('urlset', 'url', '/privacy'))
+            self.assertIn('it redirects', check('/privacy'))
 
     def test_an_address_ends_at_chinese_punctuation(self):
         self.assertIn('<a href="https://a.b/">https://a.b/</a>（x）', blog.inline('https://a.b/（x）'))

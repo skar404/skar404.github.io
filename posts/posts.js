@@ -18,7 +18,8 @@
     if (!link || scrollY < 200) return;
     const read = [...journal.querySelectorAll('article')].find(entry => entry.getBoundingClientRect().bottom > 140);
     if (!read) return;
-    const year = read.closest('.year').querySelector('h2').textContent;
+    const year = read.closest('.year')?.querySelector('h2').textContent;
+    if (!year) return;   // the page of one post: its menu already leads to the post
     link.href = link.pathname.replace(/posts\/.*/, 'posts/') + (journal.dataset.front.includes(year) ? '' : year + '/') + '#' + read.id;
   }, true);
   const dialog = journal.querySelector('dialog');

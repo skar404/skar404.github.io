@@ -36,7 +36,7 @@ git subtree push --prefix=camera https://github.com/skar404/glitchy-camera-site.
 
 The homepage and `404.html` are generated in every language of `_blog/words/`, the blog at `malina.page/posts/` in the ten languages that have its words; from the other homepages the links lead to the English blog, from a regional variant such as `/es-MX/` to the blog in its language. English stands at the root, the others under their code, such as `/de/` and `/de/posts/`. Do not edit the resulting pages. Edit the files in `_blog/` and rebuild:
 
-- `home.html`, `page.html`, `404.html`: the templates
+- `home.html`, `page.html`, `post.html`, `404.html`: the templates; `viewer.html` is the photo viewer of the blog
 - `projects.json`: the names, icons, links and order of the projects, once for all languages
 - `words/de.json`: the words of the interface and the descriptions of the projects in one language; a new file adds a language, and without the words of the blog, such as `months`, only its homepage and 404 page
 - `posts.json`: the posts
@@ -56,7 +56,15 @@ python3 _blog/blog.py add 1350
 
 The post appears in Russian. Add the other languages next to `ru` in `_blog/posts.json`, a `title` in the same languages if the post needs a heading, and rebuild.
 
-The two newest years are on `/posts/`, each older year has its own page such as `/posts/2024/`, and scrolling to the end of a page adds the next year to it; the build also updates their links in `sitemap.xml`.
+The two newest years are on `/posts/`, each older year has its own page such as `/posts/2024/`, and scrolling to the end of a page adds the next year to it.
+
+A post of 100 words or more in Russian (`page_words` in `_blog/settings.json`) also has a page of its own in English and Russian, such as `/posts/coffee-ritual/`, and the archive in these languages shows only its beginning. The build gives a new long post its address and title from the first line and prints them: check them in `_blog/posts.json` (`page`) or in the editor before publishing, and do not change the address later. `"page": false` keeps a post in the archive only.
+
+The build also writes `/posts/feed.xml` and `/ru/posts/feed.xml`, `sitemap.xml` and the sitemaps it lists. Search engines get only `INDEXED_LOCALES` in `_blog/blog.py`; the other languages stay on the site as `noindex`. Check the result:
+
+```sh
+python3 _blog/check_seo.py . https://malina.page en,ru --old origin/main
+```
 
 A long story can have subheadings (`### Name`) and photos between its paragraphs: `![3-5,8] caption` as a paragraph of its own.
 

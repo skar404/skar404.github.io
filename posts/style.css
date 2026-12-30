@@ -156,6 +156,8 @@
     margin-bottom: 19px;
   }
   .essay .lead { font-size: clamp(30px, 2.55vw, 37px); }
+  .journal .prose .lead a { color: inherit; text-decoration: none; }
+  .journal .prose .lead a:hover { color: var(--studio-accent); }
   .prose .aside { font-size: .91em; }
   .prose .foot {
     border-top: 1px solid var(--studio-rule);
@@ -168,6 +170,32 @@
   .feed .brief { font-size: 18px; }
   .brief .lead { font-size: clamp(29px, 2.55vw, 37px); }
   .alone { width: 100%; max-width: 42rem; justify-self: center; }
+  /* A page of one post, see _blog/post.html. */
+  .post-head { padding-block: clamp(30px, 4vw, 60px) clamp(10px, 1.4vw, 20px); }
+  .post-head h1 {
+    max-width: 20em;
+    font: 400 clamp(36px, 4.5vw, 62px)/1.08 var(--studio-display);
+    letter-spacing: -.045em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .post-head .translation { margin: 10px 0 -14px; }
+  .essay-post :is(.post-head, .beside), .brief-post :is(.post-head, .beside) { width: 100%; max-width: 42rem; margin-inline: auto; }
+  .report-post :is(.post-head, .beside) { width: 100%; max-width: 56rem; margin-inline: auto; }
+  .beside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px var(--gutter);
+    margin-top: var(--space);
+    padding-top: 14px;
+    border-top: 1px solid var(--studio-rule);
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .beside a { padding-block: 10px; text-wrap: pretty; }
+  .beside span { display: block; margin-bottom: 4px; font: var(--mono); letter-spacing: 0; color: var(--studio-muted); }
+  .beside .newer { grid-column: 2; }
+  .beside .archive { grid-column: 1 / -1; justify-self: start; color: var(--studio-accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   /* Only a text followed by a caption album can share a row.
      Its date and opening always precede the next date vertically. */
   @media (min-width: 901px) {
@@ -248,6 +276,8 @@
   }
   @media (max-width: 680px) {
     .journal { --space: 42px; --mono: 12px/1.45 var(--studio-mono); }
+    .beside { grid-template-columns: 1fr; font-size: 16px; }
+    .beside .newer { grid-column: 1; }
     .mast { display: block; padding: 23px 0 22px; }
     .mast h1 { font-size: 76px; margin-bottom: 9px; }
     .channel { font-size: clamp(24px, 8vw, 34px); }
@@ -347,7 +377,7 @@
   .report { width: 100%; max-width: 56rem; justify-self: center; }
   .report .prose > :not(figure, .lead) { max-width: 42rem; }
   .report .prose .lead { font-size: clamp(30px, 3.1vw, 44px); }
-  .prose h4 { margin: 1.9em 0 .6em; font: 400 clamp(23px, 1.9vw, 27px)/1.2 var(--studio-display); letter-spacing: -.03em; }
+  .prose :is(h2, h4) { margin: 1.9em 0 .6em; font: 400 clamp(23px, 1.9vw, 27px)/1.2 var(--studio-display); letter-spacing: -.03em; }
   .report figure { margin: 1.7em 0; max-width: calc(var(--sum) * 460px); }
   .report figcaption { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--studio-muted); }
   .report figcaption a { padding-block: 4px; margin-block: -4px; min-height: 0; }

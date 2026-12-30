@@ -14,7 +14,8 @@
     .edit-line > label, .edit-line > span { display: inline-flex; align-items: center; gap: 6px; }
     .journal .edit button, .edit-all button { min-width: 34px; min-height: 34px; padding: 0 9px; border: 1px solid #c9c5b8; border-radius: 7px; background: #f8f7f2; font: inherit; color: inherit; cursor: pointer; }
     .journal .edit button:disabled { opacity: .35; }
-    .edit select { font: inherit; min-height: 34px; }
+    .edit select, .edit input { font: inherit; min-height: 34px; }
+    .edit input { padding: 0 8px; border: 1px solid #c9c5b8; border-radius: 7px; max-width: 100%; box-sizing: border-box; }
     .edit b { font-weight: 600; }
     .edit i { font-style: normal; color: #6b7069; }
     .edit .hand { color: #a13d26; }
@@ -49,6 +50,19 @@
     const out = [[n]];
     for (let first = 1; first < n; first++) for (const rest of ways(n - first, rows - 1)) out.push([first, ...rest]);
     return out;
+  }
+
+  // A page of its own for a long post: on or off, the address and the titles.
+  for (const article of document.querySelectorAll('article:not(.album)')) {
+    const id = Number(article.id.slice(5)), page = state.posts[id].page;
+    const field = (name, value, size) => make('input', {value, size, ariaLabel: name, placeholder: name});
+    const slug = field('адрес', page?.slug || '', 24), ru = field('заголовок, ru', page?.title?.ru || '', 34), en = field('заголовок, en', page?.title?.en || '', 34);
+    article.append(make('div', {className: 'edit', lang: 'ru'}, make('div', {className: 'edit-line'},
+      make('span', {}, `№ ${id}`, make('i', {textContent: page ? 'своя страница' : 'только в архиве'})), slug, ru, en,
+      make('button', {type: 'button', className: 'edit-page', textContent: page ? 'Сохранить' : 'Сделать страницу',
+        onclick: () => send('page', {id, page: {slug: slug.value.trim(), title: {ru: ru.value.trim(), en: en.value.trim()}}}, article)}),
+      make('button', {type: 'button', textContent: 'Без страницы', disabled: !page, onclick: () => send('page', {id, page: false}, article)}),
+      make('i', {textContent: page ? 'После публикации адрес не менять: на него ссылаются.' : 'Пустой адрес сделаю из английского заголовка.'}))));
   }
 
   for (const article of document.querySelectorAll('article')) {
@@ -115,7 +129,7 @@
   }
   document.body.append(make('div', {className: 'edit-all', lang: 'ru'}, make('div', {className: 'edit-line'},
     make('b', {textContent: 'Для всех альбомов'}),
-    step('Кадров не больше', 'frames', 1, 1, 12), step('Крупность', 'size', .1, .6, 1.6), step('В ряд на телефоне', 'phone', 1, 1, 3),
+    step('Кадров не больше', 'frames', 1, 1, 12), step('Крупность', 'size', .1, .6, 1.6), step('В ряд на телефоне', 'phone', 1, 1, 3), step('Своя страница от слов', 'page_words', 10, 20, 2000),
     make('button', {type: 'button', textContent: 'Как было', onclick: () => send('settings', state.defaults)}),
     make('button', {type: 'button', textContent: 'Телефон', onclick: () => phone.isConnected ? phone.remove() : showPhone()}), note)));
 

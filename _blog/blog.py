@@ -9,7 +9,10 @@
 English pages stand at the root, the others under their code: /de/, /de/posts/2024/. words/de.json holds the words of the
 interface; a new file there adds a language. A file without the words of the blog (such as "months") adds only the homepage
 and the 404 page; their links to the posts lead to the English blog. projects.json holds the names, icons and links of the projects, once for all languages.
-Pages are made from home.html, page.html and 404.html.
+Pages are made from home.html, page.html, post.html and 404.html.
+
+Search engines get only INDEXED_LOCALES, below: to bring a language back, add it there and build. The other languages stay on
+the site and in the menu, but are noindex and out of the sitemaps and hreflang.
 
 Posts live in posts.json, newest first. Text is plain: a blank line starts a paragraph,
 **bold**, ~~struck~~, `code`, ``` on its own line around a block of code, ### before a heading
@@ -20,6 +23,10 @@ The feed shows as many frames of an album as fit without turning into thumbnails
 `rows` such as [2, 3] also sets how they stand; settings.json holds the rules for all the other albums; the whole series opens on click.
 The newest two years are at /posts/, every older year has its own page, /posts/2024/;
 posts.js adds the next year to the end of the page while the reader scrolls.
+A post of page_words words or more in Russian (settings.json) also has a page of its own in PAGE_LOCALES, /posts/<slug>/, and the
+archive there shows only its beginning. `page` holds the slug and the title, {"slug": "coffee-ritual", "title": {"ru": …, "en": …}}:
+build fills it in for a new post from its first line, so check it before publishing; later the slug stays, as links lead to it.
+`"page": false` keeps a long post in the archive only, a `page` written by hand gives one to a short post.
 Jekyll leaves this directory out of the site because its name starts with an underscore.
 """
 import hashlib
@@ -28,8 +35,11 @@ import math
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.request
 from html import escape
+from datetime import datetime, timezone
+from email.utils import format_datetime
 from html.parser import HTMLParser
 from itertools import accumulate, combinations
 from pathlib import Path
@@ -50,14 +60,25 @@ REST = near(sorted(set(WORDS) - set(LANGS) - set(LIKE), key=lambda l: WORDS[l]['
 HOMES = MAIN + REST
 BLOG = {l: l if l in LANGS else LIKE[l] if LIKE.get(l) in LANGS else 'en' for l in HOMES}   # the language of the blog for a homepage
 RTL = 'ar', 'ar-EG', 'he', 'ur', 'pa-Arab'
-NO_HREFLANG = 'fil', 'pcm', 'yue'   # search engines take only two-letter codes there
+INDEXED_LOCALES = 'en', 'ru'   # the languages for search engines, see above; fil, pcm and yue cannot be in hreflang
+PAGE_LOCALES = 'en', 'ru'      # the languages in which a long post has a page of its own
+ENGLISH_ONLY = 'zorro/', 'zorro/support.html', 'photo-lab/', 'photo-lab/support.html'   # other pages in the sitemap; no policies
+SITE = 'https://malina.page'
+SHARE = '/img/og.jpg'          # the picture of a link to a page without photos
+FEED = 30                      # posts in feed.xml
+PAGE_WORDS = {
+    'en': {'full': 'Read in full', 'newer': 'Newer', 'earlier': 'Earlier', 'beside': 'Other posts', 'year': 'Posts by Denis Malin from {year}: ',
+           'and': ' and {n} more.', 'all': 'notes and photos, {n} in all.', 'quote': '“{}”'},
+    'ru': {'full': 'Читать полностью', 'newer': 'Новее', 'earlier': 'Раньше', 'beside': 'Другие посты', 'year': 'Посты Дениса Малина за {year} год: ',
+           'and': ' и ещё {n}.', 'all': 'заметки и фотографии, всего {n}.', 'quote': '«{}»'},
+}
 UPRIGHT = *RTL, *'ja zh-Hans zh-Hant yue ko hy ka bn hi mr ne gu pa or ta te kn ml th'.split()   # no italics, no tight setting
 LONG = 600     # characters of Russian text: a longer post is an essay
 LEAD = 170     # a first paragraph up to this length opens the post in large type
 CAPTION = 90   # an album with text up to this length is captioned, not narrated
 # For albums without their own `show` or `rows`: the most frames in the feed, how large they are (more is larger).
 # `phone` is how many frames may stand side by side on a phone, in every album.
-DEFAULTS = {'frames': 6, 'size': 1, 'phone': 2}
+DEFAULTS = {'frames': 6, 'size': 1, 'phone': 2, 'page_words': 100}
 SETTINGS = dict(DEFAULTS)
 HOME = 5       # frames of the album on the homepage
 STACK = ('<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
@@ -118,9 +139,96 @@ def original(post, lang):
     return '' if lang == 'ru' or post['text'].get(lang) else ' lang="ru"'
 
 
-def prose(post, lang):
-    out = [f'<h3 class="lead">{escape(title(post, lang))}</h3>'] if post.get('title') else []
-    for i, p in enumerate(paragraphs(text_of(post, lang))):
+# Long posts have pages of their own
+
+def words_in(text):
+    return len([w for w in plain(re.sub(r'!\[[\d,-]+\]', '', text)).split() if re.search(r'\w', w)])
+
+
+def page_of(post, lang):
+    """The slug and the title, if the post has a page in this language."""
+    return (post.get('page') or None) if lang in PAGE_LOCALES else None
+
+
+def slug_of(text):
+    text = re.sub("['’]", '', unicodedata.normalize('NFKD', text)).encode('ascii', 'ignore').decode()
+    out = ''
+    for word in re.findall(r'[a-z0-9]+', text.lower()):
+        if len(out) + len(word) > 50:
+            break
+        out += ('-' if out else '') + word
+    return out
+
+
+def first_line(post, lang):
+    """A title for a new post: its own, or the first sentence."""
+    if post.get('title'):
+        return title(post, lang)
+    first = next(p for p in paragraphs(text_of(post, lang)) if not FRAMES.fullmatch(p) and not BLOCK.fullmatch(p))
+    line = re.split(r'(?<=[.!?])\s', plain(first).split('\n')[0].lstrip('> '))[0]
+    return shorten(line, 90).rstrip('.:')
+
+
+def settle(posts):
+    """Give a page to every new long post. Returns the posts that got one."""
+    new = [p for p in posts if 'page' not in p and words_in(p['text']['ru']) >= SETTINGS['page_words'] and all(p['text'].get(l) for l in PAGE_LOCALES)]
+    for post in new:
+        taken = {'photos', 'share', *(p['page']['slug'] for p in posts if p.get('page'))}
+        base = slug = slug_of(first_line(post, 'en')) or f'post-{post["id"]}'
+        slug = base = f'post-{base}' if base.isdigit() else base
+        for n in range(2, 99):
+            if slug not in taken:
+                break
+            slug = f'{base}-{n}'
+        post['page'] = {'slug': slug, 'title': {l: first_line(post, l) for l in PAGE_LOCALES}}
+    return new
+
+
+def check_pages(posts):
+    """A slug is lowercase Latin and never a number: /posts/2024/ is a year."""
+    slugs = []
+    for p in posts:
+        page = p.get('page')
+        if page is None or page is False:
+            continue
+        if (not isinstance(page, dict) or set(page) != {'slug', 'title'} or not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', str(page['slug'])) or page['slug'].isdigit() or page['slug'] in ('photos', 'share')
+                or not isinstance(page['title'], dict) or set(page['title']) != set(PAGE_LOCALES) or not all(isinstance(t, str) and t.strip() for t in page['title'].values())
+                or not all(p['text'].get(l) for l in PAGE_LOCALES)):
+            raise ValueError(f'post {p["id"]}: page needs a slug such as coffee-ritual and a title in {", ".join(PAGE_LOCALES)}')
+        slugs.append(page['slug'])
+    if len(set(slugs)) != len(slugs):
+        raise ValueError(f'two posts have one slug: {sorted(s for s in slugs if slugs.count(s) > 1)[0]}')
+
+
+def shorten(text, limit):
+    """Cut at a word."""
+    text = ' '.join(text.split())
+    return text if len(text) <= limit else text[:limit].rsplit(' ', 1)[0].rstrip(' ,;:.—-') + '…'
+
+
+def body(post, lang):
+    """The paragraphs of a post with a page, without a first line that only repeats the title."""
+    bare = lambda text: re.sub(r'\W+', '', plain(text)).casefold()
+    first, *more = paragraphs(text_of(post, lang))
+    return more if more and (re.fullmatch(r'\*\*[^*]+\*\*', first) or bare(first) == bare(title(post, lang))) else [first, *more]
+
+
+def summary(post, lang):
+    """The beginning of the text, for search engines and links."""
+    parts = [plain(re.sub(r'(?m)^> ', '', p)) for p in body(post, lang) if not (FRAMES.fullmatch(p) or BLOCK.fullmatch(p) or p.startswith('### '))]
+    parts = [re.sub(r'\n[-–] ?', ', ', re.sub(r':\s*\n[-–] ?', ': ', re.sub(r'^[-–] ?', '', p))) for p in parts]   # a list in one line
+    return shorten(' '.join(p if re.search(r'[.!?:…]$', p) else p + '.' for p in parts), 155)
+
+
+def prose(post, lang, full=False):
+    page = page_of(post, lang)
+    out = [f'<h3 class="lead">{escape(title(post, lang))}</h3>'] if post.get('title') and not page else []
+    parts = body(post, lang) if page else paragraphs(text_of(post, lang))
+    if page and not full:
+        out = [f'<h3 class="lead"><a href="{permalink(post, [], lang)}">{escape(title(post, lang))}</a></h3>']
+        parts = [next(p for p in parts if not FRAMES.fullmatch(p) and not p.startswith('### '))]
+    heading = 'h2' if full else 'h4'
+    for i, p in enumerate(parts):
         code, frames = BLOCK.fullmatch(p), FRAMES.fullmatch(p)
         if code:
             out.append(f'<pre><code>{escape(code[1].strip(chr(10)))}</code></pre>')
@@ -129,12 +237,14 @@ def prose(post, lang):
             out.append(figure(post, frames[1], frames[2], lang))
             continue
         if p.startswith('### '):
-            out.append(f'<h4>{inline(p[4:])}</h4>')
+            out.append(f'<{heading}>{inline(p[4:])}</{heading}>')
             continue
-        kind = ('lead' if i == 0 and has_lead(post) else 'foot' if p.startswith('*') and not p.startswith('**')
+        kind = ('lead' if i == 0 and has_lead(post) and not page else 'foot' if p.startswith('*') and not p.startswith('**')
                 else 'aside' if re.match(r'p\.\s?[sd]\.|> ', p, re.I) else '')
         p = p[2:] if p.startswith('> ') and kind == 'aside' else p
         out.append(f'<p{f" class={chr(34)}{kind}{chr(34)}" if kind else ""}>{inline(p)}</p>')
+    if page and not full:
+        out.append(f'<p><a class="full" href="{permalink(post, [], lang)}" aria-label="{PAGE_WORDS[lang]["full"]}: {escape(title(post, lang))}">{PAGE_WORDS[lang]["full"]}</a></p>')
     return '\n'.join(out)
 
 
@@ -149,7 +259,7 @@ def stamp(date, lang):
 
 
 def excerpt(post, lang):
-    if post.get('title'):
+    if post.get('title') or page_of(post, lang):
         return title(post, lang)
     return re.split(r'(?<=[.!?])\s|(?<=[。！？])', plain(paragraphs(text_of(post, lang))[0]))[0]
 
@@ -285,14 +395,15 @@ def gallery(post, place, lang='en'):
         layout = split(ph[:post['show']], *PLACES[place]) if post.get('show') else large(ph, place)
     # Few or narrow frames stop growing before they fill the screen in height.
     least = min(sum(map(ratio, row)) for row in layout)
-    name = f'<div class="place"{original(post, lang)}>{inline(text_of(post, lang))}</div>' if kind(post) == 'album' and post['text']['ru'] else ''
+    name = f'<div class="place"{original(post, lang)}>{inline(text_of(post, lang))}</div>' if kind(post) == 'album' and place != 'story' and post['text']['ru'] else ''
     count, rest = series(post, {p['n'] for row in layout for p in row}, lang)
     return (f'<div class="gallery {place}-album" style="--sum:{least:.4f}">{rows(layout, lambda p: button(post, p, lang))}'
             f'<div class="caption">{name}{count}</div>{rest}</div>')
 
 
 def title(post, lang):
-    words = post.get('title') or post.get('name')
+    page = page_of(post, lang)
+    words = page['title'] if page else post.get('title') or post.get('name')
     if words:
         return words.get(lang) or words['ru']
     if kind(post) == 'album' and post['text']['ru']:
@@ -310,6 +421,12 @@ def address(post, posts, lang='en'):
     return link(lang, f'posts/{"" if year in recent(posts) else year + "/"}#post-{post["id"]}')
 
 
+def permalink(post, posts, lang='en'):
+    """The page of the post, or its place in the archive."""
+    page = page_of(post, lang)
+    return link(lang, f'posts/{page["slug"]}/') if page else address(post, posts, lang)
+
+
 def reference(post, posts, lang):
     target = next((p for p in posts if p['id'] == post.get('reply')), None)
     if not target:
@@ -318,10 +435,14 @@ def reference(post, posts, lang):
             f'<span class="excerpt"{original(target, lang)}>{escape(excerpt(target, lang))}</span></a>')
 
 
-def article(post, posts, before, after, flip, lang):
+def article(post, posts, before, after, flip, lang, full=False):
     k, i, photos = kind(post), post['id'], post.get('photos', [])
+    if page_of(post, lang) and not full:   # only the beginning: the photos are on the page of the post
+        k, photos = 'brief', []
+    elif full and k == 'album':
+        k = 'story'
     date = f'<a class="source" id="date-{i}" href="#post-{i}">{stamp(post["date"], lang)}</a>'
-    text = '' if k == 'album' else f'<div class="prose"{original(post, lang)}>{prose(post, lang)}</div>'
+    text = '' if k == 'album' else f'<div class="prose"{original(post, lang)}>{prose(post, lang, full)}</div>'
     ref = reference(post, posts, lang)
     long = len(post['text']['ru']) > LONG
     if k == 'album':
@@ -344,11 +465,11 @@ def article(post, posts, before, after, flip, lang):
     data = f' data-total="{len(photos)}" data-title="{escape(title(post, lang))}"' if photos else ''
     if k == 'single' and tall(photos[0]):
         data += ' data-tall'
-    return f'<article class="{cls}" id="post-{i}" aria-labelledby="date-{i}"{data}>\n{body}\n</article>'
+    return f'<article class="{cls}" id="post-{i}" aria-labelledby="{"title" if full else f"date-{i}"}"{data}>\n{body}\n</article>'
 
 
 def feed(posts, everything=None, lang='en'):
-    kinds = [kind(p) for p in posts]
+    kinds = ['brief' if page_of(p, lang) else kind(p) for p in posts]
     around = [None, *kinds, None]
     return '\n'.join(
         article(p, everything or posts, around[j], around[j + 2], kinds[j] == 'story' and kinds[:j].count('story') % 2 == 1, lang)
@@ -412,7 +533,7 @@ def preview(posts, lang='en'):
     out, machine = '', mark or ('' if lang == 'ru' else f'<span>{words["machine"]}</span>')
     if note:
         first, *more = paragraphs(note['text'][lang])
-        if note.get('title'):
+        if note.get('title') or page_of(note, lang):
             opening, body = title(note, lang), [first, *more]
         else:
             opening, body = (first, more) if has_lead(note) else (excerpt(note, lang), [first])
@@ -422,7 +543,7 @@ def preview(posts, lang='en'):
           <article class="note" aria-labelledby="opening-{note["id"]}">
             <div class="byline"><time datetime="{note["date"]}">{day(note["date"], lang)}</time>{machine}</div>
             <h3 class="opening" id="opening-{note["id"]}">{escape(plain(opening))}</h3>{text}
-            <a class="read" href="{address(note, posts, lang)}"><span>{words["read"]}</span><svg width="19" height="16" viewBox="0 0 19 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 8h17m-6-6 6 6-6 6"/></svg></a>
+            <a class="read" href="{permalink(note, posts, lang)}"><span>{words["read"]}</span><svg width="19" height="16" viewBox="0 0 19 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 8h17m-6-6 6 6-6 6"/></svg></a>
           </article>'''
     if album:
         ph = covered(album)
@@ -430,7 +551,7 @@ def preview(posts, lang='en'):
             f'<img src="/posts/photos/{escape(p["file"])}" width="{p["w"]}" height="{p["h"]}" style="--r:{ratio(p):.4f}" '
             f'alt="{escape(alt(album, p, lang))}">'))
         out += f'''
-          <a class="album" href="{address(album, posts, lang)}" aria-labelledby="caption-{album["id"]}">
+          <a class="album" href="{permalink(album, posts, lang)}" aria-labelledby="caption-{album["id"]}">
             {images}
             <span class="caption" id="caption-{album["id"]}"><span>{escape(title(album, lang))}</span> <time datetime="{album["date"]}">{day(album["date"], lang)}</time> <span class="count">{STACK}{words["photos"].format(n=len(ph))}</span></span>
           </a>'''
@@ -473,9 +594,9 @@ def projects(lang, soon):
     return out
 
 
-def menu(lang, path):
-    """The same page in the other languages."""
-    item = lambda l: (f'<li><a href="{link(l, path)}" lang="{l}" hreflang="{l}"{" aria-current=" + chr(34) + "page" + chr(34) if l == lang else ""}>'
+def menu(lang, path, to=None):
+    """The same page in the other languages; `to` gives the address where it is not the same path."""
+    item = lambda l: (f'<li><a href="{to(l) if to else link(l, path)}" lang="{l}" hreflang="{l}"{" aria-current=" + chr(34) + "page" + chr(34) if l == lang else ""}>'
                       f'<bdi>{WORDS[l]["language"]}</bdi></a></li>')
     items, name = ''.join(map(item, LANGS if path else MAIN)), WORDS[lang]['language']
     if not path:
@@ -484,24 +605,106 @@ def menu(lang, path):
             f'<ul{"" if path else " class=" + chr(34) + "many" + chr(34)}>{items}</ul></details>')
 
 
-def alternates(path):
-    return '\n  '.join(f'<link rel="alternate" hreflang="{code}" href="https://malina.page{link(l, path)}">'
-                       for code, l in [*((l, l) for l in (LANGS if path else HOMES) if l not in NO_HREFLANG), ('x-default', 'en')])
+def is_english(lang):
+    return LIKE.get(lang, lang) == 'en'
+
+
+def search(lang, path, languages):
+    """What the head tells a search engine. `languages` have this page; British, Australian and Canadian English repeat the main one."""
+    lines = [f'<link rel="canonical" href="{SITE}{link("en" if is_english(lang) else lang, path)}">']
+    cluster = [l for l in INDEXED_LOCALES if l in languages]
+    if lang not in cluster and not is_english(lang):
+        lines.insert(0, '<meta name="robots" content="noindex">')
+    if lang in cluster and len(cluster) > 1:
+        lines += [f'<link rel="alternate" hreflang="{code}" href="{SITE}{link(l, path)}">' for code, l in [*zip(cluster, cluster), ('x-default', 'en')]]
+    if lang in PAGE_LOCALES:
+        lines.append(f'<link rel="alternate" type="application/rss+xml" title="{escape(WORDS[lang]["posts"])} — Denis Malin" href="{SITE}{link(lang, "posts/feed.xml")}">')
+    return '\n  '.join(lines)
 
 
 def fill(template, lang, path, **more):
     """Put {name} from `more` and {words[name]} from words/ into a template."""
     values = {'lang': lang, 'script': (' dir="rtl"' if lang in RTL else '') + (' class="upright"' if lang in UPRIGHT else ''),
-              'home': link(lang), 'blog_lang': BLOG[lang], 'blog': link(BLOG[lang], 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path), 'alternates': alternates(path), **more}
+              'home': link(lang), 'blog_lang': BLOG[lang], 'blog': link(BLOG[lang], 'posts/'), 'url': link(lang, path), 'menu': menu(lang, path),
+              'search': search(lang, path, LANGS if path else HOMES), 'picture': picture_tags(), **more}
     return re.sub(r'\{words\[(\w+)\]\}|\{([\w./]+)\}', lambda m: WORDS[lang][m[1]] if m[1] else values[m[2]], template)
 
 
-def between(text, name, value):
-    """Replace what stands between <!-- name --> and <!-- /name -->."""
-    new, n = re.subn(rf'(<!-- {name} -->).*?(<!-- /{name} -->)', lambda m: m[1] + value + m[2], text, flags=re.S)
-    if n != 1:
-        sys.exit(f'expected one pair of {name} markers, found {n}')
-    return new
+def picture(post):
+    """The picture of a link to the post: a JPEG copy of the first photo, as not every messenger shows WebP."""
+    return f'{SITE}/posts/share/{Path(covered(post)[0]["file"]).stem}.jpg' if post.get('photos') else SITE + SHARE
+
+
+def picture_tags(post=None):
+    """A large card for a link to a page; without a post, with the picture of the site."""
+    w, h = (covered(post)[0][k] for k in 'wh') if post and post.get('photos') else (1200, 630)
+    return (f'<meta property="og:image" content="{picture(post or {})}">\n  <meta property="og:image:width" content="{w}">\n'
+            f'  <meta property="og:image:height" content="{h}">\n  <meta name="twitter:card" content="summary_large_image">')
+
+
+def share_photos(posts, root):
+    """Make the copies that are missing, remove those that no page needs."""
+    folder = root / 'posts/share'
+    wanted = {folder / picture(p).rsplit('/', 1)[1]: covered(p)[0]['file'] for p in posts if p.get('page') and p.get('photos')}
+    folder.mkdir(exist_ok=True)
+    for old in set(folder.glob('*.jpg')) - set(wanted):
+        old.unlink()
+    for path, photo in wanted.items():
+        if not path.exists():
+            subprocess.run(['magick', root / 'posts/photos' / photo, '-strip', '-quality', '88', path], check=True)
+
+
+def schema(post, lang):
+    url = SITE + permalink(post, [], lang)
+    data = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title(post, lang), 'datePublished': post['date'], 'inLanguage': lang,
+            'url': url, 'mainEntityOfPage': url, 'image': picture(post), 'author': {'@type': 'Person', 'name': 'Denis Malin', 'url': SITE + '/'}}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+
+def beside(post, posts, lang):
+    """The posts with pages before and after this one, and its place in the archive."""
+    words, pages = PAGE_WORDS[lang], [p for p in posts if p.get('page')]
+    at = pages.index(post)
+    item = lambda p, name: (f'<a class="{name}" href="{permalink(p, posts, lang)}"><span>{words[name]}</span> {escape(title(p, lang))}</a>')
+    return (f'<nav class="beside" aria-label="{words["beside"]}">' + (item(pages[at + 1], 'earlier') if at + 1 < len(pages) else '')
+            + (item(pages[at - 1], 'newer') if at else '') + f'<a class="archive" href="{address(post, posts, lang)}">{WORDS[lang]["all_posts"]}</a></nav>')
+
+
+def about_years(posts, years, front, lang):
+    """The description of an archive page: the titles of its long posts."""
+    if lang not in PAGE_LOCALES or years == front:
+        return escape(WORDS[lang]['blog_description'])
+    words = PAGE_WORDS[lang]
+    these = [p for p in posts if p['date'][:4] in years]
+    names = [words['quote'].format(title(p, lang)) for p in these if p.get('page')][:3]
+    rest = len(these) - len(names)
+    return escape(words['year'].format(year=years[0]) + (', '.join(names) + (words['and'].format(n=rest) if rest else '.') if names else words['all'].format(n=rest)))
+
+
+def rss(posts, lang):
+    """The newest posts, long and short."""
+    words, home, x = WORDS[lang], SITE + link(lang, 'posts/'), lambda text: escape(re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', text))
+    items = ''
+    for p in posts[:FEED]:
+        when = format_datetime(datetime.fromisoformat(p['date']).replace(tzinfo=timezone.utc))
+        text = summary(p, lang) if p['text'].get(lang) else ''
+        items += (f'\n  <item>\n   <title>{x(excerpt(p, lang))}</title>\n   <link>{SITE}{permalink(p, posts, lang)}</link>\n'
+                  f'   <guid isPermaLink="false">malina.page/{lang}/post-{p["id"]}</guid>\n   <pubDate>{when}</pubDate>\n'
+                  + (f'   <description>{x(text)}</description>\n' if text else '') + '  </item>')
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n <channel>\n'
+            f'  <title>{x(words["posts"])} — Denis Malin</title>\n  <link>{home}</link>\n  <description>{x(words["blog_description"])}</description>\n'
+            f'  <language>{lang}</language>\n  <atom:link href="{home}feed.xml" rel="self" type="application/rss+xml"/>{items}\n </channel>\n</rss>\n')
+
+
+def sitemaps(posts, older):
+    """sitemap.xml lists the others: pages and posts of each language. hreflang is in HTML only."""
+    head, ns = '<?xml version="1.0" encoding="UTF-8"?>\n', ' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    lists = {f'sitemap-{l}.xml': [link(l), *(f'/{p}' for p in ENGLISH_ONLY if l == 'en')] for l in INDEXED_LOCALES}
+    for l in INDEXED_LOCALES:
+        if l in LANGS:
+            lists[f'sitemap-posts-{l}.xml'] = [link(l, f'posts/{y}') for y in ['', *(y + '/' for y in older)]] + [permalink(p, posts, l) for p in posts if page_of(p, l)]
+    out = {name: f'{head}<urlset{ns}' + ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n' for name, pages in lists.items()}
+    return {'sitemap.xml': f'{head}<sitemapindex{ns}' + ''.join(f'  <sitemap><loc>{SITE}/{name}</loc></sitemap>\n' for name in lists) + '</sitemapindex>\n', **out}
 
 
 OURS = re.compile(r'(<a href="https://(?:slowth\.app|arrivals\.day|raylio\.app|malina\.page))/?((?:support\.html)?")')
@@ -516,11 +719,21 @@ def version(path):
     return hashlib.md5(path.read_bytes()).hexdigest()[:10]
 
 
+def save_posts(posts):
+    draft = HERE / 'posts.tmp'
+    draft.write_text(json.dumps(posts, ensure_ascii=False, indent=1) + '\n')
+    draft.replace(HERE / 'posts.json')
+
+
 def build(root=ROOT):
     posts = json.loads((HERE / 'posts.json').read_text())
     posts.sort(key=lambda p: (p['date'], p['id']), reverse=True)
     SETTINGS.update(DEFAULTS, **json.loads((HERE / 'settings.json').read_text()))
-    home, page, lost = ((HERE / name).read_text() for name in ('home.html', 'page.html', '404.html'))
+    home, page, single, viewer, lost = ((HERE / name).read_text() for name in ('home.html', 'page.html', 'post.html', 'viewer.html', '404.html'))
+    for p in settle(posts):
+        print(f'post {p["id"]}: a page of its own, /posts/{p["page"]["slug"]}/, "{p["page"]["title"]["en"]}". Check the address and the title in posts.json before publishing')
+        save_posts(posts)
+    check_pages(posts)
     ids = {p['id'] for p in posts}
     for p in posts:
         if p.get('reply') not in ids:
@@ -545,20 +758,41 @@ def build(root=ROOT):
         for years in [front, *([y] for y in older)]:
             path = '' if years == front else f'{years[0]}/'
             write(lang, 'posts/' + path, fill(
-                page, lang, 'posts/' + path, **files, stack=STACK, phone=str(SETTINGS['phone']), front=' '.join(front),
+                page, lang, 'posts/' + path, **files, viewer=fill(viewer, lang, '', stack=STACK), phone=str(SETTINGS['phone']), front=' '.join(front),
+                description=about_years(posts, years, front, lang),
                 title=words['posts'] + (f', {years[0]}' if path else ''), years=years_nav(posts, years, lang),
                 more=more(posts, years, lang), posts=blog(posts, years, lang)))
         for old in (root / link(lang, 'posts').strip('/')).glob('20[0-9][0-9]/index.html'):
             if old.parent.name not in older:
                 old.unlink()
+    own = [p for p in posts if p.get('page')]
+    share_photos(posts, root)
+    for lang in PAGE_LOCALES:
+        credit = '' if lang == 'ru' else (f'<p class="translation"><span>{WORDS[lang]["machine"]}</span> <a href="{{}}" hreflang="ru">{WORDS[lang]["original"]}</a></p>')
+        for post in own:
+            path = f'posts/{post["page"]["slug"]}/'
+            write(lang, path, fill(
+                single, lang, path, **files, viewer=fill(viewer, lang, '', stack=STACK), phone=str(SETTINGS['phone']), front=' '.join(front),
+                menu=menu(lang, path, lambda l: permalink(post, posts, l)), search=search(lang, path, PAGE_LOCALES), title=escape(title(post, lang)),
+                description=escape(summary(post, lang)), picture=picture_tags(post),
+                date=post['date'], schema=schema(post, lang), kind=kind(post), credit=credit.format(permalink(post, posts, 'ru')),
+                post=article(post, posts, None, None, False, lang, True), beside=beside(post, posts, lang)))
+        for old in (root / link(lang, 'posts').strip('/')).glob('*/index.html'):
+            if 'from _blog/post.html' in old.read_text() and old.parent.name not in {p['page']['slug'] for p in own}:
+                old.unlink()
+                old.parent.rmdir()
+        (root / link(lang, 'posts/feed.xml').strip('/')).write_text(rss(posts, lang))
     # GitHub Pages has one 404 page for the whole site; it takes the language from the address.
     keys = 'lost_title', 'lost', 'lost_why', 'home', 'projects', 'posts', 'connect', 'photo'
     data = json.dumps({l: {**{k: WORDS[l][k] for k in keys}, 'rtl': l in RTL, 'upright': l in UPRIGHT, 'blog': BLOG[l]} for l in HOMES if l != 'en'}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     (root / '404.html').write_text(fill(lost, 'en', '', **files, data=data))
-    sitemap = root / 'sitemap.xml'
-    pages = [link(l) for l in HOMES if l != 'en'] + [link(l, f'posts/{y}') for l in LANGS for y in ['', *(y + '/' for y in older)]]
-    sitemap.write_text(between(sitemap.read_text(), 'posts', ''.join(f'\n  <url><loc>https://malina.page{p}</loc></url>' for p in pages) + '\n  '))
-    print(f'{len(posts)} posts, {len(HOMES)} homepages, 404.html, {len(LANGS)} blogs: posts/' + ''.join(f', posts/{y}/' for y in older))
+    maps = sitemaps(posts, older)
+    for old in root.glob('sitemap-*.xml'):
+        if old.name not in maps:
+            old.unlink()
+    for name, text in maps.items():
+        (root / name).write_text(text)
+    print(f'{len(posts)} posts, {len(own)} with pages, {len(HOMES)} homepages, 404.html, {len(LANGS)} blogs: posts/' + ''.join(f', posts/{y}/' for y in older))
 
 
 # Import from the channel's public page

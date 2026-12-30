@@ -10,12 +10,22 @@ One list of languages for every product on malina.page: apps, sites, browser ext
 ## Rules
 
 - The code is the BCP 47 tag from the tables: `pt-BR`, `zh-Hans`, `nb`. Not `pt`, `zh-CN` or `no`. Stores and extensions that need another spelling get it from the tables.
-- On a site English stands at the root and the others under their code: `/de/`, `/zh-Hans/`. Every page has `lang`, `hreflang` for its languages and `x-default` for English. `fil`, `pcm` and `yue` are left out of `hreflang`: search engines take only two-letter codes there.
+- On a site English stands at the root and the others under their code: `/de/`, `/zh-Hans/`. Every page has `lang`. What search engines get is a shorter list, `INDEXED_LOCALES` in the settings of each site, see below.
 - An app takes the language from the system, a site from the address. A regional variant falls back to its language, and an unknown one to English.
 - A link to another product leads to its page in the same language if there is one, otherwise to the English page. A released product that is only in English is marked "in English".
 - Arabic, Hebrew, Urdu and Shahmukhi Punjabi mirror the whole page. Names, handles and addresses in Latin letters stay left to right.
 - Product names are not translated. Neither are Reels, Shorts, Safari, iPhone and other names of brands.
 - Machine translations that no native speaker has read are allowed for the interface. In a blog or an article they are marked as machine translations.
+
+## Search engines
+
+- `INDEXED_LOCALES` is one list for a site: slowth.app and raylio.app `en es pt-BR de fr it ja ko zh-Hant ru`, arrivals.day `en`, malina.page `en ru`, gotablo.link `en ka uk be ru`. One line brings a language back.
+- Languages of the list: the canonical is the page itself, `hreflang` leads to the languages of the list and `x-default` to English. One language needs no `hreflang`.
+- The others stay on the site and in the menu, but are `noindex` and out of the sitemaps and `hreflang`. They are not closed in `robots.txt`, or a search engine would not see the `noindex`.
+- `en-GB`, `en-AU` and `en-CA` have the main English page as their canonical and no `noindex`.
+- A privacy policy is in no sitemap, has no `hreflang`, and is `noindex` in every language but English.
+- `sitemap.xml` is an index of `sitemap-<code>.xml`, only addresses, `hreflang` is in the pages. `lastmod` is there only if the real date is known.
+- `python3 _blog/check_seo.py <folder> <https://site> <languages> --old <commit>` checks all this on a built site.
 
 ## Switching the language
 
